@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "thm:upper bound": {
+      "reference": "Theorem 3.1",
+      "page": 5,
+      "summary": "Running an independent copy of any horizon-oblivious no-regret learner with concave regret bound $\\alpha(T)$ on each distinct external forecast bin achieves calibeating rate $|Q|\\alpha(T/|Q|)$.",
+      "sketch": "Partition the $T$ rounds by the distinct values $q \\in Q$ emitted by the external forecaster, letting $n_T(q)$ be the number of rounds in bin $q$. On each bin, an independent copy $\\mathsf{A}_q$ of the no-regret learner $\\mathsf{A}$ incurs regret at most $\\alpha(n_T(q))$ against the best constant forecast in hindsight. Summing over all $q \\in Q$ recovers $L_T(p_{1:T}, y_{1:T}) - R_T(q_{1:T}, y_{1:T}) \\le \\sum_{q \\in Q} \\alpha(n_T(q))$. Applying Jensen's inequality to the concave function $\\alpha$ with $\\sum_{q \\in Q} n_T(q) = T$ yields the upper bound $|Q|\\alpha(T/|Q|)$."
+    },
+    "coro:upper-bound-bounded-loss": {
+      "reference": "Corollary 3.2",
+      "page": 6,
+      "summary": "Instantiating Theorem 3.1 with the Follow-the-Perturbed-Leader algorithm of Luo et al. (2024) yields an expected calibeating rate of $O(\\sqrt{|Q|KT})$ for any bounded proper loss.",
+      "sketch": "By the no-regret guarantee of Luo et al. (2024), there exists an anytime Follow-the-Perturbed-Leader learner with expected regret $\\alpha(n) = O(\\sqrt{Kn})$ simultaneously for all bounded proper losses. Because $n \\mapsto \\sqrt{Kn}$ is concave on $[0,\\infty)$, instantiating Theorem 3.1 gives an expected calibeating rate of $|Q|\\alpha(T/|Q|) = O(|Q|\\sqrt{KT/|Q|}) = O(\\sqrt{|Q|KT})$."
+    },
+    "coro:upper-bound-mixable": {
+      "reference": "Corollary 3.4",
+      "page": 7,
+      "summary": "Claims that instantiating Theorem 3.1 with EWOO yields an expected calibeating rate of $O(|Q|\\log T)$ for any $\\eta$-mixable convex proper loss (disproved in Lean for the EWOO mechanism: mixability is strictly weaker than exp-concavity).",
+      "sketch": "The manuscript invokes Theorem 3.1 with the Exponentially Weighted Online Optimization (EWOO) algorithm of Hazan et al. (2007), claiming $O(\\log n)$ per-bin regret for any $\\eta$-mixable convex proper loss and hence $O(|Q|\\log T)$ calibeating. However, EWOO outputs the posterior mean $\\mathbb{E}_\\pi[p]$ and requires $\\eta$-exp-concavity rather than $\\eta$-mixability. Our Lean audit constructs a strictly proper, bounded, convex, $\\eta$-mixable binary loss that fails $\\eta$-exp-concavity for every $\\eta > 0$ and violates the EWOO posterior-mean inequality, while the bound holds for $\\eta$-exp-concave losses or via Vovk's Aggregating Algorithm."
+    },
+    "thm:lower bound": {
+      "reference": "Theorem 3.5",
+      "page": 7,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating.tex",
+        "lines": "10-57"
+      },
+      "summary": "Any minimax regret lower bound $\\beta(T)$ for online learning with a proper loss $\\ell$ implies a calibeating lower bound of $|Q|\\beta(\\lfloor T/|Q|\\rfloor)$.",
+      "sketch": "Partition the horizon $[T]$ into $|Q|$ disjoint blocks $\\mathcal{I}_q$ of nearly equal lengths $T_q \\in \\{\\lfloor T/|Q|\\rfloor, \\lceil T/|Q|\\rceil\\}$ and assign a distinct constant external forecast $q_t = q$ on each block $\\mathcal{I}_q$. By Yao's minimax principle, choose a hard outcome distribution $S_q$ on each block guaranteeing expected regret at least $\\beta(T_q)$ for every deterministic learner, and draw the blocks independently. Because the refinement score $R_T(q_{1:T}, y_{1:T})$ decomposes additively across bins and each block is independent, every deterministic (and hence randomized) calibeating algorithm incurs expected excess loss at least $\\sum_{q \\in Q} \\beta(T_q) \\ge |Q|\\beta(\\lfloor T/|Q|\\rfloor)$."
+    },
+    "coro:lower-bound-bounded-loss": {
+      "reference": "Corollary 3.6",
+      "page": 7,
+      "summary": "There exist bounded proper losses for which every calibeating algorithm incurs rate at least $\\Omega(\\sqrt{|Q|KT})$.",
+      "sketch": "Combine Theorem 3.5 with the minimax regret lower bound $\\beta(n) = \\Omega(\\sqrt{Kn})$ for bounded proper losses from Luo et al. (2024). Substituting $n = \\lfloor T/|Q|\\rfloor$ (for $|Q| \\le T$) gives $|Q|\\beta(\\lfloor T/|Q|\\rfloor) = \\Omega(|Q|\\sqrt{K\\lfloor T/|Q|\\rfloor}) = \\Omega(\\sqrt{|Q|KT})$."
+    },
+    "coro:lower-bound-brier-log": {
+      "reference": "Corollary 3.7",
+      "page": 7,
+      "summary": "For both Brier and log losses, every calibeating algorithm incurs calibeating rate at least $\\Omega(|Q|\\log(T/|Q|))$.",
+      "sketch": "Combine Theorem 3.5 with the classical minimax regret lower bound $\\beta(n) = \\Omega(\\log n)$ for Brier and log losses from Cesa-Bianchi and Lugosi (2006). Applying Theorem 3.5 with block length $\\lfloor T/|Q|\\rfloor$ yields $|Q|\\beta(\\lfloor T/|Q|\\rfloor) = \\Omega(|Q|\\log(T/|Q|))$."
+    },
+    "thm:upper-bound-multi-calibeating": {
+      "reference": "Theorem 4.1",
+      "page": 7,
+      "summary": "Running a separate $\\alpha(T)$-calibeating subroutine for each of $N$ forecasters and aggregating their outputs with a $\\gamma(T)$-regret experts algorithm achieves $(\\alpha(T)+\\gamma(T))$-multi-calibeating.",
+      "sketch": "Algorithm 2 maintains an independent calibeating learner $\\mathsf{A}^{(n)}$ for each external forecaster $n \\in [N]$ and feeds their predictions $p_t^{(n)}$ to an experts algorithm $\\mathsf{E}$. By the experts regret guarantee, $\\mathbb{E}[L_T(p_{1:T}, y_{1:T})] \\le L_T(p_{1:T}^{(n)}, y_{1:T}) + \\gamma(T)$ for every $n \\in [N]$. Applying the calibeating bound $L_T(p_{1:T}^{(n)}, y_{1:T}) \\le R_T(q_{1:T}^{(n)}, y_{1:T}) + \\alpha(T)$ (in expectation) and adding the two inequalities gives expected multi-calibeating rate $\\alpha(T) + \\gamma(T)$."
+    },
+    "coro:upper-bound-multi-bounded-loss": {
+      "reference": "Corollary 4.2",
+      "page": 8,
+      "summary": "For any bounded proper loss, there exists an algorithm with expected multi-calibeating rate $O(\\sqrt{T\\log N} + \\sqrt{|Q|KT})$.",
+      "sketch": "Instantiate Theorem 4.1 with the bounded-loss calibeating subroutine of Corollary 3.2 (rate $\\alpha(T) = O(\\sqrt{|Q|KT})$) and Hedge as the experts aggregator (regret $\\gamma(T) = O(\\sqrt{T\\log N})$ for bounded losses). Summing the two rates immediately gives $O(\\sqrt{T\\log N} + \\sqrt{|Q|KT})$."
+    },
+    "coro:upper-bound-multi-mixable": {
+      "reference": "Corollary 4.3",
+      "page": 8,
+      "summary": "Claims an expected multi-calibeating rate of $O(\\log N + |Q|\\log T)$ for any $\\eta$-mixable loss (inherits the Corollary 3.4 EWOO/mixability gap; requires exp-concavity or Vovk's Aggregating Algorithm).",
+      "sketch": "The manuscript combines Corollary 3.4 with Hedge for mixable losses (which achieves $O(\\log N)$ regret only when using Vovk's Aggregating Algorithm / mixability-preserving aggregation, or when $\\ell$ is exp-concave so the Hedge convex combination obeys the mixability inequality). Because both EWOO in Corollary 3.4 and linear-mixture Hedge rely on $\\eta$-exp-concavity rather than $\\eta$-mixability, the proof route fails for general $\\eta$-mixable convex proper losses, though the bound holds for $\\eta$-exp-concave losses such as Brier and log loss."
+    },
+    "thm:lower bound-multi-calibeating": {
+      "reference": "Theorem 4.4",
+      "page": 8,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_multi_calibeating.tex",
+        "lines": "10-44"
+      },
+      "summary": "The minimax multi-calibeating rate over $N$ forecasters with at most $m$ distinct forecasts each is at least $\\max\\{\\phi(T,m), \\lambda(T,m)\\}$, where $\\phi$ and $\\lambda$ are lower bounds for single-forecaster calibeating and the $m$-valued experts problem.",
+      "sketch": "Two direct reductions yield the two terms in the maximum. First, identifying any $N$-expert instance $p_{1:T}^{(1:N)}$ with external forecasts $q_{1:T}^{(n)} = p_{1:T}^{(n)}$ satisfies $R_T(q_{1:T}^{(n)}, y_{1:T}) \\le L_T(q_{1:T}^{(n)}, y_{1:T})$ by choosing the identity remap $u = p$ in each bin, so multi-calibeating excess loss dominates experts regret and is at least $\\lambda(T, m)$. Second, duplicating a single hard calibeating forecaster $q_{1:T}^{(n)} = q_{1:T}$ across all $n \\in [N]$ collapses multi-calibeating to single-forecaster calibeating, yielding the lower bound $\\phi(T, m)$."
+    },
+    "coro:lower-bound-multi-bounded": {
+      "reference": "Corollary 4.5",
+      "page": 9,
+      "summary": "Claims a multi-calibeating lower bound of $\\Omega(\\sqrt{T\\log N} + \\sqrt{|Q|KT})$ for bounded proper losses (falsified at $|Q|=1$, where all $N$ forecasters share the same refinement benchmark).",
+      "sketch": "The manuscript applies Theorem 4.4 to Corollary 3.6 and classical $\\Omega(\\sqrt{T\\log N})$ experts lower bounds. However, when $|Q| = 1$, every external forecaster emits a single constant value on all $T$ rounds, so $R_T(q_{1:T}^{(n)}, y_{1:T}) = \\min_{p \\in \\Delta_K} \\sum_{t=1}^T \\ell(p, y_t)$ is identical across all $n \\in [N]$. Consequently, a single no-regret learner achieves $O(\\sqrt{KT})$ multi-calibeating rate independent of $N$, refuting $\\Omega(\\sqrt{T\\log N})$ unless $|Q| \\ge 2$ (and $\\log N = O(T)$)."
+    },
+    "coro:lower-bound-multi-brier-log": {
+      "reference": "Corollary 4.6",
+      "page": 9,
+      "summary": "Claims a multi-calibeating lower bound of $\\Omega(\\log N + |Q|\\log(T/|Q|))$ for Brier and log losses (falsified at $|Q|=1$, where all $N$ forecasters collapse to the constant-forecast benchmark).",
+      "sketch": "The manuscript invokes Theorem 4.4 with Corollary 3.7 and experts lower bounds for Brier and log losses. Yet at $|Q| = 1$, every external forecaster's refinement score collapses to the single static hindsight minimum $\\min_{p \\in \\Delta_K} \\sum_{t=1}^T \\ell(p, y_t)$, independent of $N$. A single online learner such as FTL or EWOO then attains $O(K \\log T)$ multi-calibeating rate regardless of $N$, refuting $\\Omega(\\log N)$ for $|Q|=1$ (repair requires $|Q| \\ge 2$ and $\\log N = O(T)$)."
+    },
+    "thm:calibeating-calibration": {
+      "reference": "Theorem 5.1",
+      "page": 9,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+        "lines": "89-112"
+      },
+      "summary": "Claims Algorithm 3 achieves $O(\\varepsilon^2 T)$ expected regret against any reference algorithm $\\mathsf{A}^*$ and $O_{K,\\log T}(\\sqrt{T} + \\varepsilon^{-(K-1)}\\log(1/\\varepsilon) + \\varepsilon^2 T)$ high-probability calibration error for Brier loss (literal statement drops $+O(1)$ as $\\varepsilon \\to 0$, Subroutine 3.2 crashes on $[0,2]$ Brier losses, and Appendix C's concentration proof relies on refuted Lemma C.1).",
+      "sketch": "Algorithm 3 combines a discretized Blum-Mansour swap-regret matrix $A_t$ (Lemma 5.6) with the rounded reference distribution $b_t$ from $\\mathsf{A}^*$ (Lemma 5.5) via a lopsided two-expert learner $\\mathsf{A}_{\\mathrm{lopsided}}$ (Lemma 5.7), then samples from the stationary distribution $\\pi_t$ of $C_t = w_t A_t + (1-w_t)B_t$. This yields expected regret $O(\\varepsilon^2 T + 1)$ against $\\mathsf{A}^*$ and pseudo-calibration error $O(\\sqrt{T\\log T} + M\\log T + \\varepsilon^2 T)$. Our audit identifies three concrete defects: the statement drops the $+O(1)$ term from Eq. (6) (making the bound vanish as $\\varepsilon \\to 0$), Subroutine 3.2 permits $\\eta = 1/2$ with Brier losses in $[0,2]$ causing a weight-freeze crash at $\\delta_t = -2$, and upgrading pseudo-calibration to high-probability calibration cites the refuted Lemma C.1."
+    },
+    "coro:binary-calibeating-calibration": {
+      "reference": "Corollary 5.2",
+      "page": 9,
+      "summary": "For binary Brier loss ($K=2$), setting $\\varepsilon = \\sqrt{(\\log T)/T}$ in Theorem 5.1 yields $O(\\log N + |Q|\\log T)$ expected multi-calibeating rate and $O_{K,\\log T}(\\sqrt{T})$ high-probability calibration error.",
+      "sketch": "Instantiate Theorem 5.1 with the $O(\\log N + |Q|\\log T)$ multi-calibeating reference algorithm for Brier loss (Corollary 4.3, which holds for Brier loss since Brier loss is $1/2$-exp-concave) and choose $\\varepsilon = \\sqrt{(\\log T)/T}$. Then $\\varepsilon^2 T = \\log T$, which is absorbed into $O(\\log N + |Q|\\log T)$ (along with the missing $+O(1)$ term from Theorem 5.1), while $\\varepsilon^{-(K-1)} = \\sqrt{T/\\log T}$ gives calibration error $O_{K,\\log T}(\\sqrt{T})$."
+    },
+    "coro:multi-class-calibeating-calibration": {
+      "reference": "Corollary 5.3",
+      "page": 10,
+      "summary": "For multi-class Brier loss ($K \\ge 3$), setting $\\varepsilon = ((\\log T)/T)^{1/(K+1)}$ in Theorem 5.1 gives $O_{K,\\log T}(\\log N + |Q| + T^{(K-1)/(K+1)})$ expected multi-calibeating rate and $O_{K,\\log T}(T^{(K-1)/(K+1)})$ calibration error.",
+      "sketch": "Instantiate Theorem 5.1 with the Brier multi-calibeating reference algorithm and $\\varepsilon = ((\\log T)/T)^{1/(K+1)}$. Balancing $\\varepsilon^2 T = T^{(K-1)/(K+1)}(\\log T)^{2/(K+1)}$ against $\\varepsilon^{-(K-1)} = (T/\\log T)^{(K-1)/(K+1)}$ matches both dominant polynomial terms at $T^{(K-1)/(K+1)}$ up to $\\log T$ and $K$ factors."
+    },
+    "coro:multi-class-calibeating-calibration-tradeoff": {
+      "reference": "Corollary 5.4",
+      "page": 10,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+        "lines": "9-11"
+      },
+      "summary": "For Brier loss with $K \\ge 3$ and any $x \\in (\\frac{K-3}{K-1}, \\frac{K-1}{K+1}]$, setting $\\varepsilon = T^{(x-1)/2}$ trades off multi-calibeating rate $O_{K,\\log T}(\\log N + |Q| + T^x)$ against calibration rate $O_{K,\\log T}(T^{(K-1)(1-x)/2})$.",
+      "sketch": "Set $\\varepsilon = T^{(x-1)/2}$ so that $\\varepsilon^2 T = T^x$ and $\\varepsilon^{-(K-1)} = T^{(K-1)(1-x)/2}$. For $x \\le \\frac{K-1}{K+1}$ we have $x \\le \\frac{(K-1)(1-x)}{2}$, and for $K \\ge 3$ this exponent also exceeds $1/2$ so $T^{(K-1)(1-x)/2}$ dominates $\\sqrt{T}$ and $T^x$; meanwhile $x > \\frac{K-3}{K-1}$ ensures $\\frac{(K-1)(1-x)}{2} < 1$, keeping the calibration rate sublinear in $T$."
+    },
+    "lem:discretization": {
+      "reference": "Lemma 5.5",
+      "page": 10,
+      "summary": "External lemma (Fishelson et al., 2025): for any $\\varepsilon \\in (0,1)$, there exists a grid $\\mathcal{K}^\\varepsilon \\subset \\Delta_K$ of size $M = O(\\sqrt{K}\\varepsilon^{-(K-1)})$ and a randomized rounding map $\\mathsf{H}$ incurring at most $O(\\varepsilon^2)$ additional expected Brier loss.",
+      "sketch": "Triangulating the probability simplex $\\Delta_K$ at mesh scale $\\varepsilon$ produces $M = O(\\sqrt{K}\\varepsilon^{-(K-1)})$ vertices $\\mathcal{K}^\\varepsilon$ such that every $q \\in \\Delta_K$ can be expressed as a convex combination $\\mathsf{H}(q)$ of nearby vertices. Because Brier loss is quadratic in $p$ with $\\mathbb{E}_{s \\sim \\mathsf{H}(q)}[\\|s-y\\|_2^2] = \\|q-y\\|_2^2 + \\mathbb{E}_{s \\sim \\mathsf{H}(q)}[\\|s-q\\|_2^2]$, the extra expected loss equals the variance of the rounding distribution, which is $O(\\varepsilon^2)$."
+    },
+    "lem:bm": {
+      "reference": "Lemma 5.6",
+      "page": 10,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+        "lines": "46-69"
+      },
+      "summary": "Running $M$ copies of FTL weighted by $\\pi_t(j)$ and rounding their outputs via $\\mathsf{H}$ produces column-stochastic matrices $A_t$ with swap regret at most $O(M\\log T + \\varepsilon^2 T)$ under Brier loss.",
+      "sketch": "For each grid action $z_j \\in \\mathcal{K}^\\varepsilon$, Subroutine 3.1 maintains an independent online learner $\\mathsf{A}^{(j)}$ fed weighted Brier losses $\\pi_t(j)\\ell(\\cdot, y_t)$ and forms column $j$ of $A_t$ by rounding $\\mathsf{A}^{(j)}$'s prediction $q_t^{(j)}$ with $\\mathsf{H}$. By Lemma 5.5, rounding adds at most $C_2\\varepsilon^2\\pi_t(j)$ per round, while weighted FTL incurs regret at most $C_1\\log T$ against any fixed $\\sigma(z_j) \\in \\Delta_K$. Summing over $j \\in [M]$ and using $\\sum_{j=1}^M \\pi_t(j) = 1$ gives total swap regret at most $M C_1 \\log T + C_2 \\varepsilon^2 T$."
+    },
+    "lem:lopsided": {
+      "reference": "Lemma 5.7",
+      "page": 10,
+      "summary": "External lemma (Sani et al., 2014): there exists a two-expert algorithm achieving $O(\\sqrt{T\\log T})$ regret against expert 1 and $O(1)$ regret against expert 2 (note: Subroutine 3.2 in Appendix C.3 permits $\\eta=1/2$, which crashes on $[0,2]$-valued Brier losses).",
+      "sketch": "By Sani et al. (2014), Prod-style exponential/linear weight updates with asymmetric initialization $s_1$ and tuned step size $\\eta$ achieve $O(1)$ regret against the baseline expert 2 while maintaining $O(\\sqrt{T\\log T})$ regret against expert 1, provided the step size satisfies $\\eta \\cdot \\max|\\delta_t| \\le 1/2$. For Brier loss in $[0,2]$, differences $\\delta_t = g_t^{(2)} - g_t^{(1)}$ lie in $[-2, 2]$, so Subroutine 3.2's stated range $\\eta \\in (0, 1/2]$ allows $1 + \\eta\\delta_t = 0$, freezing the weight permanently unless $\\eta$ is restricted to $(0, 1/4]$."
+    },
+    "lmm:multi-class-exante-to-expost": {
+      "reference": "Lemma C.1",
+      "page": 16,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+        "lines": "117-162"
+      },
+      "summary": "Claims that for Brier loss on an $M$-point grid, $K_T \\le 6\\widetilde{K}_T + 96KM\\log(4KM/\\delta)$ with probability $\\ge 1-\\delta$ for any randomized algorithm $\\mathsf{A}$ (disproved with probability 1 in Lean).",
+      "sketch": "The manuscript sums the single-class bound Lemma C.3 across coordinates $k \\in [K]$ via a union bound. However, the claim is false as stated—both because Eq. on p. 16 defines $\\widetilde{K}_T$ with $\\min_\\sigma$ instead of $\\max_\\sigma$ (making $\\widetilde{K}_T \\le 0$), and even with $\\max_\\sigma$, because an adaptive algorithm with a single initial coin flip $B \\in \\{0,1\\}$ can have marginal distribution $1/2$ on two grid points ($\\widetilde{K}_T = 2/T$) while incurring $K_T \\ge 4998$ with probability 1 at $T=10000, M=K=2, \\delta=1/2$ (versus RHS $\\approx 1331$). Our Lean proof formally establishes this probability-1 counterexample."
+    },
+    "lmm:close-form-calibration": {
+      "reference": "Fact C.2",
+      "page": 16,
+      "summary": "Gives the exact closed form $K_T = \\sum_p \\sum_{t=1}^T \\mathbf{1}\\{p_t=p\\}\\|p-\\rho_T^p\\|_2^2$ (proved in Lean) and an analogous closed form for $\\widetilde{K}_T$ (disproved in Lean under the paper's $\\min_\\sigma$ definition and for history-dependent $P_t$).",
+      "sketch": "For any deterministic sequence $p_{1:T}, y_{1:T}$, expanding $\\sum_{t: p_t = p} \\|p - y_t\\|_2^2 - \\|q - y_t\\|_2^2$ around the bin mean $\\rho_T^p$ proves the first identity $K_T = \\sum_p n_T(p)\\|p - \\rho_T^p\\|_2^2$. For the second identity, the manuscript's literal definition of $\\widetilde{K}_T$ uses $\\min_\\sigma$ instead of $\\max_\\sigma$ (making $\\widetilde{K}_T \\le 0$, whereas the RHS is nonnegative), and even after fixing $\\min_\\sigma$ to $\\max_\\sigma$, the identity holds only for the unconditional marginal probabilities $P_t(p) = \\Pr(p_t = p)$—not for the history-conditioned $P_t(p) = \\Pr(p_t = p \\mid \\mathcal{F}_{t-1})$ later used in the Freedman martingale argument."
+    },
+    "lmm:single-class-calibration-conversion": {
+      "reference": "Lemma C.3",
+      "page": 17,
+      "proof_source": {
+        "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+        "lines": "173-308"
+      },
+      "summary": "Claims $K_T(k) \\le 6\\widetilde{K}_T(k) + 96M\\log(4M/\\delta)$ with probability $\\ge 1-\\delta$ for each coordinate $k \\in [K]$ (disproved with probability 1 in Lean; proof also plugs a random data-dependent $\\mu_i$ into Freedman's inequality).",
+      "sketch": "The manuscript applies Freedman's inequality (Lemma C.4) to the martingale differences $X_t = y_t(k)(P_t(i)-\\mathbf{1}\\{p_t=z_i\\})$ and $Y_t = P_t(i)-\\mathbf{1}\\{p_t=z_i\\}$ and then minimizes the resulting bound over $\\mu_i \\in [0,1]$ by choosing $\\mu_i = \\min(1, \\sqrt{\\log(4M/\\delta)/\\sum_t P_t(i)})$. Two fatal flaws arise: for adaptive algorithms, $\\sum_t P_t(i)$ is random so $\\mu_i$ is data-dependent (invalidating Lemma C.4 without a peeling/union-bound argument), and under marginal $P_t(i) = \\Pr(p_t = z_i)$ the same single-coin-flip counterexample gives $K_T(1) \\ge 2499$ with probability 1 while $6\\widetilde{K}_T(1) + 96M\\log(4M/\\delta) < 533$."
+    },
+    "lmm:freedman": {
+      "reference": "Lemma C.4",
+      "page": 17,
+      "summary": "External lemma (Beygelzimer et al., 2011): Freedman's inequality for bounded martingale difference sequences $|X_i| \\le B$, giving $|\\sum_{i=1}^n X_i| \\le \\mu\\mathcal{V} + \\frac{1}{\\mu}\\log(2/\\delta)$ for any fixed $\\mu \\in [0, 1/B]$ with probability at least $1-\\delta$.",
+      "sketch": "For a martingale difference sequence $\\{X_i\\}_{i=1}^n$ with $|X_i| \\le B$ and predictable quadratic variation $\\mathcal{V} = \\sum_{i=1}^n \\mathbb{E}[X_i^2 \\mid \\mathcal{F}_{i-1}]$, applying the exponential supermartingale bound $\\mathbb{E}[\\exp(\\mu X_i - (e-2)\\mu^2 \\mathbb{E}[X_i^2 \\mid \\mathcal{F}_{i-1}])] \\le 1$ (for fixed deterministic $\\mu \\in (0, 1/B]$) to both $\\pm X_i$ and taking a union bound gives $|\\sum_{i=1}^n X_i| \\le \\mu\\mathcal{V} + \\frac{1}{\\mu}\\log(2/\\delta)$ with probability at least $1-\\delta$."
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "coro:upper-bound-bounded-loss",
+      "prerequisite": "thm:upper bound",
+      "reason": "Instantiates Theorem 3.1 with the $O(\\sqrt{KT})$ FTPL learner of Luo et al. (2024)."
+    },
+    {
+      "claim": "coro:upper-bound-mixable",
+      "prerequisite": "thm:upper bound",
+      "reason": "Instantiates Theorem 3.1 with EWOO (Hazan et al., 2007) for mixable losses."
+    },
+    {
+      "claim": "coro:lower-bound-bounded-loss",
+      "prerequisite": "thm:lower bound",
+      "reason": "Combines Theorem 3.5 with the $\\Omega(\\sqrt{KT})$ minimax regret lower bound of Luo et al. (2024)."
+    },
+    {
+      "claim": "coro:lower-bound-brier-log",
+      "prerequisite": "thm:lower bound",
+      "reason": "Combines Theorem 3.5 with the $\\Omega(\\log T)$ Brier/log regret lower bound of Cesa-Bianchi and Lugosi (2006)."
+    },
+    {
+      "claim": "coro:upper-bound-multi-bounded-loss",
+      "prerequisite": "thm:upper-bound-multi-calibeating",
+      "reason": "Instantiates Theorem 4.1 with Hedge for bounded losses."
+    },
+    {
+      "claim": "coro:upper-bound-multi-bounded-loss",
+      "prerequisite": "coro:upper-bound-bounded-loss",
+      "reason": "Uses Corollary 3.2 as the per-forecaster calibeating subroutine."
+    },
+    {
+      "claim": "coro:upper-bound-multi-mixable",
+      "prerequisite": "thm:upper-bound-multi-calibeating",
+      "reason": "Instantiates Theorem 4.1 with Hedge for mixable losses."
+    },
+    {
+      "claim": "coro:upper-bound-multi-mixable",
+      "prerequisite": "coro:upper-bound-mixable",
+      "reason": "Uses Corollary 3.4 as the per-forecaster calibeating subroutine."
+    },
+    {
+      "claim": "coro:lower-bound-multi-bounded",
+      "prerequisite": "thm:lower bound-multi-calibeating",
+      "reason": "Applies the multi-calibeating lower-bound reduction Theorem 4.4."
+    },
+    {
+      "claim": "coro:lower-bound-multi-bounded",
+      "prerequisite": "coro:lower-bound-bounded-loss",
+      "reason": "Supplies the $\\Omega(\\sqrt{|Q|KT})$ single-forecaster calibeating lower bound $\\phi(T, |Q|)$."
+    },
+    {
+      "claim": "coro:lower-bound-multi-brier-log",
+      "prerequisite": "thm:lower bound-multi-calibeating",
+      "reason": "Applies the multi-calibeating lower-bound reduction Theorem 4.4."
+    },
+    {
+      "claim": "coro:lower-bound-multi-brier-log",
+      "prerequisite": "coro:lower-bound-brier-log",
+      "reason": "Supplies the $\\Omega(|Q|\\log(T/|Q|))$ single-forecaster calibeating lower bound $\\phi(T, |Q|)$."
+    },
+    {
+      "claim": "lem:bm",
+      "prerequisite": "lem:discretization",
+      "reason": "Uses the randomized rounding scheme $\\mathsf{H}$ and grid size $M = O(\\sqrt{K}\\varepsilon^{-(K-1)})$."
+    },
+    {
+      "claim": "thm:calibeating-calibration",
+      "prerequisite": "lem:discretization",
+      "reason": "Rounds reference predictions via $\\mathsf{H}$ with $O(\\varepsilon^2)$ expected loss overhead."
+    },
+    {
+      "claim": "thm:calibeating-calibration",
+      "prerequisite": "lem:bm",
+      "reason": "Bounds the swap regret of the matrix $A_t$ produced by $\\mathsf{A}_{\\mathrm{BM}}$."
+    },
+    {
+      "claim": "thm:calibeating-calibration",
+      "prerequisite": "lem:lopsided",
+      "reason": "Aggregates $A_t$ and $B_t$ with $O(\\sqrt{T\\log T})$ regret to expert 1 and $O(1)$ regret to expert 2."
+    },
+    {
+      "claim": "thm:calibeating-calibration",
+      "prerequisite": "lmm:multi-class-exante-to-expost",
+      "reason": "Converts the pseudo-calibration guarantee into a high-probability calibration bound."
+    },
+    {
+      "claim": "coro:binary-calibeating-calibration",
+      "prerequisite": "thm:calibeating-calibration",
+      "reason": "Sets $\\varepsilon = \\sqrt{(\\log T)/T}$ and $K = 2$ in Theorem 5.1."
+    },
+    {
+      "claim": "coro:binary-calibeating-calibration",
+      "prerequisite": "coro:upper-bound-multi-mixable",
+      "reason": "Uses the Brier-loss $O(\\log N + |Q|\\log T)$ multi-calibeating learner as the reference algorithm $\\mathsf{A}^*$."
+    },
+    {
+      "claim": "coro:multi-class-calibeating-calibration",
+      "prerequisite": "thm:calibeating-calibration",
+      "reason": "Sets $\\varepsilon = ((\\log T)/T)^{1/(K+1)}$ for $K \\ge 3$ in Theorem 5.1."
+    },
+    {
+      "claim": "coro:multi-class-calibeating-calibration",
+      "prerequisite": "coro:upper-bound-multi-mixable",
+      "reason": "Uses the Brier-loss $O(\\log N + |Q|\\log T)$ multi-calibeating learner as the reference algorithm $\\mathsf{A}^*$."
+    },
+    {
+      "claim": "coro:multi-class-calibeating-calibration-tradeoff",
+      "prerequisite": "thm:calibeating-calibration",
+      "reason": "Sets $\\varepsilon = T^{(x-1)/2}$ for $x \\in (\\frac{K-3}{K-1}, \\frac{K-1}{K+1}]$ in Theorem 5.1."
+    },
+    {
+      "claim": "coro:multi-class-calibeating-calibration-tradeoff",
+      "prerequisite": "coro:upper-bound-multi-mixable",
+      "reason": "Uses the Brier-loss multi-calibeating learner as the reference algorithm $\\mathsf{A}^*$."
+    },
+    {
+      "claim": "lmm:multi-class-exante-to-expost",
+      "prerequisite": "lmm:close-form-calibration",
+      "reason": "Decomposes $K_T$ and $\\widetilde{K}_T$ into coordinate-wise sums $K_T(k)$ and $\\widetilde{K}_T(k)$."
+    },
+    {
+      "claim": "lmm:multi-class-exante-to-expost",
+      "prerequisite": "lmm:single-class-calibration-conversion",
+      "reason": "Applies Lemma C.3 to each coordinate $k \\in [K]$ with a union bound."
+    },
+    {
+      "claim": "lmm:single-class-calibration-conversion",
+      "prerequisite": "lmm:freedman",
+      "reason": "Applies Freedman's inequality to the martingale differences $X_t$ and $Y_t$."
+    }
+  ]
+}

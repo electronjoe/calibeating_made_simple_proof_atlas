@@ -1,0 +1,2 @@
+'Assembly.thm_upper_bound_multi_calibeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROOF-ATLAS-DECL-KIND theorem

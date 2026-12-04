@@ -1,0 +1,17 @@
+\section{Conclusion}
+
+\label{sec:conclusion}
+
+We have revisited calibeating through the lens of online learning and developed a reduction-based framework that connects calibeating and its extensions to standard online-learning notions. This  
+viewpoint 
+% yields a plug-and-play paradigm, enabling 
+enables us to recover and sharpen existing results, extend them to general proper scoring losses, and deliver new matching lower bounds, 
+in a unified and modular way. 
+% without technically involved analysis.
+A natural direction for future work is to 
+push this approach further—both to identify additional achievable guarantees and to improve online forecasting more broadly.
+% further exploit this paradigm, identifying what additional guarantees we can achieve, and use it to improve online forecasting pipelines more broadly. 
+Another open question is whether one can simultaneously achieve an $O(|Q|\log T)$ calibeating rate and $\smash{\tilde{O}(T^{\frac{1}{3}})}$ calibration for the binary case, matching the best known bounds for each objective, and whether analogous simultaneous guarantees 
+hold
+% can be obtained 
+beyond the Brier loss. In fact, the meta-algorithm developed in \Cref{sec:simultaneous-calibration-calibeating} suggests a general recipe that may apply more broadly. Whenever one can identify an appropriate discretization of the prediction space, a compatible rounding scheme with controlled loss guarantees, and a mechanism for upgrading pseudo-swap regret to true swap regret, the same framework should yield analogous extensions to other loss functions.

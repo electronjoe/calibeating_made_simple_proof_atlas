@@ -1,0 +1,371 @@
+{
+  "statement_only": true,
+  "contract": "Contracts/StatementContract.lean",
+  "expected": "Statements.ThmUpperBound",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/StatementContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+    "Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+    "Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+    "Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+    "Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+    "Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+    "lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+    "lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 488,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.ThmUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 K T loss \u03b1 A q y,\\n  0 < T \u2227 Statements.IsProperLoss loss \u2227 ConcaveOn \u211d (Set.Ici 0) \u03b1 \u2227 Statements.HasOnlineRegret loss A fun n => \u03b1 \u2191n\"}",
+  "statement": {
+    "expected": "Statements.ThmUpperBound",
+    "sha256": "3b502a31a3be068d1ea5015ea7996f8216cfd877365fd3231caa1b4492d61ba0",
+    "constants": [
+      {
+        "name": "Statements.HasOnlineRegret",
+        "file": "Statements/Core.lean",
+        "lines": [
+          153,
+          156
+        ],
+        "sha256": "5c0aa72ee3b678fe55ed63b5a7c3a13a2a5901f4a2e787e7ffc3e7f1ccd9dfd5",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 Statements.OnlineAlg K \u2192 (Nat \u2192 Real) \u2192 Prop := fun {K} loss A \u03b1 =>\n  \u2200 (T : Nat) (y : Fin T \u2192 Fin K), LE.le (Statements.regret loss (Statements.runOnlineAlg A y) y) (\u03b1 T)"
+      },
+      {
+        "name": "Statements.IsProperLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          35,
+          37
+        ],
+        "sha256": "84602db69a7aa64b6f51db53e0306c1ae9a20dcc6ad4ca2c94d4948afdecdd1d",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 Prop := fun {K} loss =>\n  \u2200 (q p : Statements.Simplex K), LE.le (Statements.expectedLoss loss q q) (Statements.expectedLoss loss p q)"
+      },
+      {
+        "name": "Statements.OnlineAlg",
+        "file": "Statements/Core.lean",
+        "lines": [
+          144,
+          147
+        ],
+        "sha256": "730fa969de1437b932c816c231d2195199fce9f54433ca1ed7b755cdbc7a05b5",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Type := fun K => (t : Nat) \u2192 (Fin t \u2192 Fin K) \u2192 Statements.Simplex K"
+      },
+      {
+        "name": "Statements.Simplex",
+        "file": "Statements/Core.lean",
+        "lines": [
+          19,
+          23
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Type"
+      },
+      {
+        "name": "Statements.Simplex.mk",
+        "file": "Statements/Core.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "c1c8cea2ae70b2b9651fe1d03ec00229d749e5b6c00286105c5255485d139690",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192\n  (prob : Fin K \u2192 Real) \u2192\n    (\u2200 (k : Fin K), LE.le 0 (prob k)) \u2192 Eq (Finset.univ.sum fun k => prob k) 1 \u2192 Statements.Simplex K"
+      },
+      {
+        "name": "Statements.Simplex.prob",
+        "file": "Statements/Core.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "90f36f57785c2b78399bdc188384165e7923b226bd082a637e4438ec6ea94937",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 Statements.Simplex K \u2192 Fin K \u2192 Real := fun K self => self.1"
+      },
+      {
+        "name": "Statements.ThmUpperBound",
+        "file": "Statements/Calibeating.lean",
+        "lines": [
+          17,
+          29
+        ],
+        "sha256": "3d0c53ad45a8338e3472b9063456c2dd090614d05fa918665df50009280bf336",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {K T : Nat},\n  LT.lt 0 T \u2192\n    \u2200 (loss : Statements.Simplex K \u2192 Fin K \u2192 Real),\n      Statements.IsProperLoss loss \u2192\n        \u2200 (\u03b1 : Real \u2192 Real),\n          ConcaveOn Real (Set.Ici 0) \u03b1 \u2192\n            \u2200 (A : Statements.OnlineAlg K),\n              (Statements.HasOnlineRegret loss A fun n => \u03b1 \u2191n) \u2192\n                \u2200 (q : Fin T \u2192 Statements.Simplex K) (y : Fin T \u2192 Fin K),\n                  LE.le\n                    (HSub.hSub (Statements.cumLoss loss (Statements.algCalibeatingFromRegret A q y) y)\n                      (Statements.refinementScore loss q y))\n                    (HMul.hMul (\u2191(Statements.distinctForecasts q).card)\n                      (\u03b1 (HDiv.hDiv \u2191T \u2191(Statements.distinctForecasts q).card)))"
+      },
+      {
+        "name": "Statements.algCalibeatingFromRegret",
+        "file": "Statements/Core.lean",
+        "lines": [
+          203,
+          211
+        ],
+        "sha256": "f0deed0298e43acb9433ace2062ce41959c67e8d043f8d914a1616823ce5c5b7",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 Statements.OnlineAlg K \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 (Fin T \u2192 Fin K) \u2192 Fin T \u2192 Statements.Simplex K := fun {K T} A q y t =>\n  let past := Finset.filter (fun s => And (LT.lt \u2191s \u2191t) (Eq (q s) (q t))) Finset.univ;\n  have ordered := past.orderEmbOfFin \u22ef;\n  A past.card fun i => y (ordered i)"
+      },
+      {
+        "name": "Statements.algCalibeatingFromRegret._proof_1",
+        "file": "Statements/Core.lean",
+        "lines": null,
+        "sha256": "4be74841feda3cbeea81c67105e15c4237ed07e0eeb9cd2e9ac12e5226262f69",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {K T : Nat} (q : Fin T \u2192 Statements.Simplex K) (t : Fin T),\n  Eq (Finset.filter (fun s => And (LT.lt \u2191s \u2191t) (Eq (q s) (q t))) Finset.univ).card\n    (Finset.filter (fun s => And (LT.lt \u2191s \u2191t) (Eq (q s) (q t))) Finset.univ).card"
+      },
+      {
+        "name": "Statements.bestConstLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          117,
+          120
+        ],
+        "sha256": "58984444acf3d1ee09891923f406d6118a0c2afc88dccae974d9ccae5204370e",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 (Fin T \u2192 Fin K) \u2192 Real := fun {K T} loss y => Statements.subsetBestConstLoss loss Finset.univ y"
+      },
+      {
+        "name": "Statements.binIndices",
+        "file": "Statements/Core.lean",
+        "lines": [
+          52,
+          55
+        ],
+        "sha256": "9ef982b78001ac2b6d12a084d94a185593a4a06a7f8d2317c20dba2c4e069b0f",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 Statements.Simplex K \u2192 Finset (Fin T) := fun {K T} q v => Finset.filter (fun t => Eq (q t) v) Finset.univ"
+      },
+      {
+        "name": "Statements.cumLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          47,
+          50
+        ],
+        "sha256": "23dc0af0b26a6a08251f0690025032108a83ad66f10cd4e4e5f776e17b331b51",
+        "noncomputable": false,
+        "pp_no_notation": "{K T : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 (Fin T \u2192 Fin K) \u2192 Real := fun {K T} loss p y => Finset.univ.sum fun t => loss (p t) (y t)"
+      },
+      {
+        "name": "Statements.distinctForecasts",
+        "file": "Statements/Core.lean",
+        "lines": [
+          61,
+          64
+        ],
+        "sha256": "2dabb4682f4d3991e72ef2d413c3b968e195c97dd95889e08c9e9fd39a04aa39",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 Finset (Statements.Simplex K) := fun {K T} q => Finset.image q Finset.univ"
+      },
+      {
+        "name": "Statements.expectedLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          31,
+          33
+        ],
+        "sha256": "0372903a4f6e9bbfed565a6f2d5dd36eb17b90f342861fb88d3a4b5058aa62fb",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 Statements.Simplex K \u2192 Statements.Simplex K \u2192 Real := fun {K} loss p q => Finset.univ.sum fun k => HMul.hMul (q.prob k) (loss p k)"
+      },
+      {
+        "name": "Statements.refinementScore",
+        "file": "Statements/Core.lean",
+        "lines": [
+          107,
+          110
+        ],
+        "sha256": "236ba0d956e8e90cac8aac924e03d6c63d8d7133b9b9c7ccae8936db2310c3d2",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 (Fin T \u2192 Fin K) \u2192 Real := fun {K T} loss q y =>\n  (Statements.distinctForecasts q).sum fun v => Statements.subsetBestConstLoss loss (Statements.binIndices q v) y"
+      },
+      {
+        "name": "Statements.regret",
+        "file": "Statements/Core.lean",
+        "lines": [
+          122,
+          125
+        ],
+        "sha256": "c1c17ae6c4a53cda50400b193eca36e08c53457ed9a4656566be0a48642d41e9",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 (Fin T \u2192 Statements.Simplex K) \u2192 (Fin T \u2192 Fin K) \u2192 Real := fun {K T} loss p y => HSub.hSub (Statements.cumLoss loss p y) (Statements.bestConstLoss loss y)"
+      },
+      {
+        "name": "Statements.runOnlineAlg",
+        "file": "Statements/Core.lean",
+        "lines": [
+          149,
+          151
+        ],
+        "sha256": "88a72323bb5d61f45de72d0dd80ec099bb4e6ab9245984f050fbb425276117d3",
+        "noncomputable": false,
+        "pp_no_notation": "{K T : Nat} \u2192 Statements.OnlineAlg K \u2192 (Fin T \u2192 Fin K) \u2192 Fin T \u2192 Statements.Simplex K := fun {K T} A y t => A \u2191t fun s => y \u27e8\u2191s, \u22ef\u27e9"
+      },
+      {
+        "name": "Statements.runOnlineAlg._proof_1",
+        "file": "Statements/Core.lean",
+        "lines": null,
+        "sha256": "b5615a2b141e297d347398fa9049880246f026c4018c98851c09f126cfdbe573",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {T : Nat} (t : Fin T) (s : Fin \u2191t), LT.lt (\u2191s) T"
+      },
+      {
+        "name": "Statements.subsetBestConstLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          99,
+          105
+        ],
+        "sha256": "bfa598e9378959874744a657420269503f54f922106d4f6ceffb60a4ace08852",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (Statements.Simplex K \u2192 Fin K \u2192 Real) \u2192 Finset (Fin T) \u2192 (Fin T \u2192 Fin K) \u2192 Real := fun {K T} loss S y =>\n  dite S.Nonempty (fun hS => S.sum fun t => loss (Statements.subsetEmpDist S hS y) (y t)) fun hS => 0"
+      },
+      {
+        "name": "Statements.subsetEmpDist",
+        "file": "Statements/Core.lean",
+        "lines": [
+          71,
+          92
+        ],
+        "sha256": "679dc6bb5937f2c9bf03c53bf4930b9486c87bad025f61a1a59ef5538f4892f5",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 (S : Finset (Fin T)) \u2192 S.Nonempty \u2192 (Fin T \u2192 Fin K) \u2192 Statements.Simplex K := fun {K T} S hS y => { prob := Statements.subsetEmpDistProb S y, nonneg := \u22ef, sum_eq_one := \u22ef }"
+      },
+      {
+        "name": "Statements.subsetEmpDist._proof_1",
+        "file": "Statements/Core.lean",
+        "lines": null,
+        "sha256": "8566be2ec495290bd83f6f31a92f403d64071c29a66270e71d6d67fb73ba4e79",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {K T : Nat} (S : Finset (Fin T)) (y : Fin T \u2192 Fin K) (k : Fin K), LE.le 0 (Statements.subsetEmpDistProb S y k)"
+      },
+      {
+        "name": "Statements.subsetEmpDist._proof_2",
+        "file": "Statements/Core.lean",
+        "lines": null,
+        "sha256": "96fb4ffb3e26a928c206da7978eafcc6b7d802fea4f8d5758a15dfd7aa2f82dc",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {K T : Nat} (S : Finset (Fin T)),\n  S.Nonempty \u2192 \u2200 (y : Fin T \u2192 Fin K), Eq (Finset.univ.sum fun k => Statements.subsetEmpDistProb S y k) 1"
+      },
+      {
+        "name": "Statements.subsetEmpDistProb",
+        "file": "Statements/Core.lean",
+        "lines": [
+          66,
+          69
+        ],
+        "sha256": "cb56ac62b10b113926fd048d5b365cf26b888de48b4364d49bfe90fbbaa49bd6",
+        "noncomputable": true,
+        "pp_no_notation": "{K T : Nat} \u2192 Finset (Fin T) \u2192 (Fin T \u2192 Fin K) \u2192 Fin K \u2192 Real := fun {K T} S y k => HDiv.hDiv (S.sum fun t => ite (Eq (y t) k) 1 0) \u2191S.card"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.ThmUpperBound",
+      "file": "Statements/Calibeating.lean",
+      "lines": [
+        17,
+        29
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.subsetEmpDistProb",
+      "file": "Statements/Core.lean",
+      "lines": [
+        66,
+        69
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ],
+  "expected_witness_proposition": "\u2203 K T loss \u03b1 A q y,\n  0 < T \u2227 Statements.IsProperLoss loss \u2227 ConcaveOn \u211d (Set.Ici 0) \u03b1 \u2227 Statements.HasOnlineRegret loss A fun n => \u03b1 \u2191n",
+  "reachable_local_defs": 23
+}

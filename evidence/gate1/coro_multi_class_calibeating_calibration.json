@@ -1,0 +1,140 @@
+{
+  "statement_only": true,
+  "contract": "Contracts/StatementContract.lean",
+  "expected": "Statements.CoroMultiClassCalibeatingCalibration",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/StatementContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+    "Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+    "Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+    "Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+    "Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+    "Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+    "lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+    "lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 488,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.CoroMultiClassCalibeatingCalibration' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 K T, 3 \u2264 K \u2227 3 \u2264 T\"}",
+  "statement": {
+    "expected": "Statements.CoroMultiClassCalibeatingCalibration",
+    "sha256": "e31fa9ba22651c4b1148cfe36ec48eb907921bae13224b03a17ed4fa6613fce2",
+    "constants": [
+      {
+        "name": "Statements.CoroMultiClassCalibeatingCalibration",
+        "file": "Statements/Calibration.lean",
+        "lines": [
+          226,
+          235
+        ],
+        "sha256": "813bba5311a09d0b06342342042df2bc8b76455ce9514f99f79d7caa8623ff24",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (K T : Nat),\n  LE.le 3 K \u2192\n    LE.le 3 T \u2192\n      have \u03b5 := HPow.hPow (HDiv.hDiv (Real.log \u2191T) \u2191T) (HDiv.hDiv 1 (HAdd.hAdd (\u2191K) 1));\n      And (LT.lt 0 \u03b5)\n        (And (LT.lt \u03b5 1)\n          (And\n            (LE.le (HMul.hMul (HPow.hPow \u03b5 2) \u2191T)\n              (HMul.hMul (HPow.hPow (\u2191T) (HDiv.hDiv (HSub.hSub (\u2191K) 1) (HAdd.hAdd (\u2191K) 1))) (Real.log \u2191T)))\n            (LE.le (HPow.hPow \u03b5 (Neg.neg (HSub.hSub (\u2191K) 1)))\n              (HPow.hPow (\u2191T) (HDiv.hDiv (HSub.hSub (\u2191K) 1) (HAdd.hAdd (\u2191K) 1))))))"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.CoroMultiClassCalibeatingCalibration",
+      "file": "Statements/Calibration.lean",
+      "lines": [
+        226,
+        235
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.CoroMultiClassCalibeatingCalibration",
+      "file": "Statements/Calibration.lean",
+      "lines": [
+        226,
+        235
+      ],
+      "construct": "Real.log"
+    }
+  ],
+  "expected_witness_proposition": "\u2203 K T, 3 \u2264 K \u2227 3 \u2264 T",
+  "reachable_local_defs": 1
+}

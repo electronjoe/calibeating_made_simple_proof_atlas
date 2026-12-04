@@ -1,0 +1,190 @@
+{
+  "statement_only": true,
+  "contract": "Contracts/StatementContract.lean",
+  "expected": "Statements.LemBM",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/StatementContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+    "Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+    "Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+    "Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+    "Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+    "Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+    "lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+    "lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 488,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.LemBM' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 K T \u03b5 C\u2082 M z H y \u03c0 \u03c3,\\n  2 \u2264 K \u2227\\n    1 \u2264 T \u2227\\n      0 < \u03b5 \u2227\\n        \u03b5 < 1 \u2227\\n          0 \u2264 C\u2082 \u2227\\n            \u2200 (q : Statements.Simplex K) (y : Fin K),\\n              \u2211 i, (H q).prob i * Statements.brierLoss (z i) y \u2264 Statements.brierLoss q y + C\u2082 * \u03b5 ^ 2\"}",
+  "statement": {
+    "expected": "Statements.LemBM",
+    "sha256": "61ec3812d2ecf5158dee812a1f25c43217879f72ab6f918495068914c5e0bdb6",
+    "constants": [
+      {
+        "name": "Statements.LemBM",
+        "file": "Statements/Calibration.lean",
+        "lines": [
+          33,
+          52
+        ],
+        "sha256": "5c4469fd0dcf9d43bfd1d9a40289b488779d9cafbb92234990f0623743f16fd0",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (K T : Nat),\n  LE.le 2 K \u2192\n    LE.le 1 T \u2192\n      \u2200 (\u03b5 : Real),\n        LT.lt 0 \u03b5 \u2192\n          LT.lt \u03b5 1 \u2192\n            \u2200 (C\u2082 : Real),\n              LE.le 0 C\u2082 \u2192\n                \u2200 (M : Nat) (z : Fin M \u2192 Statements.Simplex K) (H : Statements.Simplex K \u2192 Statements.Simplex M),\n                  (\u2200 (q : Statements.Simplex K) (y : Fin K),\n                      LE.le (Finset.univ.sum fun i => HMul.hMul ((H q).prob i) (Statements.brierLoss (z i) y))\n                        (HAdd.hAdd (Statements.brierLoss q y) (HMul.hMul C\u2082 (HPow.hPow \u03b5 2)))) \u2192\n                    Exists fun alg =>\n                      \u2200 (y : Fin T \u2192 Fin K) (\u03c0 : Fin T \u2192 Statements.Simplex M) (\u03c3 : Fin M \u2192 Statements.Simplex K),\n                        have A := fun t => alg t fun s => Prod.mk (y \u27e8\u2191s, \u22ef\u27e9) (\u03c0 \u27e8\u2191s, \u22ef\u27e9);\n                        LE.le\n                          (Finset.univ.sum fun t =>\n                            Finset.univ.sum fun j =>\n                              HMul.hMul ((\u03c0 t).prob j)\n                                (Finset.univ.sum fun i =>\n                                  HMul.hMul ((A t j).prob i) (Statements.brierLoss (z i) (y t))))\n                          (HAdd.hAdd\n                            (Finset.univ.sum fun t =>\n                              Finset.univ.sum fun j => HMul.hMul ((\u03c0 t).prob j) (Statements.brierLoss (\u03c3 j) (y t)))\n                            (HAdd.hAdd (HMul.hMul (\u2191M) (HMul.hMul 4 (HAdd.hAdd 1 (Real.log \u2191T))))\n                              (HMul.hMul (HMul.hMul C\u2082 (HPow.hPow \u03b5 2)) \u2191T)))"
+      },
+      {
+        "name": "Statements.LemBM._proof_1",
+        "file": "Statements/Calibration.lean",
+        "lines": null,
+        "sha256": "10420dd6ece0aee4d3f0520f7fdee38f9551b097d37416a148823b887b0fadaf",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (T : Nat) (t : Fin T) (s : Fin \u2191t), LT.lt (\u2191s) T"
+      },
+      {
+        "name": "Statements.LemBM._proof_2",
+        "file": "Statements/Calibration.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.Simplex",
+        "file": "Statements/Core.lean",
+        "lines": [
+          19,
+          23
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Type"
+      },
+      {
+        "name": "Statements.Simplex.mk",
+        "file": "Statements/Core.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "c1c8cea2ae70b2b9651fe1d03ec00229d749e5b6c00286105c5255485d139690",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192\n  (prob : Fin K \u2192 Real) \u2192\n    (\u2200 (k : Fin K), LE.le 0 (prob k)) \u2192 Eq (Finset.univ.sum fun k => prob k) 1 \u2192 Statements.Simplex K"
+      },
+      {
+        "name": "Statements.Simplex.prob",
+        "file": "Statements/Core.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "90f36f57785c2b78399bdc188384165e7923b226bd082a637e4438ec6ea94937",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 Statements.Simplex K \u2192 Fin K \u2192 Real := fun K self => self.1"
+      },
+      {
+        "name": "Statements.brierLoss",
+        "file": "Statements/Core.lean",
+        "lines": [
+          43,
+          45
+        ],
+        "sha256": "4a4f648b2210f8f950a604ca578b05c7e12236e865a57e0da36a96a513f5e6c5",
+        "noncomputable": false,
+        "pp_no_notation": "{K : Nat} \u2192 Statements.Simplex K \u2192 Fin K \u2192 Real := fun {K} p y => Finset.univ.sum fun k => HPow.hPow (HSub.hSub (p.prob k) (ite (Eq k y) 1 0)) 2"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.LemBM",
+      "file": "Statements/Calibration.lean",
+      "lines": [
+        33,
+        52
+      ],
+      "construct": "Real.log"
+    }
+  ],
+  "expected_witness_proposition": "\u2203 K T \u03b5 C\u2082 M z H y \u03c0 \u03c3,\n  2 \u2264 K \u2227\n    1 \u2264 T \u2227\n      0 < \u03b5 \u2227\n        \u03b5 < 1 \u2227\n          0 \u2264 C\u2082 \u2227\n            \u2200 (q : Statements.Simplex K) (y : Fin K),\n              \u2211 i, (H q).prob i * Statements.brierLoss (z i) y \u2264 Statements.brierLoss q y + C\u2082 * \u03b5 ^ 2",
+  "reachable_local_defs": 7
+}

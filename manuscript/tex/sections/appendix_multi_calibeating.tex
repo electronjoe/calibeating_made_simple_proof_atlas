@@ -1,0 +1,44 @@
+\section{Omitted Proofs in \Cref{sec: multi-calibeating}}
+
+\label{app:multicalibeating}
+
+
+\subsection{Proof of \Cref{thm:lower bound-multi-calibeating}}
+
+\thmlowerboundmulticalibeating*
+
+\begin{proof}
+First, for any realization of expert predictions $\{p^{(n)}_t\}_{t\in[T],n\in[N]}$ and outcomes $y_{1:T}$, consider the multi-calibeaing problem with the same outcome sequence and the external forecasts $q^{(n)}_t=p^{(n)}_t$ for any $t\in [T]$ and $n\in [N]$ (Recall that the experts problem and multi-calibeating only differ in the benchmarks). By \Cref{lmm:operational-form},
+%
+\begin{align*}
+ R_{T}(q^{(n)}_{1:T},y_{1:T})
+=
+\sum_{p}\min_{u\in\Delta_K}\sum_{t\le T:\,q_t^{(n)}=p}\ell(u,y_t)
+ \le 
+\sum_{p}\sum_{t\le T:\,q_t^{(n)}=p}\ell(p,y_t)
+=
+\sum_{t=1}^{T}\ell(q_t^{(n)},y_t),	
+\end{align*}
+%
+where the inequality chooses $u=p$ in each bin. Taking $\min_{n\in[N]}$ on both sides yields
+%
+\begin{align*}
+\min_{n\in[N]} R_{T}(q^{(n)}_{1:T},y_{1:T})
+ \le\
+\min_{n\in[N]}\sum_{t=1}^{T}\ell(q_t^{(n)},y_t).
+\end{align*}
+%
+Therefore, for any predictions $p_{1:T}$,
+%
+\begin{align*}
+L_T(p_{1:T},y_{1:T}) - \min_{n\in[N]}R_T(q^{(n)}_{1:T},y_{1:T}) &\ge \sum_{t=1}^{T}\ell(p_t,y_t) - \min_{n\in[N]}\sum_{t=1}^{T}\ell(q_t^{(n)},y_t)\\
+&=
+\sum_{t=1}^{T}\ell(p_t,y_t) - \min_{n\in[N]} \sum_{t=1}^{T}\ell(p^{(n)}_t, y_t),
+\end{align*} 
+and multi-calibeating inherits the lower bound of the expert problem. 
+
+Second, consider the instances where $q^{(n)}_t = q_t$ for all $t\in [T]$, which is equivalent to beating only one external forecaster. Therefore, multi-calibeating inherits the lower bound of the calibeating problem. This completes the proof. 
+
+
+
+\end{proof}

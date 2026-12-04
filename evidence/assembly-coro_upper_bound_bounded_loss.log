@@ -1,0 +1,2 @@
+'Assembly.coro_upper_bound_bounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROOF-ATLAS-DECL-KIND theorem

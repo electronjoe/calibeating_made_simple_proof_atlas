@@ -1,0 +1,123 @@
+\section{Calibeating $=$ No-Regret Learning}
+\label{sec: calibeating}
+
+This section considers the calibeating problem, i.e., when there is only one external forecast every round. 
+%
+Let $Q\coloneqq \{q_t: t\in [T]\}$ denote the set of distinct external forecast values that appear over the horizon.%
+\footnote{We also use $Q$ to denote the set of possible external forecast values for lower bound results.} 
+\citet{foster2023calibeating} study the Brier and log losses and give algorithms 
+with calibeating rate of $O(|Q|\log T)$. 
+We recover and extend their results by reductions to no-regret learning. 
+
+First, define the regret of predictions $p_{1:T}$ under outcomes $y_{1:T}$ to be
+%
+\begin{align*}
+\reg_T(p_{1:T},y_{1:T})
+\coloneqq
+\sum_{t=1}^T \ell(p_t,y_t)
+-
+\min_{p\in\simplex}\sum_{t=1}^T \ell(p,y_t)~.
+\end{align*}
+We say an algorithm has (expected-)regret of $\alpha(T)$ if $\reg_T (p_{1:T},y_{1:T}) \leq \alpha(T)$ always holds (in expectation). 
+%
+The following theorem shows that calibeating reduces to no-regret learning. 
+
+\begin{theorem}
+\label{thm:upper bound}
+For any proper loss $\ell$ and any online algorithm $\mathsf{A}$ with regret $\alpha(T)$,
+where $\alpha$ is a concave function, \Cref{alg:calibeating-from-regret} is $|Q|\alpha(T/|Q|)$-calibeating.
+\end{theorem}
+
+\begin{proof}
+The reduction partitions the rounds $t \in [T]$ by the external forecast value $q_t$, and runs an independent copy of the no-regret learner $\mathsf{A}$ for each forecast value. 
+Formally, 
+for any external forecast $q$ that appeared at least once, run a separate copy of $\mathsf{A}$, denoted as $\mathsf{A}_q$, on the subset of rounds $\calI_q\coloneq \{t: q_t = q\}$. 
+For each subsequence, we have
+\begin{align*}
+    \sum_{t: q_t=q}\ell(p_t,y_t) - \min_{p\in\simplex}\sum_{t: q_t=q}\ell(p,y_t) \leq \alpha(n_T(q))~.
+\end{align*}
+
+Summing up over all the subsequences and by \Cref{lmm:operational-form}, we have 
+%
+\begin{align*}
+L_T(p_{1:T},y_{1:T}) - R_T(q_{1:T},y_{1:T}) 
+& \leq \sum_{q}\alpha(n_T(q)) \\
+& \leq |Q| \alpha \left(\frac{\sum_{q}n_T(q)}{|Q|}\right) \tag{Jensen's inequality} \\
+& = |Q| \alpha \left(\frac{T}{|Q|}\right)~,
+\end{align*}
+%%
+which finishes the proof.
+\end{proof}
+\begin{algorithm}
+\DontPrintSemicolon
+\caption{Calibeating by Bin-Wise No-Regret}
+\label{alg:calibeating-from-regret}
+\KwIn{Online learner $\mathsf{A}$.}
+\For{$t = 1$ \KwTo $T$}{
+  \tcp{prediction}
+    Observe external forecasts $q_t\in\Delta_K$.\\
+    \If{$\mathsf{A}_{q_t}$ is uninitialized}{
+        Initialize a fresh copy $\mathsf{A}_{q_t} \leftarrow \mathsf{A}$. 
+    }
+    Query $\mathsf{A}_{q_t}$ and obtain prediction $p_t \in \simplex$.\\[0.5ex]
+    \tcp{update}
+    Observe outcome $y_t$ and incur loss $\ell(p_t,y_t)$.\\
+    Update $\mathsf{A}_{q_t}$ with $y_t$.
+}
+\end{algorithm}
+
+We note that common regret bounds obtained for standard online algorithms are all concave in $T$, e.g., they are often of the form $O((\log T)^\alpha T^{\beta})$ for some $\alpha>0$ and $\beta \in [0,1)$. The algorithm of \citet{foster2023calibeating} can be recovered as a special case of \Cref{thm:upper bound}, with the online algorithm being \ac{FTL} (with a standard interior restriction for the log loss to avoid the unbounded boundary).
+Moreover, \Cref{thm:upper bound} readily obtains $O(\sqrt{|Q|KT})$ for bounded proper losses~\citep{luo2024optimal} and $O(|Q|\log T)$ for mixable losses~\citep{hazan2007logarithmic}, which encompasses Brier and log losses as special cases. 
+
+
+
+\begin{corollary}
+\label{coro:upper-bound-bounded-loss}
+For bounded proper loss $\ell$, instantiating the online learner in \Cref{thm:upper bound} with the follow-the-perturbed-leader algorithm of \citet{luo2024optimal}  yields an algorithm with expected calibeating rate of $O(\sqrt{|Q|KT})$.
+\end{corollary}
+
+We note that, inherited from the no-regret guarantees in \citet{luo2024optimal}, the algorithm in \Cref{coro:upper-bound-bounded-loss} can actually achieve $O(\sqrt{|Q|KT})$ \emph{simultaneously} for all bounded proper losses. 
+
+\begin{definition}
+\label{def:exp-concavity}
+A convex function $\ell(\cdot)$ is $\eta$-mixable if  for any probability distribution $\pi \in \Delta(\Delta_K)$, there exists a prediction $p_\pi \in \Delta_K$ such that
+$e^{-\eta \ell(p_\pi, y)} \geq \int e^{-\eta \ell(p,y)} \pi(\mathrm{d} p)$ holds for all $y \in \calE$.
+\end{definition}
+
+\begin{corollary}
+\label{coro:upper-bound-mixable}
+For an $\eta$-mixable loss  $\ell$ (e.g., Brier and log losses), instantiating the online learner in \Cref{thm:upper bound} with \ac{EWOO}~\citep{hazan2007logarithmic}  yields an algorithm with expected calibeating rate of  $O(|Q| \log T)$.
+\end{corollary}
+
+Besides the upper bound, we also prove that any lower bound for no-regret learning with a proper loss implies a lower bound for calibeating.
+Combining with \Cref{thm:upper bound}, our results show that calibeating is minimax-equivalent to regret minimization.  We defer the proof to \Cref{app:lower-bound}. 
+
+\begin{restatable}{theorem}{thmlowerbound}
+\label{thm:lower bound}
+For any proper loss  $\ell$, denote the optimal regret bound as
+%
+\begin{align}
+\label{eq:lower-bound-regret}
+\beta(T) \coloneqq \inf_{\mathsf{A}} \sup _{y_{1:T}\in \calE^T} \mathbb{E}_{p_{1:T}\sim \mathsf{A}}\left[\sum_{t=1}^T \ell\left(p_t, y_t\right)-\min _{p \in \simplex} \sum_{t=1}^T \ell\left(p, y_t\right) \right]
+~,
+\end{align}
+where $\mathsf{A}$ ranges over (possibly randomized) online algorithms. 
+Then, every algorithm is at best $|Q| \beta(\lfloor T / |Q|\rfloor)$-calibeating.
+
+\end{restatable}
+
+
+Combining \Cref{thm:lower bound} with known regret lower bounds for bounded proper losses~\citep{luo2024optimal} and Brier and log losses~\citep{cesabianchi2006prediction} yields the following. 
+
+\begin{corollary}
+\label{coro:lower-bound-bounded-loss}
+There exist bounded proper losses 
+with calibeating rate
+at least $\Omega(\sqrt{|Q|KT})$.
+\end{corollary}
+
+\begin{corollary}
+\label{coro:lower-bound-brier-log}
+For the Brier and log losses, the calibeating rate is at least $\Omega (|Q|\log (T/|Q|))$. 
+\end{corollary}
+

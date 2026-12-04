@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{packages}
+\input{macros}
+
+\input{acronyms}
+\addbibresource{ref.bib}
+
+\title{Calibeating Made Simple}
+\author{Yurong Chen$^{1}$, Zhiyi Huang$^{2}$, Michael I. Jordan$^{1,3}$, Haipeng Luo$^{4}$\\
+    $^1$Inria, École Normale Supérieure, PSL Research University \\
+    $^2$The University of Hong Kong  \\
+    $^3$University of California, Berkeley \\
+    $^4$University of Southern California \\
+    \email{yurong.chen@inria.fr},
+    \email{zhiyi@cs.hku.hk},\\
+    \email{jordan@cs.berkeley.edu},
+    \email{haipengl@usc.edu}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+We study calibeating, the problem of post-processing external forecasts online to minimize cumulative losses and match an informativeness-based benchmark. 
+Unlike prior work, which analyzed calibeating for specific losses with specific arguments, we reduce calibeating to existing online learning techniques and obtain results for general proper losses.
+More concretely,
+we first show that calibeating is minimax-equivalent to regret minimization. 
+This recovers the $O(\log T)$ calibeating rate of \citet{foster2023calibeating} for the Brier and log losses and its optimality,
+and yields new optimal calibeating rates for mixable losses and general bounded losses.
+Second, we prove that multi-calibeating is minimax-equivalent to the combination of calibeating and the  classical expert problem.
+This yields new optimal multi-calibeating rates for mixable losses, including Brier and log losses, and general bounded losses.
+Finally, we obtain new bounds for achieving calibeating and calibration simultaneously for the Brier loss.
+For binary predictions, our result gives the first calibrated algorithm that at the same time also achieves the optimal $O(\log T)$ calibeating rate.
+\end{abstract}
+
+
+
+\input{sections/introduction.tex}
+
+\input{sections/preliminaries.tex}
+
+\input{sections/calibeating.tex}
+
+\input{sections/multi-calibeating.tex}
+
+\input{sections/calibeating_calibration.tex}
+
+\input{sections/conclusion}
+
+\appendix
+
+\input{sections/appendix_calibeating}
+
+\input{sections/appendix_multi_calibeating}
+
+\input{sections/appendix_calibeating_calibration}
+
+
+\printbibliography
+
+
+\end{document}

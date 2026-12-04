@@ -1,0 +1,2 @@
+'Assembly.coro_lower_bound_brier_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROOF-ATLAS-DECL-KIND theorem

@@ -1,0 +1,57 @@
+\section{Omitted Proofs in \Cref{sec: calibeating}}
+
+\label{app:calibeating}
+
+\subsection{Proof of \Cref{thm:lower bound}}
+\label{app:lower-bound}
+
+\thmlowerbound*
+
+\begin{proof}
+We prove a general result that, for any integers $T_q\geq T_0$ with $\sum_{q\in Q} T_q=T $, we have, 
+%
+\begin{align*}
+\inf _{\mathsf{A}} \sup _{\left(q_{1:T}, y_{1:T}\right)} \mathbb{E}_{p_{1:T}\sim \mathsf{A}}\left[L_T(p_{1:T},y_{1:T}) - R_T(q_{1:T},y_{1:T}) \right] \geq  \sum_{q\in Q} \beta\left(T_q\right).
+\end{align*}
+%
+
+By Yao's minimax principle, \eqref{eq:lower-bound-regret} implies that, for any $T$,
+% $\geq T_0$, 
+there exists a distribution $\mathrm{S}_T \in \Delta(\calE^T)$ such that
+%
+%
+\begin{align}
+\label{eq:yao}	
+ \min_{\mathsf{D}} \E_{y_{1:T}\sim \mathrm{S}_T}\left[ \sum_{t=1}^T \ell\left(p_t, y_t\right)-\min _{p \in \simplex} \sum_{t=1}^T \ell\left(p, y_t\right) \right] \geq \beta(T),
+\end{align}
+%
+where the minimum is over deterministic online algorithms $\mathsf{D}$. 
+%
+
+For any $q$ and the corresponding $T_q$, let $\mathrm{S}_q = \mathrm{S}_{T_q}$ be the distribution guaranteed by \eqref{eq:yao} at horizon $T_q$.
+Define the following distribution $\mathrm{S}$ over pairs$(q_{1:T}, y_{1:T})\in (Q\times \calE)^T$ as follows:
+%
+\begin{enumerate}
+    \item Choose disjoint index sets $\{\calI_q\}_{q\in Q}$ with $\calI_q\subseteq [T]$, $|\calI_q| = T_q$ and $\cup_{q\in Q}\calI_q = [T]$. Set $q_t = q$ for all $t \in \calI_q$. 
+    \item For each $q \in Q$, denote the subsequence of outcomes $y_t$s that $t\in \calI_q$ to be $y_{\calI_q} = (y_t)_{t \in \calI_q}$. Independently sample $y_{\calI_q}$ according to $\mathrm{S}_q$.
+\end{enumerate}
+%
+Then by definition and the additivity of sums of expectations,
+%
+\begin{align*}
+\MoveEqLeft{\min_{\mathsf{D}} \E_{(q_{1:T},y_{1:T})\sim \mathrm{S}}\left[ L_T(p_{1:T},y_{1:T}) -  R_T(q_{1:T},y_{1:T}) \right]} \\
+&=  \min_{\mathsf{D}} \E_{(q_{1:T},y_{1:T})\sim \mathrm{S}}\left[ \sum_{q\in Q} \left(\sum_{t:q_t=q}\ell(p_t,y_t) - \min_{p\in\simplex}\sum_{t:q_t=q} \ell(p,y_t)\right)\right] \\
+&= \min_{\mathsf{D}} \sum_{q\in Q}\E_{y_{\calI_q}\sim S_q}\left[\sum_{t:q_t=q}\ell(p_t,y_t) - \min_{p\in\simplex}\sum_{t:q_t=q} \ell(p,y_t) \right]\\
+& \geq \sum_{q\in Q} \min_{\mathsf{D}}\E_{y_{\calI_q}\sim S_q}\left[\sum_{t:q_t=q}\ell(p_t,y_t) - \min_{p\in\simplex} \sum_{t:q_t=q} \ell(p,y_t) \right]\\
+& \geq  \sum_{q\in Q}\beta(T_q).
+\end{align*}
+%
+Therefore, since a randomized algorithm $A$ is a probability distribution over deterministic algorithms, it holds that
+%
+\begin{align*}
+    \MoveEqLeft{ \min_{\mathsf{A}} \sup_{\left(q_{1:T},y_{1:T}\right)} \E_{p_{1:T}\sim \mathsf{A}}\left[L_T(p_{1:T},y_{1:T}) -  R_T(q_{1:T},y_{1:T}) \right ]} \\
+     & \geq \min_{\mathsf{A}} \E_{(q_{1:T},y_{1:T})\sim \mathrm{S}}\left[ L_T(p_{1:T},y_{1:T}) -  R_T(q_{1:T},y_{1:T})\right] \geq \sum_{q\in Q}\beta(T_q)~.
+\end{align*}
+%
+Choosing balanced $T_q \in\{\lfloor T / |Q|\rfloor,\lceil T / |Q| \rceil\}$ completes the proof.
+\end{proof}

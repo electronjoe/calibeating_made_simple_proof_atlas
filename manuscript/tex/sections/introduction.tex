@@ -1,0 +1,132 @@
+\section{Introduction}
+
+\label{sec:introduction}
+
+
+Calibration has attracted growing attention in recent years as a desideratum for probabilistic prediction, motivated by the need to produce reliable probabilities for downstream decision-making~\citep{guo2017on}. 
+Despite its appeal as a benchmark for reliability, 
+however, 
+calibration is not necessarily a meaningful test of forecasting expertise.
+For example, online calibration can be achieved 
+by randomized strategies 
+without any knowledge of the data-generating process~\citep{foster1998asymptotic}.
+Hence, calibration alone cannot distinguish true expertise from uninformative procedures.
+
+To quantify and preserve forecasting expertise, 
+\citet{foster2023calibeating} introduced \emph{calibeating} in a post-processing setting. In this setting, an external forecaster (e.g., a machine learning model) outputs a probabilistic forecast at each round,  
+and then the learner produces its own forecast based on it. 
+It is known that for proper losses such as the Brier and log losses, the cumulative score can be decomposed into a calibration term, which measures the reliability, and a refinement term, which measures the informativeness and skill. This motivates the question of whether one can improve reliability without sacrificing skill. 
+Calibeating formalizes this goal by requiring the learner's  
+loss to be as small as the external forecaster's refinement score (in other words, to ``beat''
+the forecaster by its calibration error).
+
+Existing work~\citep{foster2023calibeating,lee2022online} establishes online calibeating guarantees for 
+the Brier and log losses,
+and studies extensions 
+such as 
+beating multiple forecasters (multi-calibeating) and imposing simultaneous calibration constraints. These results rely on loss-specialized
+analyses. More broadly, the fundamental statistical difficulty of calibeating and its relationship to standard online-learning problems have remained unclear, leaving open whether known bounds are optimal or how they 
+generalize beyond the Brier and log losses. 
+
+\subsection{Our Results}
+
+We study calibeating from an online-learning perspective. Rather than analyzing different losses on a case-by-case basis, we identify simple reductions from (multi-)calibeating to standard online-learning primitives. 
+This yields a ``plug-and-play'' analysis:
+by instantiating the reductions with classical online-learning algorithms, we obtain general upper and lower bounds in a modular way.
+
+\paragraph{Calibeating $=$ no-regret learning (\Cref{sec: calibeating}).}
+%
+We prove that calibeating is minimax-equivalent to regret minimization. 
+\Cref{thm:upper bound} gives a reduction that turns any no-regret learner with regret bound $\alpha(T)$ into a calibeating algorithm with a corresponding bound that scales with $|Q|$, the number of distinct 
+external forecast values over $T$ rounds.
+The reduction exploits the fact that the refinement benchmark decomposes across distinct forecast values, allowing one to treat each corresponding subsequence independently. 
+Instantiating this reduction recovers the $O(|Q|\log T)$ guarantees for the Brier and log losses from \citet{foster2023calibeating} and extends them to general mixable losses (\Cref{coro:upper-bound-mixable}).
+We also obtain an $O(\sqrt{|Q|T})$ bound for general bounded proper losses (\Cref{coro:upper-bound-bounded-loss}).
+Conversely, \Cref{thm:lower bound} provides a matching lower bound that completes the minimax-equivalence.
+
+
+\paragraph{Multi-calibeating $=$ calibeating $+$ expert problem (\Cref{sec: multi-calibeating}).}
+%
+Next, we present (in \Cref{thm:upper-bound-multi-calibeating})  a simple decomposition of multi-calibeating into calibeating and the expert problem: 
+run a separate calibeating subroutine for each forecaster to produce candidate predictions, then aggregate them with an expert algorithm.
+The resulting multi-calibeating guarantee is the sum of the calibeating bound and the expert regret bound.
+For mixable losses,
+we obtain a logarithmic bound of 
+$O(\log N +  |Q^{(n)}|\log T)$ (\Cref{coro:upper-bound-multi-mixable}), where $N$ is the number of forecasters and $Q^{(n)}$ is the set of distinct forecasts produced by forecaster $n$.
+This improves exponentially over the polynomial dependence on $N$ in \citet{foster2023calibeating} and the polynomial dependence on $T$ in \citet{lee2022online}. 
+We complement this with a lower-bound reduction (\Cref{thm:lower bound-multi-calibeating}),  showing that multi-calibeating inherits hardness from both the expert problem and the calibeating problem. 
+This yields matching lower bounds for Brier and log losses and shows the tightness of our results (\Cref{coro:lower-bound-multi-brier-log}). 
+
+\paragraph{Simultaneous (multi-)calibeating and calibration for Brier loss (\Cref{sec:simultaneous-calibration-calibeating}).}
+%
+Finally, we provide new bounds for achieving calibeating and calibration simultaneously. 
+We propose a meta-algorithm that tracks an arbitrary reference 
+algorithm
+while ensuring calibration (\Cref{thm:calibeating-calibration}).
+The construction employs two existing online learning primitives:
+the reduction by \cite{blum2007from} to enforce calibration via the calibration-swap-regret connection, and a two-expert algorithm by \citet{sani2014exploiting} to aggregate the predictions from the \ac{BM} reduction and the reference algorithm. 
+Instantiating the reference with the (multi-)calibeating algorithms from the previous sections, for the Brier loss, we obtain for the binary case  the optimal logarithmic (multi-)calibeating rate of $O(\log N + |Q^{(n)}|\log T)$
+while ensuring a sublinear $\ell_2$-calibration error of 
+order 
+$\tilde{O}(\sqrt{T})$ (\Cref{coro:binary-calibeating-calibration}).
+This improves the polynomial $T$-dependence on the calibeating side 
+in \citet{foster2023calibeating} and improves both sides compared to \citet{lee2022online}. 
+For multi-class outcomes, we derive explicit tradeoffs between (multi-)calibeating and calibration (\Cref{coro:multi-class-calibeating-calibration}). In particular, at one extreme, we recover the known dependence on $T$ for calibration~\citep{foster2023calibeating,fishelson2025full} while dropping the $|Q^{(n)}|$ dependence in \citet{foster2023calibeating}.
+For a summary of our results and comparisons with prior work, see \Cref{tab:main}.
+
+\newlength{\settingwidth}
+\settowidth{\settingwidth}{Simultaneous}
+\newlength{\lossclass}
+\settowidth{\lossclass}{Brier (multi-class)}
+\newlength{\ours}
+\settowidth{\ours}{$(O(\log T),\tilde O(\sqrt{T}))$\Cref{coro:binary-calibeating-calibration}}
+
+
+\begin{table}[t]
+\centering
+\small
+\caption{Comparison of prior and our guarantees  in $N$, $T$, $K$ (the number of outcomes), and $|Q|$ (we assume $|Q^{(n)}| = |Q|$ for simplicity). For simultaneous calibeating and calibration, the first rate is for calibeating and the second for calibration. We omit polynomial dependence on $K$ for presentation clarity, and $\tilde{O}$ omits logarithmic dependence on $T$. 
+The simultaneous results of \citet{foster2023calibeating} are only for calibeating (but not multi-calibeating), so we only show results for calibeating for comparison. 
+The results of \citet{lee2022online} are only for binary outcomes. }
+\label{tab:main}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{L{1.76cm} L{1.46cm} L{5.2cm} L{3.8cm}L{1.81cm}}
+\toprule
+Setting & Loss class & Prior work & \textbf{This paper} \\
+\midrule
+\multirow{4}{*}{Calibeating} & Mixable & -- & $\Theta(|Q|\log T)$ & (Cor.~\ref{coro:upper-bound-mixable}, \ref{coro:lower-bound-brier-log}) \\
+							& ~ - Brier & $\Theta(|Q|\log T)$~\footnotemark[1]  & \\
+							& ~ - Log & $O(|Q|\log T)$~\footnotemark[1] & \\[.5ex]
+							& Bounded & -- & $\Theta(\sqrt{|Q|KT})$ & (Cor.~\ref{coro:upper-bound-bounded-loss}, \ref{coro:lower-bound-bounded-loss})\\
+\midrule
+\multirow{5}{*}{\makecell{Multi-\\Calibeating}} & Mixable & -- & $\Theta(\log N + |Q|\log T)$ & (Cor.~\ref{coro:upper-bound-multi-mixable}, \ref{coro:lower-bound-multi-brier-log}) \\
+							& \multirow{3}{*}{~ - Brier} 	& $O((N+|Q|)\log T)$~\footnotemark[1] $O(\sqrt{NT}+|Q|\log T)$~\footnotemark[1] $\tilde{O}(\sqrt{|Q|}(\log N)^{\frac{1}{4}}T^{\frac{3}{4}} ) $~\footnotemark[2] & \\[2ex]
+& Bounded & -- & $\Theta(\sqrt{T\log N} + \sqrt{|Q|KT})$ & (Cor.~\ref{coro:upper-bound-multi-bounded-loss}, \ref{coro:lower-bound-multi-bounded})\\
+\midrule
+\multirow{3}{*}{\makecell{Calibeating \\\& Calibration}}
+& Brier & & \\
+& ~ - binary
+& $\tilde{O}(|Q|^{\frac{2}{3}}T^{\frac{1}{3}}), \tilde{O}(|Q|^{\frac{2}{3}}T^{\frac{1}{3}})$~\footnotemark[1] & $O(|Q|\log T), \tilde O(\sqrt{T})$ & (Cor.~\ref{coro:binary-calibeating-calibration})\\
+&  ~ - $K$-class & $\tilde{O}(|Q|^{\frac{2}{K+1}}T^{\frac{K-1}{K+1}}), \tilde{O}(|Q|^{\frac{2}{K+1}}T^{\frac{K-1}{K+1}})$~\footnotemark[1] & $\tilde{O}  ( |Q|+  T^{\frac{K-1}{K+1}}), \tilde{O} (T^{\frac{K-1}{K+1}})$ & (Cor.~\ref{coro:multi-class-calibeating-calibration})  \\
+\bottomrule 
+\multicolumn{4}{l}{\footnotemark[1] \citealt{foster2023calibeating},\;\;\footnotemark[2] \citealt{lee2022online}}
+\end{tabular}
+}
+\end{table}
+
+\subsection{Related Work}
+
+\paragraph{Calibeating.}In the seminal work proposing calibeating, \citet{foster2023calibeating} give online guarantees for the Brier and log losses via a bin-wise estimation viewpoint. They also study extensions to multiple forecasters and to simultaneous calibeating and calibration. 
+\citet{lee2022online} formulate simultaneous multi-calibration and multi-calibeating as an online multi-objective optimization problem, achieving favorable dependence on the number of external forecasters but suboptimal dependence on the time horizon.  
+In comparison, our results are obtained via reductions that connect calibeating to standard online-learning problems. 
+Finally, as an application, \citet{gupta2023online} apply calibeating as a robustness layer on top of online Platt scaling to guarantee adversarial calibration in binary classification while preserving predictive performance.
+
+\paragraph{Online recalibration.} Online recalibration is studied in the same post-processing setting as calibeating, but it benchmarks performance by proper-loss regret rather than refinement.
+The goal is to achieve small regret relative to the external forecaster while simultaneously ensuring calibrated predictions~\citep{marx2025calibrated,deshpande2024calibrated}.  
+For binary classification, \citet{kuleshov2017estimating} provide adversarial online guarantees, and \citet{okoroafor2024faster} obtain improved bounds and explicit regret versus $\ell_1$-calibration tradeoffs via Blackwell approachability for 
+strictly proper losses. 
+These tradeoffs yield sublinear but typically polynomial-in-$T$ rates. While we focus on the Brier loss in our simultaneous guarantee, we target the stronger refinement benchmark and achieve logarithmic-in-$T$ rates while still ensuring sublinear $\ell_2$-calibration. 
+
+\paragraph{Calibration and proper scoring loss.}Proper scoring losses admit classical decompositions into a reliability (calibration) term and an informativeness (refinement) term~\citep{dawid,sanders1963on,brocker2009reliability}. In this spirit, $\ell_2$-calibration~\citep{foster1998asymptotic} and KL-calibration~\citep{luo2025simultaneous} can be viewed as online analogues of the calibration term for the Brier loss and the log loss, respectively; more generally, this motivates defining online calibration measures compatible with arbitrary proper scoring losses.
+Several calibration notions, including $\ell_2$-calibration~\citep{fishelson2025full} and KL-calibration~\citep{luo2025simultaneous}, have been shown to be equivalent to swap-regret objectives.
+We exploit this connection in our simultaneous guarantees by enforcing (pseudo-)swap regret via the \ac{BM} reduction~\citep{blum2007from}.

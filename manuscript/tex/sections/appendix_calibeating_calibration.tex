@@ -1,0 +1,308 @@
+\section{Omitted Proofs in \Cref{sec:simultaneous-calibration-calibeating}}
+\label{app:calibeating-calibration}
+
+
+\subsection{Proof of \Cref{coro:multi-class-calibeating-calibration-tradeoff}}
+
+\coromulticlasscalibeatingcalibrationtradeoff*
+
+\begin{proof}
+Let $\varepsilon^2 T = T^x$, then the calibeating rate is $O(|Q^{(n)}|\log T + T^x)$ and $\varepsilon = T^{\frac{x-1}{2}}$. The corresponding calibration error is of the order $O(\sqrt{T\log T} + T^{\frac{(K-1)(1-x)}{2}}\log T + T^x)$, which always has greater order than the regret. As the order of calibration error is optimized when $x = \frac{(K-1)(1-x)}{2} = \frac{K-1}{K+1}$, we consider smaller $x$ with higher $T^{\frac{(K-1)(1-x)}{2}}$ term. The tradeoff follows by solving $T^{\frac{(K-1)(1-x)}{2}} < T$.
+\end{proof}
+
+\subsection{Algorithm $\mathsf{A}_\mathrm{BM}$ and the proof of \Cref{lem:bm}}
+\label{app:bm}
+
+
+
+\begin{subroutine}
+%[!htbp]
+	\caption{$\mathsf{A}_{\mathrm{BM}}$}
+	\label{alg:bm}
+	\textbf{Sub-routines:}\\[.5ex]
+%
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item For each grid action $z_i$, a separate online learner $\mathsf{A}^{(i)}$ (e.g., \ac{FTL})
+\item Discretization and rounding algorithm $\mathsf{H}$ \citep[see][]{fishelson2025full}
+\end{itemize}
+%
+	\For{$t=1$ \KwTo $T$}{
+        \tcp{prediction}
+        \For{$i = 1$ \KwTo $M$}{
+		Observe strategy $q^{(i)}_{t}\in \simplex$ from Algorithm $\mathsf{A}^{(i)}$. \\
+		Round $q^{(i)}_{t}$ to $\mathsf{H}(q^{(i)}_t) \in \Delta(\calK^\varepsilon)$. \\
+        }
+		Output $A_t = (\mathsf{H}(q^{(1)}_t),\dots, \mathsf{H}(q^{(M)}_t)) \in \bbR^{M\times M}$.\\[1.5ex]
+        \tcp{update}
+		Receive feedback tuple $(y_t, \pi_t)$.\\
+		Update Algorithm $\mathsf{A}^{(i)}$ with loss function $\pi_t(i)\ell(\cdot, y_t)$.\\
+	}
+\end{subroutine}
+
+
+\lembm*
+
+\begin{proof}
+Denote $\calK^\varepsilon \coloneqq \{z_1,\dots, z_M\}$. For any $j \in [M]$ and $\sigma(z_j)\in \simplex$, we have
+%
+	\begin{align*}
+	\MoveEqLeft{\sum_{t} \pi_{t}(j)\sum_{i}A_{t}(i,j)\ell(z_i,y_t) - \sum_{t}\pi_{t}(j)\ell(\sigma(z_j),y_t)}\\
+	&= \sum_{t}\pi_{t}(j)\bbE_{i\sim \mathsf{H}(q^{(j)}_t)} \ell(z_i,y_t) - \sum_{t}\pi_{t}(j) \ell(\sigma(z_j),y_t)\\
+	&\overset{(a)}{\leq} \sum_{t}\pi_{t}(j) \left( \ell(q^{(j)}_t,y_t) + C_2 \varepsilon^2\right) - \sum_{t}\pi_{t}(j)\ell(\sigma(z_j),y_t)\\
+		& = \sum_{t} \pi_{t}(j) \ell(q^{(j)}_t, y_t) - \sum_{t}\pi_{t}(j)\ell(\sigma(z_j),y_t) + C_2\varepsilon^2\sum_{t}\pi_{t}(j)\\
+	& \overset{(b)}{\leq} C_1 \log T + C_2\varepsilon^2\sum_{t}\pi_t(j),
+	\end{align*}
+	%
+	for some positive constants $C_1, C_2 >0$, where $(a)$ follows from the definition of the rounding scheme and the upper bound of the rounding error (\Cref{lem:discretization});
+	$(b)$ holds by that \ac{FTL} has a regret of $O(\log T)$ under the Brier loss. 
+	
+	Summing this inequality over all $j \in [M]$, we obtain
+	%
+	\begin{align*} \MoveEqLeft{\sum^T_{t=1}\bbE_{i\sim A_t\pi_t}\ell(z_i,y_t) - \sum^T_{t=1}\bbE_{j \sim \pi_t} \ell(\sigma(z_j))}\\
+	& = \sum_{t=1}^T\sum_{j=1}^M \pi_t(j)\sum_{i=1}^MA_t(i,j)\ell(z_i, y_t) - \sum_{j=1}^M \pi_{t}(j) \ell(\sigma(z_j),y_t)\\
+	& =  M C_1 \log T + C_2 \varepsilon^2\sum^T_{t=1}\sum^M_{j=1}\pi_{t}(j)\\
+	& \leq \max\{C_1, C_2\} \left (\frac{\sqrt{K}\log T}{\varepsilon^{K-1}} + \varepsilon^2 T \right),
+	\end{align*}
+	%
+    where in the last inequality, we use  $M = O(\frac{\sqrt{K}}{\varepsilon^{K-1}})$ in \Cref{lem:discretization}. 
+\end{proof}
+
+\subsection{Algorithm $\mathsf{A}_{\mathrm{lopsided}}$}
+
+
+\begin{subroutine}[!htbp]
+	\caption{$\mathsf{A}_{\mathrm{lopsided}}$\citep{sani2014exploiting}}
+	\label{alg:lopsided}
+	\KwIn{learning rate $\eta \in (0,\frac{1}{2}]$, initial weights $\{s_1, 1-s_1\}$}
+	\For{$t=1$ \KwTo $T$}{
+        \tcp{prediction}
+		Output weight $w_t = \frac{s_t}{s_t+1-s_1}$.\\[1.5ex]
+        \tcp{update}
+		Receive loss $\E_{z \sim A_t\pi_t} \ell(z, y_t)$ and $\E_{z \sim b_t} \ell(z, y_t)$ as the losses of experts 1 and 2, respectively. \\
+		Compute $\delta_t = g_t^{(2)} - g_t^{(1)}$ and set 
+		$s_{t+1}=s_t\cdot (1+\eta \delta_t)$. 
+	}
+\end{subroutine}
+
+
+\subsection{Concentration arguments to finish the proof of \Cref{thm:calibeating-calibration}}
+\label{app:concentration}
+
+We finish the proof of \Cref{thm:calibeating-calibration} by upper-bounding the true calibration error using bounds of the pseudo-calibration error. 
+For convenience, 
+denote the pseudo-calibration error under an algorithm $\mathsf{A}$ to be $\widetilde{K}_T\coloneqq \min_{\sigma:\simplex\rightarrow \simplex}\E_{p_t \sim \mathsf{A}}\left[\sum^T_{t=1}\ell(p_t, y_t ) - \sum^T_{t=1}\ell(\sigma(p_t),y_t)\right ]$.
+The following lemma is a multiclass extension of Theorem~3 in~\citet{luo2025simultaneous}, relating $\widetilde{K}_T$ to the calibration error. 
+
+
+\begin{restatable}{lemma}{lmmmulticlassexantetoexpost}
+\label{lmm:multi-class-exante-to-expost}
+For the Brier loss, for discretization with size $M$ and an algorithm $\mathsf{A}$ that always predicts the discretization grid points, with probability at least $1-\delta$ over the randomness in $\mathsf{A}$'s predictions $p_1, \dots, p_T$, we have 
+%
+\begin{align*}
+K_T (p_{1:T}, y_{1:T}) \leq 6 \widetilde{K}_T+ 96 K M\log \frac{4KM}{\delta}.	
+\end{align*}
+\end{restatable}
+Therefore, together with the weaker version proved in \Cref{sec:weaker-proof-calibeating-calibration} and $M = O(\frac{1}{\varepsilon^{K-1}})$, we have
+\begin{align*}
+K_T(p_{1:T},y_{1:T}) &\leq O \bigg( \sqrt{T \log T} + \frac{1}{\varepsilon^{K-1}} \left(K^{1/2}\log T + K^{3/2}\log\frac{4K^{3/2}}{\varepsilon^{K-1}}\right) + \varepsilon^2 T -\log \delta\bigg)\\
+ &= O_{K,\log T}\bigg(\sqrt{T}+\frac{1}{\varepsilon^{K-1}}\log \frac{1}{\varepsilon} + \varepsilon^2T\bigg),
+\end{align*}
+%
+with probability at least $1-\delta$.
+
+
+
+
+\subsection{Proof of \Cref{lmm:multi-class-exante-to-expost}}
+                   
+
+We first note the following fact on the closed-form of $K_T$ and $\tilde{K}_T$.
+
+\begin{fact}
+\label{lmm:close-form-calibration}
+For the Brier losses, the calibration error under prediction sequence $p_{1:T}	$ and outcome sequence $y_{1:T}$ is 
+%
+\begin{align*}
+	K_T = \sum_{p\in \simplex}\sum^T_{t=1}\mathbf{1}\{p_t = p\}\|p-\rho^p_T\|_2^2 = \sum_{p\in \simplex}\sum^T_{t=1}\mathbf{1}\{p_t = p\}\sum^K_{k=1}\left(p(k)-\rho_T^p(k)\right)^2,
+\end{align*}
+where $\rho^p_T = \sum_{t:p_t=p}\frac{y_t}{n_T(p)}$. 
+
+The pseudo-calibration error under algorithm $A$ and outcome sequence $y_{1:T}$ is
+%
+\begin{align*}
+\widetilde{K}_T = \sum^T_{t=1}\E_{p\sim P_t}\left[\|p-\tilde{\rho_T(p)}\|^2\right] = 	\sum^T_{t=1} \sum_{p}P_t(p)\sum^K_{k=1}\left (p(k)-\tilde{\rho}^p_T(k)\right)^2,
+\end{align*}
+where $P_t(p)$ is the randomized prediction under algorithm $A$ and $\tilde{\rho}^p_{T}\coloneqq \frac{\sum^T_{t=1}y_tP_t(p)}{\sum^T_{t=1}P_t(p)}$. 
+
+\end{fact}
+
+Denote the $i$th grid point by $z_i$ in the discretization, and $\rho^p_T(k)$ as $\rho^i(k)$ for simplicity. 
+For any $k\in [K]$, let 
+%
+\begin{align*}
+    K_T(k) \coloneq \sum_{i \in [M]} \sum^T_{t=1}\mathbf{1}\{p_t = z_i\}\left(z_i(k) - \rho^i(k)\right)^2,
+\end{align*}
+%
+and
+%
+\begin{align*}
+    \widetilde{K}_T(k) \coloneqq \sum_{i\in [M]}\sum^T_{t=1}P_t(z_i)(z_i(k)-\tilde{\rho}^i(k))^2.
+\end{align*} 
+
+We have the following lemma.
+\begin{restatable}{lemma}{lmmsingleclasscalibrationconversion}
+\label{lmm:single-class-calibration-conversion}
+With probability at least $1-\delta$, $K_T(k) \leq 6 \widetilde{K}_T(k) + 96M \log \frac{4M}{\delta}$. 
+\end{restatable}
+Then, with a union bound across $k\in[K]$, with probability at least $1-\delta$, we have
+%
+\begin{align*}
+	K_T = \sum^K_{k=1}K_T(k) \leq \sum^K_{k=1}\left(6\widetilde{K}_T(k) + 96 M \log \frac{4MK}{\delta}\right) = 6\widetilde{K}_T + 96 MK \log \frac{4MK}{\delta}.
+\end{align*}
+
+	
+
+
+\subsection{Proof of \Cref{lmm:single-class-calibration-conversion}}
+
+\lmmsingleclasscalibrationconversion*
+
+While the proof of \Cref{lmm:single-class-calibration-conversion} follows almost exactly as the proof of Theorem 3 in \citet{luo2025simultaneous}, we include it here for completeness. 
+
+\begin{proof}[Proof of \Cref{lmm:single-class-calibration-conversion}]
+The proof relies on the following version of Freedman's inequality.
+
+\begin{lemma}[\citealt{beygelzimer2011contextual}]
+\label{lmm:freedman}
+	Let $\{X_i\}^n_{i=1}$ be a martingale difference sequence adapted to the filtration $\mathcal{F}_1 \subseteq \cdots \subseteq \mathcal{F}_n$, where $\left|X_i\right| \leq B$ for all $i\in [n]$, and $B$ is a fixed constant. Define $\mathcal{V}:=\sum_{i=1}^n \mathbb{E}\left[X_i^2 \mid \mathcal{F}_{i-1}\right]$. Then, for any fixed $\mu \in\left[0, \frac{1}{B}\right], \delta \in[0,1]$, with probability at least $1-\delta$, we have
+%
+\begin{align*}
+\left|\sum_{i=1}^n X_i\right| \leq \mu \mathcal{V}+\frac{\log \frac{2}{\delta}}{\mu} .
+\end{align*}
+\end{lemma}
+
+Fix $i \in [M]$ and define the martingale difference sequence $X_t \coloneqq y_t(k) (P_t(i)-\mathbf{1}\{p_t = z_i\})$ and $Y_t \coloneqq P_t(i) - \mathbf{1}\{p_t = z_i\}$. Observe that $|X_t|\leq 1$, $|Y_t|\leq 1$ for all $t$. Fix $\mu_i \in [0,1]$. Applying \Cref{lmm:freedman} to the sequence $X\coloneqq Y\coloneqq X_{1:T}$, $Y_{1:T}$ and taking a union bound over them, we obtain that with probability at least $1-\delta$,
+%
+\begin{align}
+\label{eq:bound-X-Y-mu-V} 
+\left|\sum_{t=1}^T y_t(k)\left(P_t(i)-\mathbf{1}\left\{p_t=z_i\right\}\right)\right| \leq \mu_i \calV_X+\frac{\log \frac{4}{\delta}}{\mu_i},~ \left|\sum_{t=1}^T P_t(i)-\mathbf{1}\left\{p_t=z_i\right\}\right| \leq \mu_i \calV_Y+\frac{\log \frac{4}{\delta}}{\mu_i},	
+\end{align}
+where $\calV_X$, $\calV_Y$ are given by 
+%
+\begin{align*}
+& \mathcal{V}_X=\sum_{t=1}^T \mathbb{E}\left[X_t^2 \mid \mathcal{F}_{t-1}\right]=\sum_{t=1}^T y_t(k) \cdot P_{t}(i)\left(1-P_{t}(i)\right) \leq \sum_{t=1}^T P_{t}(i), \text { and } \\
+& \mathcal{V}_Y=\sum_{t=1}^T \mathbb{E}\left[Y_t^2 \mid \mathcal{F}_{t-1}\right]=\sum_{t=1}^T P_{t}(i)\left(1-P_{t}(i)\right) \leq \sum_{t=1}^T P_{t}(i).	
+\end{align*}
+The upper tail $\rho^i(k)-\tilde{\rho}^i(k)$ can then be bounded in the following manner:
+% \hl{need to fix the margin issue}
+
+\begin{align*}
+\rho^i(k)-\tilde{\rho}^i(k) & =\frac{\sum_{t=1}^T y_t(k) \mathbf{1}\left\{p_t=z_i\right\}}{\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}}-\frac{\sum_{t=1}^T y_t(k) P_t(i)}{\sum_{t=1}^T P_t(i)} \\
+& \overset{(a)}{\leq} \frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}}+\frac{\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}-\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\sum_{t=1}^T P_t(i)} \\
+& =\frac{\sum_{t=1}^T y_t(k)\mathbf{1}\{p_t = z_i\}}{\left(\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\right)\left(\sum_{t=1}^T P_t(i)\right)} \cdot\left(\sum_{t=1}^T P_t(i)-\sum^T_{t=1}\mathbf{1}\{p_t = z_i\}\right) \\
+&\phantom{=\quad}+\frac{\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}}{\sum_{t=1}^T P_t(i)} \\
+& \overset{(b)}{\leq} \frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\left(\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\right)\left(\sum_{t=1}^T P_t(i)\right)} \cdot\left(\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}\right)\\
+& \phantom{=\quad}+\frac{\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}}{\sum_{t=1}^T P_t(i)} \\
+& \overset{(c)}{\leq} 2 \mu_i+\frac{2 \log \frac{4}{\delta}}{\mu_i \sum_{t=1}^T P_t(i)},
+\end{align*}
+where (a) and (b) follow from \eqref{eq:bound-X-Y-mu-V}, and (c) follows by $y_t(k)\mathbf{1}\{p_t = z_i\} \leq \mathbf{1}\{p_t = z_i\}$. The lower tail can be bounded in an exact manner as
+%
+\begin{align*}
+\tilde{\rho}^i(k)-\rho^i(k) & =\frac{\sum_{t=1}^T y_t(k) P_t(i)}{\sum_{t=1}^T P_t(i)}-\frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}} \\
+& {\leq} \frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}+\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}}{\sum_{t=1}^T P_t(i)}-\frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}} \\
+& =\frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\left(\sum_{t=1}^T P_t(i)\right)\left(\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\right)} \cdot\left(\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}-\sum^T_{t=1}P_t(i)\right)\\
+& \phantom{=\quad} +\frac{\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}}{\sum_{t=1}^T P_t(i)} \\
+& {\leq} \frac{\sum_{t=1}^T y_t(k) \mathbf{1}\{p_t = z_i\}}{\left(\sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\right)\left(\sum_{t=1}^T P_t(i)\right)} \cdot\left(\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}\right)\\
+& \phantom{=\quad}+\frac{\mu_i \sum_{t=1}^T P_t(i)+\frac{\log \frac{4}{\delta}}{\mu_i}}{\sum_{t=1}^T P_t(i)} \\
+& \leq 2 \mu_i+\frac{2 \log \frac{4}{\delta}}{\mu_i \sum_{t=1}^T P_t(i)} .	
+\end{align*}
+%
+
+Combining both bounds, we have shown that for a fixed $\mu_i\in[0,1]$, $|\rho^i(k)-\tilde{\rho}^i(k)|\leq 2\mu_i + \frac{\log \frac{4}{\delta}}{\mu_i \sum^T_{t=1}P_t(i)}$ holds with probability at least $1-\delta$. Taking a union bound over all $i$, with probability $1-\delta$, the following holds simultaneously for all $i$,
+%
+\begin{align}
+\left|\sum_{t=1}^T y_t(k)\left(P_{t}(i)-\mathbf{1}\{p_t = z_i\}\right)\right| & \leq \mu_i \sum_{t=1}^T P_{t}(i)+\frac{\log \frac{4M}{\delta}}{\mu_i},\\
+\left|\sum_{t=1}^T P_{t}(i)-\mathbf{1}\{p_t = z_i\}\right| & \leq \mu_i \sum_{t=1}^T P_{t}(i)+\frac{\log \frac{4M}{\delta}}{\mu_i}, \label{eq:bound-Y-mu} \\
+\left|\rho^i(k)-\tilde{\rho}^i(k)\right| & \leq 2 \mu_i+\frac{2 \log \frac{4M}{\delta}}{\mu_i \sum_{t=1}^T P_{t}(i)}. 	\label{eq:bound-rho-mu}
+\end{align}
+%
+Consider the function $g(\mu):=\mu+\frac{a}{\mu}$, where $a \geq 0$ is a fixed constant. Clearly, $\min _{\mu \in[0,1]} g(\mu)=2 \sqrt{a}$ when $a \leq 1$, and $1+a$ otherwise. Minimizing the bound in \eqref{eq:bound-rho-mu} with respect to $\mu_i$, we obtain
+%
+\begin{align*}
+\left|\rho^i(k)-\tilde{\rho}^i(k)\right| \leq \begin{cases} 4 \sqrt{\frac{\log \frac{4M}{\delta}}{\sum_{t=1}^T P_{t}(i)}}, \text { when } \log \frac{4M}{\delta} \leq \sum_{t=1}^T P_{t}(i),\\
+   	2+\frac{2 \log \frac{4M}{\delta}}{\sum_{t=1}^T P_{t}(i)}, \text{ when } \log \frac{4M}{\delta}>\sum_{t=1}^T P_{t}(i). 
+ \end{cases}
+\end{align*}
+
+
+Therefore, when $\sum_{t=1}^T P_{t}(i)$ is tiny, which is possible if algorithm $A$ does not allocate enough probability mass to the index $i$, the bound obtained is large making it much worse than the trivial bound $\left|\rho^i(k)-\tilde{\rho}^i(k)\right| \leq 1$ which follows since $\rho^i(k), \tilde{\rho}^i(k) \in[0,1]$ by definition. Based on this reasoning, we define the set
+%
+\begin{align}
+\label{eq:def-calI}
+	\calI:=\left\{i \in [M], \text { s.t. } \log \frac{4M}{\delta} \leq \sum_{t=1}^T P_{t}(i)\right\},
+\end{align}
+%
+and let $\bar{\calI} \coloneqq [M]\setminus \calI$. We bound $(\rho^i(k)-\tilde{\rho}^i(k))^2$ as
+%
+\begin{align}
+\label{eq:final-bound-rho}
+\left(\rho^i(k)-\tilde{\rho}^i(k)\right)^2 \leq \begin{cases}\frac{16 \log \frac{4M}{\delta}}{\sum_{t=1}^T P_{t}(i)} & \text { if } i \in \calI, \\ 1 & \text { otherwise. }\end{cases}
+\end{align}
+%
+
+Similarly, $\left|\sum_{t=1}^T P_{t}(i)-\mathbf{1}\{p_t = z_i\}\right|$ can be bounded by substituting the optimal $\mu_i$ obtained above in \eqref{eq:bound-Y-mu}; we obtain
+%
+\begin{align}
+\label{eq:final-bound-Y}
+	\left|\sum_{t=1}^T P_{t}(i)-\mathbf{1}\{p_t = z_i\}\right| \leq \begin{cases}2 \sqrt{\log \frac{4M}{\delta} \sum_{t=1}^T P_{t}(i)} & \text { if } i \in \calI \\ \sum_{t=1}^T P_{t}(i)+\log \frac{4M}{\delta} & \text { otherwise. }\end{cases}
+\end{align}
+
+
+Equipped with \eqref{eq:final-bound-rho} and \eqref{eq:final-bound-Y}, we proceed to bound $K_T(k)$ in the following manner:
+%
+\begin{align*}
+K_T(k) &=\sum_{i \in [M]} \sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\left(z_i(k)-\rho^i(k)\right)^2 \\
+&\leq 2 \sum_{i\in [M]} \sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\left(\rho^i(k)-\tilde{\rho}^i(k)\right)^2\right),	
+\end{align*}
+%
+where the inequality holds because $(a+b)^2 \leq 2 a^2+2 b^2$ for all $a, b \in \mathbb{R}$. To further bound the term above, we split the summation into two terms $\calT_1, \calT_2$ defined as
+%
+\begin{align*}
+	\calT_1 & :=\sum_{i \in \calI} \sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\left(\rho^i(k)-\tilde{\rho}^i(k)\right)^2\right), \\
+\calT_2 & =\sum_{i \in \bar{\calI}} \sum_{t=1}^T \mathbf{1}\{p_t = z_i\}\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\left(\rho^i(k)-\tilde{\rho}^i(k)\right)^2\right),
+\end{align*}
+%
+and bound $\calT_1$ and $\calT_2$ individually. We bound $\calT_1$ as
+%
+\begin{align*}
+	\calT_1 & \overset{(a)}{\leq} \sum_{i \in \calI}\left(\sum_{t=1}^T P_{t}(i)+2 \sqrt{\log \frac{4M}{\delta} \sum_{\tau=1}^T P_{\tau} (i)}\right)\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\frac{16 \log \frac{4M}{\delta}}{\sum_{\tau=1}^T P_{\tau} (i)}\right) \\
+& =\sum_{i \in \calI} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+16 \log \frac{4M}{\delta}|\calI|+ \\
+& \phantom{=\quad} 2 \sum_{i \in \calI} \sqrt{\log \frac{4M}{\delta} \sum_{\tau=1}^T P_{\tau} (i)}\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\frac{16 \log \frac{4M}{\delta}}{\sum_{\tau=1}^T P_{\tau} (i)}\right) \\
+& \overset{(b)}{\leq} \sum_{i \in \calI} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+16 \log \frac{4M}{\delta}|\calI|+ \\
+& \phantom{=\quad}2 \sum_{i \in \calI} \sum_{\tau=1}^T P_{\tau} (i)\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+\frac{16 \log \frac{4M}{\delta}}{\sum_{\tau=1}^T P_{\tau} (i)}\right) \\
+& =3 \sum_{i \in \calI} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+48 \log \frac{4M}{\delta}|\calI|
+\end{align*}
+%
+where (a) follows by substituting the bounds from \eqref{eq:final-bound-rho} and \eqref{eq:final-bound-Y}; while (b) follows since by the definition of $\calI$ in \eqref{eq:def-calI}, we have $\sqrt{\log \frac{4M}{\delta} \sum_{\tau=1}^T P_{\tau} (i)} \leq \sum_{\tau=1}^T P_{\tau} (i)$. Next, we bound $\calT_2$ as
+%
+\begin{align*}
+	\calT_2 & \overset{(a)}{\leq} \sum_{i \in \overline{\calI}}\left(2 \sum_{t=1}^T P_{t}(i)+\log \frac{4M}{\delta}\right)\left(\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+1\right) \\
+& \overset{(b)}{\leq} 2 \sum_{i \in \overline{\calI}} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+2 \sum_{i \in \overline{\calI}} \sum_{t=1}^T P_{t}(i)+2 \log \frac{4M}{\delta}|\overline{\calI}| \\
+& \overset{(c)}{\leq} 2 \sum_{i \in \overline{\calI}} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+4 \log \frac{4M}{\delta}|\overline{\calI}|
+\end{align*}
+%
+where (a) follows by substituting the bounds from \eqref{eq:final-bound-rho} and \eqref{eq:final-bound-Y}; (b) follows by bounding $(z_i(k)-\tilde{\rho}^i(k))^2 \leq 1$; and (c) follows from the definition of $\calI$ in \eqref{eq:def-calI}. Collecting the bounds on $\calT_1$ and $\calT_2$, we obtain
+%
+\begin{align*}
+	\calT_1+\calT_2 & \leq 3 \sum_{i\in [M]} \sum_{t=1}^T P_{t}(i)\left(z_i(k)-\tilde{\rho}^i(k)\right)^2+48 \log \frac{4M}{\delta}|\calI|+4 \log \frac{4M}{\delta}|\overline{\calI}| \\
+& \leq 3 \widetilde{K}_T(k)+48M \log \frac{4M}{\delta},
+\end{align*}
+%
+where the last inequality follows from the definition of $\widetilde{K}_T(k)$ and since $|\calI|+|\overline{\calI}|=M$. Since $K_T(k) \leq 2\left(\calT_1+\calT_2\right)$, we have shown that
+%
+\begin{align*}
+K_T(k) \leq 6 \widetilde{K}_T(k) +96M \log \frac{4M}{\delta},	
+\end{align*}
+with probability at least $1-\delta$. This completes the proof.
+\end{proof}

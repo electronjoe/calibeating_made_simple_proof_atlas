@@ -1,0 +1,1891 @@
+{
+  "schema_version": 1,
+  "title": "Calibeating Made Simple",
+  "authors": [
+    "Yurong Chen",
+    "Zhiyi Huang",
+    "Michael I. Jordan",
+    "Haipeng Luo"
+  ],
+  "citation_details": "March 2026",
+  "edition": "arXiv:2603.22167v1",
+  "revision": "2603.22167v1",
+  "publication": "https://arxiv.org/abs/2603.22167v1",
+  "paper_overview": "This paper recasts online calibeating, multi-calibeating, and simultaneous calibeating-plus-calibration as modular reductions to classical online learning primitives (regret minimization, prediction with expert advice, Blum-Mansour swap-regret minimization, and lopsided two-expert aggregation). This Proof Atlas formalizes the core reduction theorems and algebraic derivations in Lean 4, and independently audits every claim—uncovering and formally refuting several subtle errors in the manuscript's mixability corollaries, single-bin lower bounds, lopsided subroutine range, and ex-ante-to-ex-post calibration conversion.",
+  "folio": {
+    "short_title": "Calibeating Made Simple",
+    "featured_claim": "thm:upper bound",
+    "blurb": "Online calibeating reduces to bin-wise no-regret learning, multi-calibeating adds expert aggregation, and a Lean 4 audit separates the valid core reductions from formally refuted corollaries and concentration lemmas.",
+    "figure": {
+      "path": "manuscript/table1.png",
+      "alt": "Table 1 from arXiv:2603.22167v1 comparing prior work and this paper's calibeating, multi-calibeating, and simultaneous calibeating-and-calibration guarantees.",
+      "caption": "Table 1 (p. 3): Summary of calibeating, multi-calibeating, and simultaneous calibeating-and-calibration guarantees compared with Foster & Hart (2023) and Lee et al. (2022).",
+      "page": 3
+    }
+  },
+  "proof_work": {
+    "mode": "paper",
+    "profile": "quick"
+  },
+  "witness_search": "skip",
+  "tex": [
+    {
+      "path": "manuscript/tex/arxiv/arxiv_main.tex",
+      "sha256": "0178c67ca44b6d70069956bf7dbb03dd9443e54e71ecd26e184821932511761a"
+    },
+    {
+      "path": "manuscript/tex/packages.tex",
+      "sha256": "a55734bee500253af95fb5001a8530a8563d102cd14ca6add4582f06fda06015"
+    },
+    {
+      "path": "manuscript/tex/macros.tex",
+      "sha256": "d796fe65886469dee76f3900822eb15c3c57ce22ded3ec97e9d39e9e22ec7aa5"
+    },
+    {
+      "path": "manuscript/tex/acronyms.tex",
+      "sha256": "fa3e862d8e7f563e4b222a6a4b2bde304434166a6582ff2f554d9a8af3f002c2"
+    },
+    {
+      "path": "manuscript/tex/sections/introduction.tex",
+      "sha256": "ceb70f342025dedba91caf18ca53e6cd6e1387844b49e6e8a4d32dcbd897b0e3"
+    },
+    {
+      "path": "manuscript/tex/sections/preliminaries.tex",
+      "sha256": "53d7eb4f15c27b8980eb2c27ff321eddcea00626ce4d3ff5ce50ff4d646c5ead"
+    },
+    {
+      "path": "manuscript/tex/sections/calibeating.tex",
+      "sha256": "cb07b1496825b1e42f77ef6a9c1113b971f5f195809ba66f28b5ea612731e4dc"
+    },
+    {
+      "path": "manuscript/tex/sections/multi-calibeating.tex",
+      "sha256": "984b2ca7147d724a089f111ab414ab2004fea757f80ebe699dd9cadea40bbaf8"
+    },
+    {
+      "path": "manuscript/tex/sections/calibeating_calibration.tex",
+      "sha256": "e8949b496682fbf24f57f9c36f6c53fb5642db0281ccc663c570c6fb4868a35e"
+    },
+    {
+      "path": "manuscript/tex/sections/conclusion.tex",
+      "sha256": "738684c40c8edbeae370dcf4b9699eab505e4a48501daa33ff5e06961b64530e"
+    },
+    {
+      "path": "manuscript/tex/sections/appendix_calibeating.tex",
+      "sha256": "162a9ec2ab13ace9b18cacc4414e3af5c1cf9f474ebff264ad9671f424c682f3"
+    },
+    {
+      "path": "manuscript/tex/sections/appendix_multi_calibeating.tex",
+      "sha256": "3f21ccea0bdedba5749ac7b265f0463684c85c0ea21b46d26a6543e424eb5de7"
+    },
+    {
+      "path": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+      "sha256": "01ddb742e132b35dfee750f49eccc92aa244fc742e62f40ca1fc0e6837b2aaa5"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/paper.pdf",
+    "sha256": "2a216bd26195ec04bfb0e1e819527c833371d61771937ce72b681a71466cf1eb"
+  },
+  "source_archive": {
+    "path": "manuscript/submission.source",
+    "sha256": "8281c8a7bd2d055f85381070f246f3cd715ddae6b64a0ab24fa860e6ba96c84a"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "fact",
+    "lemma",
+    "proposition",
+    "theorem"
+  ],
+  "environment_kinds": {
+    "fact": "lemma"
+  },
+  "extra_claims": [
+    {
+      "id": "thm:lower bound",
+      "kind": "theorem",
+      "title": "Theorem 3.5",
+      "file": "manuscript/tex/sections/calibeating.tex",
+      "start_line": 95,
+      "end_line": 107,
+      "adjacent_proof": false
+    },
+    {
+      "id": "thm:lower bound-multi-calibeating",
+      "kind": "theorem",
+      "title": "Theorem 4.4",
+      "file": "manuscript/tex/sections/multi-calibeating.tex",
+      "start_line": 98,
+      "end_line": 130,
+      "adjacent_proof": false
+    },
+    {
+      "id": "coro:multi-class-calibeating-calibration-tradeoff",
+      "kind": "corollary",
+      "title": "Corollary 5.4",
+      "file": "manuscript/tex/sections/calibeating_calibration.tex",
+      "start_line": 39,
+      "end_line": 42,
+      "adjacent_proof": false
+    },
+    {
+      "id": "lem:bm",
+      "kind": "lemma",
+      "title": "Lemma 5.6",
+      "file": "manuscript/tex/sections/calibeating_calibration.tex",
+      "start_line": 63,
+      "end_line": 72,
+      "adjacent_proof": false
+    },
+    {
+      "id": "lmm:multi-class-exante-to-expost",
+      "kind": "lemma",
+      "title": "Lemma C.1",
+      "file": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+      "start_line": 98,
+      "end_line": 105,
+      "adjacent_proof": false
+    },
+    {
+      "id": "lmm:single-class-calibration-conversion",
+      "kind": "lemma",
+      "title": "Lemma C.3",
+      "file": "manuscript/tex/sections/appendix_calibeating_calibration.tex",
+      "start_line": 154,
+      "end_line": 157,
+      "adjacent_proof": false
+    }
+  ],
+  "claim_order": [
+    "thm:upper bound",
+    "coro:upper-bound-bounded-loss",
+    "coro:upper-bound-mixable",
+    "thm:lower bound",
+    "coro:lower-bound-bounded-loss",
+    "coro:lower-bound-brier-log",
+    "thm:upper-bound-multi-calibeating",
+    "coro:upper-bound-multi-bounded-loss",
+    "coro:upper-bound-multi-mixable",
+    "thm:lower bound-multi-calibeating",
+    "coro:lower-bound-multi-bounded",
+    "coro:lower-bound-multi-brier-log",
+    "thm:calibeating-calibration",
+    "coro:binary-calibeating-calibration",
+    "coro:multi-class-calibeating-calibration",
+    "coro:multi-class-calibeating-calibration-tradeoff",
+    "lem:discretization",
+    "lem:bm",
+    "lem:lopsided",
+    "lmm:multi-class-exante-to-expost",
+    "lmm:close-form-calibration",
+    "lmm:single-class-calibration-conversion",
+    "lmm:freedman"
+  ],
+  "hosting": {
+    "decision": "github",
+    "repository": "https://github.com/electronjoe/calibeating_made_simple_proof_atlas",
+    "visibility": "public",
+    "site": "https://electronjoe.github.io/calibeating_made_simple_proof_atlas/",
+    "lean_ci": "enabled",
+    "lean_ci_level": "paranoid"
+  },
+  "reader": "reader.json",
+  "work": {
+    "thm:upper bound": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally in Lean 4 via bin-wise partitioning and Jensen's inequality (explicitly requires horizon-oblivious/anytime online learner A).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/ThmUpperBound.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/thm_upper_bound.json",
+        "package": "lean",
+        "expected": "Statements.ThmUpperBound"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThmUpperBound",
+        "declaration": "Proofs.ThmUpperBound.main",
+        "expected": "Statements.ThmUpperBound",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ThmUpperBound",
+        "declaration": "Assembly.thm_upper_bound",
+        "audit": "evidence/assembly-thm_upper_bound.json",
+        "correspondence": "Assembled proof for thm:upper bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:upper bound.",
+      "run_log": "evidence/assembly-thm_upper_bound.log"
+    },
+    "coro:upper-bound-bounded-loss": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally from Theorem 3.1 by verifying concavity of x ↦ C √(Kx) and simplifying |Q| · C √(K · T / |Q|) = C √(|Q|KT) (external FTPL learner of Luo et al. 2024 parameterized as an oracle).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/CoroUpperBoundBoundedLoss.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_upper_bound_bounded_loss.json",
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundBoundedLoss"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CoroUpperBoundBoundedLoss",
+        "declaration": "Proofs.CoroUpperBoundBoundedLoss.main",
+        "expected": "Statements.CoroUpperBoundBoundedLoss",
+        "assumes": [
+          "thm:upper bound"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundBoundedLoss",
+        "declaration": "Assembly.coro_upper_bound_bounded_loss",
+        "audit": "evidence/assembly-coro_upper_bound_bounded_loss.json",
+        "correspondence": "Assembled proof for coro:upper-bound-bounded-loss."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for coro:upper-bound-bounded-loss.",
+      "run_log": "evidence/assembly-coro_upper_bound_bounded_loss.log"
+    },
+    "thm:lower bound": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally in Lean 4 via contiguous block partition, independent Yao product distribution, prefix-conditioned online restriction, and finite Fubini averaging.",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/ThmLowerBound.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/thm_lower_bound.json",
+        "package": "lean",
+        "expected": "Statements.ThmLowerBound"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThmLowerBound",
+        "declaration": "Proofs.ThmLowerBound.main",
+        "expected": "Statements.ThmLowerBound",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ThmLowerBound",
+        "declaration": "Assembly.thm_lower_bound",
+        "audit": "evidence/assembly-thm_lower_bound.json",
+        "correspondence": "Assembled proof for thm:lower bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:lower bound.",
+      "run_log": "evidence/assembly-thm_lower_bound.log"
+    },
+    "coro:lower-bound-bounded-loss": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally from Theorem 3.5 using ⌊T/m⌋ ≥ T/(2m) for 1 ≤ m ≤ T (external Ω(√(Kn)) minimax regret oracle from Luo et al. 2024).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/CoroLowerBoundBoundedLoss.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_lower_bound_bounded_loss.json",
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundBoundedLoss"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CoroLowerBoundBoundedLoss",
+        "declaration": "Proofs.CoroLowerBoundBoundedLoss.main",
+        "expected": "Statements.CoroLowerBoundBoundedLoss",
+        "assumes": [
+          "thm:lower bound"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundBoundedLoss",
+        "declaration": "Assembly.coro_lower_bound_bounded_loss",
+        "audit": "evidence/assembly-coro_lower_bound_bounded_loss.json",
+        "correspondence": "Assembled proof for coro:lower-bound-bounded-loss."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for coro:lower-bound-bounded-loss.",
+      "run_log": "evidence/assembly-coro_lower_bound_bounded_loss.log"
+    },
+    "coro:lower-bound-brier-log": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally from Theorem 3.5 using log(⌊T/m⌋ + 1) ≥ (1/2) log(T/m) for T ≥ 4m (external Ω(log n) minimax regret oracle from Cesa-Bianchi & Lugosi 2006).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/CoroLowerBoundBrierLog.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_lower_bound_brier_log.json",
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundBrierLog"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CoroLowerBoundBrierLog",
+        "declaration": "Proofs.CoroLowerBoundBrierLog.main",
+        "expected": "Statements.CoroLowerBoundBrierLog",
+        "assumes": [
+          "thm:lower bound"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundBrierLog",
+        "declaration": "Assembly.coro_lower_bound_brier_log",
+        "audit": "evidence/assembly-coro_lower_bound_brier_log.json",
+        "correspondence": "Assembled proof for coro:lower-bound-brier-log."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for coro:lower-bound-brier-log.",
+      "run_log": "evidence/assembly-coro_lower_bound_brier_log.log"
+    },
+    "thm:upper-bound-multi-calibeating": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally in Lean 4: composing N calibeating subroutines of rate α(T) with a γ(T)-regret experts algorithm yields expected multi-calibeating rate α(T) + γ(T).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/ThmUpperBoundMultiCalibeating.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/thm_upper_bound_multi_calibeating.json",
+        "package": "lean",
+        "expected": "Statements.ThmUpperBoundMultiCalibeating"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThmUpperBoundMultiCalibeating",
+        "declaration": "Proofs.ThmUpperBoundMultiCalibeating.main",
+        "expected": "Statements.ThmUpperBoundMultiCalibeating",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.MultiCalibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ThmUpperBoundMultiCalibeating",
+        "declaration": "Assembly.thm_upper_bound_multi_calibeating",
+        "audit": "evidence/assembly-thm_upper_bound_multi_calibeating.json",
+        "correspondence": "Assembled proof for thm:upper-bound-multi-calibeating."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:upper-bound-multi-calibeating.",
+      "run_log": "evidence/assembly-thm_upper_bound_multi_calibeating.log"
+    },
+    "coro:upper-bound-multi-bounded-loss": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally by composing Theorem 4.1, Corollary 3.2, and Hedge for bounded losses.",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_upper_bound_multi_bounded_loss.json",
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundMultiBoundedLoss"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CoroUpperBoundMultiBoundedLoss",
+        "declaration": "Proofs.CoroUpperBoundMultiBoundedLoss.main",
+        "expected": "Statements.CoroUpperBoundMultiBoundedLoss",
+        "assumes": [
+          "thm:upper-bound-multi-calibeating",
+          "coro:upper-bound-bounded-loss"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.MultiCalibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundMultiBoundedLoss",
+        "declaration": "Assembly.coro_upper_bound_multi_bounded_loss",
+        "audit": "evidence/assembly-coro_upper_bound_multi_bounded_loss.json",
+        "correspondence": "Assembled proof for coro:upper-bound-multi-bounded-loss."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for coro:upper-bound-multi-bounded-loss.",
+      "run_log": "evidence/assembly-coro_upper_bound_multi_bounded_loss.log"
+    },
+    "thm:lower bound-multi-calibeating": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally in Lean 4 via both reductions: identity remap R_T(q, y) ≤ L_T(q, y) (giving λ(T, m)) and single-forecaster duplication (giving φ(T, m)).",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/ThmLowerBoundMultiCalibeating.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/thm_lower_bound_multi_calibeating.json",
+        "package": "lean",
+        "expected": "Statements.ThmLowerBoundMultiCalibeating"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThmLowerBoundMultiCalibeating",
+        "declaration": "Proofs.ThmLowerBoundMultiCalibeating.main",
+        "expected": "Statements.ThmLowerBoundMultiCalibeating",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.MultiCalibeating"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ThmLowerBoundMultiCalibeating",
+        "declaration": "Assembly.thm_lower_bound_multi_calibeating",
+        "audit": "evidence/assembly-thm_lower_bound_multi_calibeating.json",
+        "correspondence": "Assembled proof for thm:lower bound-multi-calibeating."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:lower bound-multi-calibeating.",
+      "run_log": "evidence/assembly-thm_lower_bound_multi_calibeating.log"
+    },
+    "lem:bm": {
+      "status": "closed",
+      "basis": "paper",
+      "step": "Separable proof ready for Assembly audit",
+      "next": "Audit via atlas.py assemble --audit and run blind correspondence",
+      "summary": "Proved unconditionally in Lean 4, including a complete self-contained weighted Brier FTL regret bound (≤ 4(1 + log T) per grid action) via Be-The-Leader and harmonic telescoping.",
+      "updated": "2026-12-04T08:39:43Z",
+      "lean": "lean/Proofs/LemBM.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lem_bm.json",
+        "package": "lean",
+        "expected": "Statements.LemBM"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.LemBM",
+        "declaration": "Proofs.LemBM.main",
+        "expected": "Statements.LemBM",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.Calibration"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.LemBM",
+        "declaration": "Assembly.lem_bm",
+        "audit": "evidence/assembly-lem_bm.json",
+        "correspondence": "Assembled proof for lem:bm."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "87241c5cbcdd33a325e8dd407b8c597f747752cc8d3ef2ff4a0b9e39530133cf",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for lem:bm.",
+      "run_log": "evidence/assembly-lem_bm.log"
+    },
+    "coro:upper-bound-mixable": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Formal Lean counterexample proved and audited (Lead 2)",
+      "next": "Author decision: strengthen hypothesis to η-exp-concavity or replace EWOO with Vovk's Aggregating Algorithm",
+      "summary": "REFUTED in Lean 4: explicit binary strictly proper, convex, bounded ([0, 5/6]), 2-mixable loss ℓ(p,1)=2/3-p+p³/3, ℓ(p,0)=p²/2+p³/3 is NOT η'-exp-concave for any η' > 0, violating EWOO's posterior-mean requirement.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteMixable.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_upper_bound_mixable.json",
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundMixable"
+      },
+      "subproofs": [
+        {
+          "title": "Formal counterexample: 2-mixable convex bounded proper loss failing η'-exp-concavity for all η' > 0",
+          "status": "checked",
+          "declaration": "Proofs.RefuteMixable.refuteMixable",
+          "audit": "evidence/subproofs/refute_mixable.json",
+          "lean": "lean/Proofs/RefuteMixable.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_mixable.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:upper-bound-multi-mixable": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Formal Lean counterexample proved and audited (Lead 2)",
+      "next": "Author decision: restrict to η-exp-concave losses or replace EWOO + linear-mixture Hedge with Vovk's Aggregating Algorithm",
+      "summary": "REFUTED in Lean 4: inherits the exact Corollary 3.4 mixability-vs-exp-concavity counterexample.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteMixable.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_upper_bound_multi_mixable.json",
+        "package": "lean",
+        "expected": "Statements.CoroUpperBoundMultiMixable"
+      },
+      "subproofs": [
+        {
+          "title": "Formal counterexample: mixability-vs-exp-concavity refutation",
+          "status": "checked",
+          "declaration": "Proofs.RefuteMixable.refuteMultiMixable",
+          "audit": "evidence/subproofs/refute_multi_mixable.json",
+          "lean": "lean/Proofs/RefuteMixable.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_multi_mixable.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:lower-bound-multi-bounded": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Formal Lean counterexample at |Q|=1 proved and audited (Lead 3)",
+      "next": "Author decision: add explicit regime guards |Q| ≥ 2, |Q| ≤ T, and log N = O(T)",
+      "summary": "REFUTED in Lean 4 at |Q| = 1: all N constant forecasters share identical refinement score bestConstLoss, allowing N-independent excess loss and refuting Ω(√(T log N)) as N → ∞.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteSingleBinMultiLower.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_lower_bound_multi_bounded.json",
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundMultiBounded"
+      },
+      "subproofs": [
+        {
+          "title": "Formal counterexample: |Q|=1 collapse refutes Ω(√(T log N)) as N → ∞",
+          "status": "checked",
+          "declaration": "Proofs.RefuteSingleBinMultiLower.refuteMultiBounded",
+          "audit": "evidence/subproofs/refute_multi_bounded.json",
+          "lean": "lean/Proofs/RefuteSingleBinMultiLower.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_multi_bounded.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:lower-bound-multi-brier-log": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Formal Lean counterexample at |Q|=1 proved and audited (Lead 3)",
+      "next": "Author decision: add explicit regime guards |Q| ≥ 2, |Q| ≤ T/2, and log N = O(T)",
+      "summary": "REFUTED in Lean 4 at |Q| = 1: for Brier loss at T = 2, m = 1, a constant predictor achieves excess loss ≤ 4 independent of N, refuting Ω(log N) as N → ∞.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteSingleBinMultiLower.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_lower_bound_multi_brier_log.json",
+        "package": "lean",
+        "expected": "Statements.CoroLowerBoundMultiBrierLog"
+      },
+      "subproofs": [
+        {
+          "title": "Formal counterexample: |Q|=1 collapse refutes Ω(log N) as N → ∞",
+          "status": "checked",
+          "declaration": "Proofs.RefuteSingleBinMultiLower.refuteMultiBrierLog",
+          "audit": "evidence/subproofs/refute_multi_brier_log.json",
+          "lean": "lean/Proofs/RefuteSingleBinMultiLower.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_multi_brier_log.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "thm:calibeating-calibration": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Three defects audited with two formal Lean refutations (Leads 1 & 4)",
+      "next": "Author decision: restore + O(1) in regret bound, restrict η ∈ (0, 1/4] in Subroutine 3.2, and repair Appendix C concentration by conditioning on A*'s randomness first",
+      "summary": "BLOCKED / REFUTED AS LITERALLY STATED: (1) drops + O(1) from regret bound (formally refuted as ε → 0), (2) Subroutine 3.2 allows η = 1/2 on [0, 2] Brier losses causing a permanent weight-freeze crash with linear regret 2T - 4 (formally proved), and (3) high-probability calibration proof relies on the probability-1 refuted Lemma C.1.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteLopsidedAndThm5.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/thm_calibeating_calibration.json",
+        "package": "lean",
+        "expected": "Statements.ThmCalibeatingCalibrationNoConst"
+      },
+      "subproofs": [
+        {
+          "title": "Formal refutation: O(ε² T) without + O(1) vanishes as ε → 0",
+          "status": "checked",
+          "declaration": "Proofs.RefuteLopsidedAndThm5.thmCalibeatingNoConstRefutation",
+          "audit": "evidence/subproofs/refute_thm5_no_const.json",
+          "lean": "lean/Proofs/RefuteLopsidedAndThm5.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        },
+        {
+          "title": "Formal refutation: Subroutine 3.2 weight-freeze crash at η = 1/2 on [0, 2] Brier loss",
+          "status": "checked",
+          "declaration": "Proofs.RefuteLopsidedAndThm5.algLopsidedCrash",
+          "audit": "evidence/subproofs/refute_lopsided_crash.json",
+          "lean": "lean/Proofs/RefuteLopsidedAndThm5.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_thm5_no_const.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "lmm:multi-class-exante-to-expost": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Probability-1 Lean counterexample proved and audited (Lead 1)",
+      "next": "Author decision: fix min_σ → max_σ and restrict Lemma C.1 to non-adaptive prediction distributions P_{1:T}",
+      "summary": "REFUTED WITH PROBABILITY 1 in Lean 4: even after repairing min_σ to max_σ, a single initial fair coin flip at K=2, M=2, T=10000, δ=1/2 achieves K̃_T = 0.0002 while K_T ≥ 4998 > 1345 > RHS with probability 1.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteExAnteToExPost.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lmm_multi_class_exante_to_expost.json",
+        "package": "lean",
+        "expected": "Statements.LmmMultiClassExAnteToExPost"
+      },
+      "subproofs": [
+        {
+          "title": "Formal probability-1 counterexample refuting Lemma C.1 (even under max_σ)",
+          "status": "checked",
+          "declaration": "Proofs.RefuteExAnteToExPost.refuteMultiClass",
+          "audit": "evidence/subproofs/refute_multi_class.json",
+          "lean": "lean/Proofs/RefuteExAnteToExPost.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_multi_class.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "lmm:close-form-calibration": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Part 1 (K_T) proved and Part 2 (literal min_σ K̃_T) refuted in Lean (Lead 1)",
+      "next": "Author decision: replace min_σ with max_σ at appendix_calibeating_calibration.tex:94 and distinguish marginal vs conditional P_t(p)",
+      "summary": "PARTIALLY PROVED & PARTIALLY REFUTED in Lean 4: Part 1 (exact closed form for K_T) is proved unconditionally; Part 2 is formally refuted under the manuscript's literal min_σ definition (K̃_T^{lit} ≤ 0 < 1/2 = RHS).",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/FactCloseFormKT.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lmm_close_form_calibration.json",
+        "package": "lean",
+        "expected": "Statements.FactCloseFormCalibration"
+      },
+      "subproofs": [
+        {
+          "title": "Part 1 proved: exact closed form for Brier calibration error K_T",
+          "status": "checked",
+          "declaration": "Proofs.FactCloseFormKT.main",
+          "audit": "evidence/subproofs/fact_close_form_kt.json",
+          "lean": "lean/Proofs/FactCloseFormKT.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        },
+        {
+          "title": "Part 2 refuted: literal min_σ definition yields K̃_T^{lit} ≤ 0 < RHS",
+          "status": "checked",
+          "declaration": "Proofs.RefuteExAnteToExPost.refuteFactCloseFormTildeKT",
+          "audit": "evidence/subproofs/refute_fact_tilde_kt.json",
+          "lean": "lean/Proofs/RefuteExAnteToExPost.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/fact_close_form_kt.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "lmm:single-class-calibration-conversion": {
+      "status": "blocked",
+      "basis": "lean",
+      "step": "Probability-1 Lean counterexample proved and audited (Lead 1)",
+      "next": "Author decision: restrict Lemma C.3 to non-adaptive distributions P_{1:T} and replace data-dependent μ_i in Freedman's inequality with a peeling/union-bound argument",
+      "summary": "REFUTED WITH PROBABILITY 1 in Lean 4: same single-coin-flip counterexample gives K̃_T(0) = 0.0001 while K_T(0) ≥ 2499 > 539 > RHS with probability 1; proof also plugs random μ_i into Freedman's inequality.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteExAnteToExPost.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lmm_single_class_calibration_conversion.json",
+        "package": "lean",
+        "expected": "Statements.LmmSingleClassCalibrationConversion"
+      },
+      "subproofs": [
+        {
+          "title": "Formal probability-1 counterexample refuting Lemma C.3 (even under max_σ)",
+          "status": "checked",
+          "declaration": "Proofs.RefuteExAnteToExPost.refuteSingleClass",
+          "audit": "evidence/subproofs/refute_single_class.json",
+          "lean": "lean/Proofs/RefuteExAnteToExPost.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_single_class.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:binary-calibeating-calibration": {
+      "status": "attempted",
+      "basis": "paper",
+      "step": "Parameter-tuning subproof checked; full claim awaits Theorem 5.1 repair",
+      "next": "Close end-to-end once Theorem 5.1 (Subroutine 3.2 & Lemma C.1) is repaired",
+      "summary": "Parameter-tuning derivation ε = √(log T / T) verified in Lean 4; end-to-end algorithmic claim awaits repair of upstream Theorem 5.1.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/CoroBinaryCalibeatingCalibration.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_binary_calibeating_calibration.json",
+        "package": "lean",
+        "expected": "Statements.CoroBinaryCalibeatingCalibration"
+      },
+      "subproofs": [
+        {
+          "title": "Parameter-tuning algebra for K=2, ε = √(log T / T)",
+          "status": "checked",
+          "declaration": "Proofs.CoroBinaryCalibeatingCalibration.main",
+          "audit": "evidence/subproofs/coro_binary_tuning.json",
+          "lean": "lean/Proofs/CoroBinaryCalibeatingCalibration.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/coro_binary_tuning.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:multi-class-calibeating-calibration": {
+      "status": "attempted",
+      "basis": "paper",
+      "step": "Parameter-tuning subproof checked; full claim awaits Theorem 5.1 repair",
+      "next": "Close end-to-end once Theorem 5.1 (Subroutine 3.2 & Lemma C.1) is repaired",
+      "summary": "Parameter-tuning derivation ε = (log T / T)^{1/(K+1)} for K ≥ 3 verified in Lean 4; end-to-end algorithmic claim awaits repair of upstream Theorem 5.1.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_multi_class_calibeating_calibration.json",
+        "package": "lean",
+        "expected": "Statements.CoroMultiClassCalibeatingCalibration"
+      },
+      "subproofs": [
+        {
+          "title": "Parameter-tuning algebra for K ≥ 3, ε = (log T / T)^{1/(K+1)}",
+          "status": "checked",
+          "declaration": "Proofs.CoroMultiClassCalibeatingCalibration.main",
+          "audit": "evidence/subproofs/coro_multiclass_tuning.json",
+          "lean": "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/coro_multiclass_tuning.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "coro:multi-class-calibeating-calibration-tradeoff": {
+      "status": "attempted",
+      "basis": "paper",
+      "step": "Tradeoff exponent algebra checked; full claim awaits Theorem 5.1 repair",
+      "next": "Close end-to-end once Theorem 5.1 (Subroutine 3.2 & Lemma C.1) is repaired",
+      "summary": "Exact tradeoff exponent algebra for ε = T^{(x-1)/2}, x ∈ ((K-3)/(K-1), (K-1)/(K+1)] verified in Lean 4; end-to-end algorithmic claim awaits repair of upstream Theorem 5.1.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/coro_multi_class_calibeating_calibration_tradeoff.json",
+        "package": "lean",
+        "expected": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff"
+      },
+      "subproofs": [
+        {
+          "title": "Tradeoff exponent algebra for K ≥ 3, ε = T^{(x-1)/2}",
+          "status": "checked",
+          "declaration": "Proofs.CoroMultiClassCalibeatingCalibrationTradeoff.main",
+          "audit": "evidence/subproofs/coro_tradeoff_tuning.json",
+          "lean": "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/coro_tradeoff_tuning.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "lem:discretization": {
+      "status": "drafted",
+      "basis": "paper",
+      "step": "Gate-1 statement locked (external citation: Fishelson et al. 2025)",
+      "next": "External literature lemma; deferred in quick mode",
+      "summary": "External lemma (Fishelson et al., 2025) formalized and Gate-1 locked in Statements/Calibration.lean.",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Statements/Calibration.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lem_discretization.json",
+        "package": "lean",
+        "expected": "Statements.LemDiscretization"
+      }
+    },
+    "lem:lopsided": {
+      "status": "attempted",
+      "basis": "paper",
+      "step": "Gate-1 statement locked; Subroutine 3.2 crash counterexample audited",
+      "next": "External lemma (Sani et al. 2014); restrict Subroutine 3.2 step size to η ∈ (0, 1/4] for [0, 2] Brier losses",
+      "summary": "External lemma (Sani et al., 2014) Gate-1 locked in Statements/Calibration.lean; Subroutine 3.2 in Appendix C.3 permits η = 1/2 which crashes on [0, 2] Brier losses (formally proved in Lean 4).",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Proofs/RefuteLopsidedAndThm5.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lem_lopsided.json",
+        "package": "lean",
+        "expected": "Statements.LemLopsided"
+      },
+      "subproofs": [
+        {
+          "title": "Formal refutation of Subroutine 3.2 at η = 1/2 for [0, 2] Brier loss",
+          "status": "checked",
+          "declaration": "Proofs.RefuteLopsidedAndThm5.algLopsidedCrash",
+          "audit": "evidence/subproofs/refute_lopsided_crash.json",
+          "lean": "lean/Proofs/RefuteLopsidedAndThm5.lean",
+          "checked_inputs": {
+            "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+            "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+            "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+            "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+            "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+            "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+            "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+            "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+            "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+            "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+            "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+            "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+            "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+            "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+            "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+            "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+            "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+            "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+            "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+            "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+            "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+            "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+            "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+            "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+            "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+            "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+            "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+            "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+          }
+        }
+      ],
+      "run_log": "evidence/subproofs/refute_lopsided_crash.json",
+      "checked_inputs": {
+        "lean/Contracts/ProofContract.lean": "881b08467337b2cf1ef29d8b25841f7e3b759776ae3a000b1919f3658287a15f",
+        "lean/Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+        "lean/Proofs.lean": "593c2ffa6c7912927e75681e324ce1fee259b538e010a62d3480d7ab1f83dab8",
+        "lean/Proofs/CoroBinaryCalibeatingCalibration.lean": "60bf24c98b6d3b0fab08da11c67928acae706b3a73d7c0a547eda0d2a4dcb52d",
+        "lean/Proofs/CoroLowerBoundBoundedLoss.lean": "ec9df09288ee18260eeccc32ec3c9517bfaf3cb87277df4ae26821fd19c7a52b",
+        "lean/Proofs/CoroLowerBoundBrierLog.lean": "b219dad2205142c5e782d96560f26e84cf46e7cc426e331f5a84f2ea5639dd3f",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibration.lean": "2c1acf5fe4f61ecbe6933678f77a3dd05b78526bc38f166a2d91a2046a576e86",
+        "lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean": "e3030a2bdeccf4fa6d0438da7bc03a6d1d6313551adc5270d7dfe712c7afaa87",
+        "lean/Proofs/CoroUpperBoundBoundedLoss.lean": "d25e148df70347ae8b62963c03136c82799056340d821abf511f43096fcf07be",
+        "lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean": "49b14e07c8611b26a9edc1ed064ea8576f091d7926fe0793229ecf690d5f11f8",
+        "lean/Proofs/FactCloseFormKT.lean": "d3a5142e0dd26e5080d9428d4714b4479b98da277fe29eb299e771dd87969194",
+        "lean/Proofs/LemBM.lean": "25150d4476d3032806fa41f84ab547a6a4639b7e868d02dad741cfe8c5de0b67",
+        "lean/Proofs/RefuteExAnteToExPost.lean": "31f1d011ecc774d191d3ad6b34163dce7820eeb9c8cadd1f147e0b1c95b300ad",
+        "lean/Proofs/RefuteLopsidedAndThm5.lean": "c37d1ae235b1cc27ed342b7a6bd27a739c03fd48ebbddec6e3b05e86d7f51524",
+        "lean/Proofs/RefuteMixable.lean": "1a902f36c8dad4ba9626b4150a82e3f3dea8a0fe758141cec7cc45a9cf1673b3",
+        "lean/Proofs/RefuteSingleBinMultiLower.lean": "ba24d77fc32ebe888869a03a868340cfa26f15428484846f512b41d06d3ea01a",
+        "lean/Proofs/ThmLowerBound.lean": "1e88e8cad4977dd825847defd81c8307a32792f64fe67d8cb8d0bb0715ff5d64",
+        "lean/Proofs/ThmLowerBoundMultiCalibeating.lean": "b2a223d9b6df866d0564510411a5edef970ad09ed3605341d48a8d9f5dcb6191",
+        "lean/Proofs/ThmUpperBound.lean": "860aa086fcfd20082a45106f9de37ef1909c76dba0a080b2818551eecb219e8d",
+        "lean/Proofs/ThmUpperBoundMultiCalibeating.lean": "ff32ffb8b7035197d468a4fb8d31d290035b1d51b06a4e360e2a69d5f0a7c30f",
+        "lean/Routine/MathHelpers.lean": "2ebd95c027e2f7ed2308776c3a77b0c15d7ff279d8a61d68016ccb51da956f4d",
+        "lean/Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+        "lean/Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+        "lean/Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+        "lean/Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+        "lean/Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+        "lean/lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+        "lean/lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    },
+    "lmm:freedman": {
+      "status": "drafted",
+      "basis": "paper",
+      "step": "Gate-1 statement locked (external citation: Beygelzimer et al. 2011)",
+      "next": "External literature lemma; deferred in quick mode",
+      "summary": "External Freedman martingale inequality (Beygelzimer et al., 2011) formalized and Gate-1 locked in Statements/Calibration.lean (note: requires fixed deterministic μ ∈ [0, 1/B]).",
+      "updated": "2026-12-04T08:39:01Z",
+      "lean": "lean/Statements/Calibration.lean",
+      "statement_check": {
+        "audit": "evidence/gate1/lmm_freedman.json",
+        "package": "lean",
+        "expected": "Statements.LmmFreedman"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+\section{Calibeating and Calibration at the Same Time}
+\label{sec:simultaneous-calibration-calibeating}
+
+
+In this section, we consider the problem of achieving simultaneous calibeating and calibration.
+Existing approaches focus on the Brier loss. \citet{foster2023calibeating} obtain simultaneous rates of $\smash{\tilde{O}(|Q|^{\frac{2}{K+1}}T^{\frac{K-1}{K+1}}))}$ via bin refinement and stochastic fixed-point methods, while \citet{lee2022online} obtain $\smash{\tilde{O}(\sqrt{|Q|}(\log N)^{\frac{1}{4}}T^{\frac{3}{4}} ) }$ in the binary case after parameter tuning.
+
+We focus on the Brier loss and provide new and improved bounds for simultaneous calibeating and calibration. Specifically, we provide a meta-algorithm (Algorithm \ref{alg:calibeating-calibration}) which, for any given external reference algorithm $\mathsf{A}^*$, keeps careful track of the losses of $\mathsf{A}^*$ while ensuring calibration. 
+
+\begin{theorem}
+\label{thm:calibeating-calibration}
+For Brier loss,  any $\varepsilon \in (0, 1)$, and any reference algorithm $\mathsf{A}^*$, \Cref{alg:calibeating-calibration} simultaneously guarantees an expected regret of at most $O(\varepsilon^2 T)$ compared to $\mathsf{A}^*$, and a calibration rate of at most $O_{K, \log T}(\sqrt{T} + \frac{1}{\varepsilon^{K-1}} \log \frac{1}{\varepsilon} + \varepsilon^2 T)$ with high probability.
+%
+\end{theorem}
+%
+Here, the $O_{K, \log T}$ notation hides a factor polynomial in $K$ and $\log T$ for readability.
+We hide the $\log T$ factors because for the calibration error, the dominant dependence in $T$ is polynomial,
+and we hide the $K$ factors because the bounds degenerate to the trivial $O(T)$ when $K$ gets larger and larger.
+The bounds from previous works are also polynomial in $K$.
+
+Let $\mathsf{A}^*$ be a multi-calibeating algorithm from the previous sections.
+With $\varepsilon = \sqrt{\frac{\log T}{T}}$, for  $K = 2$, 
+we obtain the optimal calibeating rate, improving the polynomial-in-$T$ dependence in \citet{foster2023calibeating}.
+
+\begin{corollary}
+    \label{coro:binary-calibeating-calibration}
+	For Brier loss with binary outcomes, there is an algorithm with an expected multi-calibeating rate of at most $O(\log N +|Q|\log T)$, and a calibration rate of at most $O_{K,\log T}(\sqrt{T })$ with high probability.
+\end{corollary}
+
+With $\varepsilon = (\frac{\log T}{T})^{\frac{1}{K+1}}$ for $K \ge 3$, we achieve the same calibration rate as in \citet{fishelson2025full,foster2023calibeating}, and drop the $|Q|-$dependence in \citet{foster2023calibeating}.
+
+\begin{corollary}
+\label{coro:multi-class-calibeating-calibration}
+	For Brier loss and $K \ge 3$ outcomes, there is an algorithm with an expected multi-calibeating rate of at most $O_{K, \log T} (\log N + |Q|+ T^\frac{K-1}{K+1})$, and a calibration rate of at most $O_{K, \log T}(T^\frac{K-1}{K+1})$ with high probability. 
+\end{corollary}
+
+For $K \ge 3$ outcomes, we can also lower the multi-calibeating rate at the cost of raising the calibration rate, by choosing a different $\varepsilon$.
+
+\begin{restatable}{corollary}{coromulticlasscalibeatingcalibrationtradeoff}
+    \label{coro:multi-class-calibeating-calibration-tradeoff}
+	For Brier loss and  $K \ge 3$ outcomes, for any $x \in (\frac{K-3}{K-1}, \frac{K-1}{K+1}]$, there is an algorithm with expected multi-calibeating rate of at most $O_{K, \log T}  (\log N +|Q| + T^x)$, and a calibration rate of at most $\smash{O_{K, \log T}(T^{\frac{(K-1)(1-x)}{2}})}$ with high probability. 
+\end{restatable}
+
+\subsection{Algorithm}
+
+\paragraph{Discretization and rounding.}
+
+To achieve calibration, it is necessary to focus on a finite set of predictions via discretization.
+For that, we consider a triangulation of $\simplex$ and randomly round each prediction to a vertex of the triangulation (recall that $\ell$ is fixed to the Brier loss in this section).
+
+\begin{lemma}[\citealt{fishelson2025full}]
+	\label{lem:discretization}
+	For any $\varepsilon \in (0, 1)$, there is a subset of predictions $\calK^\varepsilon \subset \simplex$ of size $M = |\calK^\varepsilon| = O(\sqrt{K} \,\varepsilon^{-K+1})$, and a rounding scheme $\mathsf{H} : \simplex \rightarrow \Delta\left(\calK^\varepsilon\right)$ that maps an arbitrary prediction $q \in \simplex$ to a distribution over those in $\calK^\varepsilon$, such that for any outcome $y \in \calE$, we have $
+		\bbE_{s \sim \mathsf{H}(q)} \, [\ell(s, y)]  \le \ell(q, y) + O(\varepsilon^2)$.
+\end{lemma}
+
+
+\paragraph{Blum-Mansour reduction.}
+%
+For the connection between calibration and no-swap-regret learning, we employ the well-known reduction by \citet{blum2007from} with the $O(\log T)$ regret online learning algorithm for Brier loss, e.g., \ac{FTL}.
+We present the algorithm and its proof in \Cref{app:bm}.
+
+\begin{restatable}{lemma}{lembm}
+	\label{lem:bm}
+	There is an online algorithm $\mathsf{A}_\mathrm{BM}$ that, in each step $t \in [T]$, first predicts an $M \times M$ column-stochastic matrix $A_t$, and then observes outcome $y_t$ and a distribution $\pi_t \in \Delta(\calK^\varepsilon)$, such that for any transformation $\sigma: \simplex \rightarrow \simplex$,
+	%
+	\begin{align*}
+	\sum_{t \in [T]}\bbE_{p_t \sim A_t\pi_t}\ell(p_t,y_t) \leq \sum_{t \in [T]} \bbE_{p_t' \sim \pi_t} \ell(\sigma(p_t'), y_t) + O\left (M \log T + \varepsilon^2 T\right)
+		~.
+	\end{align*}
+	%
+\end{restatable}
+%
+Intuitively, we may interpret the column-stochastic matrix $A_t$ from algorithm $\mathsf{A}_\mathrm{BM}$ as a suggested remapping from any prediction, so that for any sequence of outcomes $y_t$ and distributions of predictions $\pi_t$, the remapped/calibrated predictions are competitive against the best remapping $\sigma$
+in hindsight.
+The standard approach is then to sample a randomized prediction from the stationary distribution of 
+$A_t$ (but we will do this step later after mixing $A_t$ with another remapping matrix).
+
+\paragraph{Interpolating between calibration and multi-calibeating.}
+%
+Besides achieving small swap regret and calibration rate, we also want to follow the reference prediction $b_t$ from algorithm $\mathsf{A}^*$ to be competitive against this reference algorithm.
+Observe that following the reference prediction corresponds to remapping every prediction to $b_t$, which can be captured by a remapping matrix $\smash{B_t = (b_t, b_t, \dots, b_t) \in \bbR^{M\times M}}$.
+To hedge between these two factors, we resort to a lopsided two-expert algorithm $\mathsf{A}_\mathrm{lopsided}$ to obtain a weight $w_t \in [0, 1]$, and take a linear combination $C_t = w_t A_t + (1-w_t) B_t$ as the aggregated remapping. 
+
+\begin{lemma}[\citealt{sani2014exploiting}]
+	\label{lem:lopsided}
+	There is an algorithm $\mathsf{A}_\mathrm{lopsided}$ for the expert problem with two experts, such that the expected regret w.r.t.\ expert $1$ is at most $O(\sqrt{T\log T})$, and the expected regret w.r.t.\ expert $2$ is at most $O(1)$.
+\end{lemma}
+
+
+Finally, we sample a prediction from the stationary distribution of $C_t$, as shown in \Cref{alg:calibeating-calibration}.
+
+\begin{algorithm}[!htbp]
+\caption{Multi-Calibeating + Calibration}
+\label{alg:calibeating-calibration}
+\textbf{Sub-routines:}\\[.5ex]
+%
+\begin{itemize}[after=\vspace{-0.5\baselineskip},parsep=0pt]
+\setlength\itemsep{0pt}
+\item Discretization and rounding algorithm $\mathsf{H}$ \citep[see][]{fishelson2025full}
+\item Reference algorithm $\mathsf{A}^*$ (\Cref{alg:calibeating-from-regret} for calibeating, \Cref{alg:bestN-general} for multi-calibeating).
+\item \ac{BM} reduction $\mathsf{A}_\mathrm{BM}$ (\Cref{alg:bm}).
+\item Lopsided two-expert algorithm $\mathsf{A}_\mathrm{lopsided}$ (\Cref{alg:lopsided}).
+\end{itemize}
+\For{$t = 1$ \KwTo $T$}{
+    \tcp{prediction}
+    Algorithm $\mathsf{A}_\mathrm{BM}$ predicts $A_t$.\\
+    Round algorithm $\mathsf{A}^*$'s prediction with $\mathsf{H}$ to get $b_t \in \Delta(\calK^\varepsilon)$, and let $B_t = (b_t, \dots, b_t)$.\\
+    Algorithm $\mathsf{A}_\mathrm{lopsided}$ predicts $w_t \in [0, 1]$.\\
+    Let $C_t = w_t A_t + (1-w_t) B_t$, and $\pi_t \in \Delta_M$ be its stationary distribution, i.e., $\pi_t = C_t\pi_t$.  \\
+    Predict $p_t \sim \pi_t$. \\[0.5ex]
+    \tcp{update}
+    Observe outcome $y_t$. \\
+    Update $\mathsf{A}_\mathrm{BM}$ and $\mathsf{A}^*$ based on $y_t$ and $\pi_t$ (applicable to the former).\\
+    Update $\mathsf{A}_\mathrm{lopsided}$ with $\E_{z \sim A_t\pi_t} \ell(z, y_t)$ and $\E_{z \sim b_t} \ell(z, y_t)$ as the losses of experts 1 and 2.\\
+    }
+\end{algorithm}
+
+
+\subsection{Analysis: Proof of a weaker version of \Cref{thm:calibeating-calibration}}
+\label{sec:weaker-proof-calibeating-calibration}
+
+We will prove a weaker guarantee of pseudo-calibration due to space constraints and defer the rest of the proof to \Cref{app:concentration}. 
+By definition, the expected cumulative loss of \Cref{alg:calibeating-calibration} is
+
+ %
+\[	
+	\E\, L_T(p_{1:T},y_{1:T}) = \E_{\pi_{1:T}} \bigg[ \sum_{t \in [T]} \E_{z_t \sim \pi_t} \ell(z_t, y_t) \bigg]
+	~.
+\]
+Since $\pi_t$ is the stationary distribution of $C_t = w_t A_t + (1-w_t) B_t$, the above further equals
+%
+\begin{align*}
+	\sum_{t \in [T]} \E_{z_t \sim C_t\pi_t} \ell(z_t, y_t) 
+	&
+	= \sum_{t \in [T]} \bigg( w_t \, \E_{z_t \sim A_t\pi_t} \ell(z_t, y_t) + (1-w_t) \, \E_{z_t \sim B_t\pi_t} \ell(z_t, y_t) \bigg) \\
+	&
+	= \sum_{t \in [T]} \bigg( w_t \, \E_{z_t \sim A_t\pi_t} \ell(z_t, y_t) + (1-w_t) \, \E_{z_t \sim b_t}\ell(z_t, y_t) \bigg)
+	~.
+\end{align*}
+By construction, $\E_{z_t \sim A_t\pi_t} \ell(z_t, y_t)$ and $\E_{z_t \sim b_t} \ell(z_t, y_t)$ are the losses of the two-expert problem in round $t \in [T]$.
+The lopsided regret bounds of $\mathsf{A}_\mathrm{lopsided}$ (\Cref{lem:lopsided}) give
+%
+\begin{align}
+	\E\, L_T(p_{1:T},y_{1:T}) & \le \E_{b_{1:T}} \bigg[ \sum_{t \in [T]} \E_{z_t \sim A_t \pi_t} \ell(z_t, y_t) \bigg] + O(\sqrt{T\log T})
+	~,
+	\label{eqn:expert-1} \\
+	%
+	\E\, L_T(p_{1:T},y_{1:T}) & \le \E_{b_{1:T}} \bigg[ \sum_{t \in [T]} \E_{z_t \sim b_t} \ell(z_t, y_t) \bigg] + O(1)
+	~.
+	\label{eqn:expert-2}
+\end{align}
+
+\paragraph{Regret w.r.t.\ $\mathsf{A}^*$.}
+%
+Recall that $b_t$ is obtained by rounding the prediction from $\mathsf{A}^*$ with rounding algorithm $\mathsf{H}$.
+By the $O(\varepsilon^2)$ rounding error bound of $\mathsf{H}$ (\Cref{lem:discretization}) and \Cref{eqn:expert-2}, the regret w.r.t.\ the reference algorithm $\mathsf{A}^*$ is at most $O(\varepsilon^2 T)$.
+
+\paragraph{Pseudo-calibration.}
+%
+We will prove a weaker guarantee that
+%
+\[
+	\E\, L_T(p_{1:T},y_{1:T}) \le \min_{\sigma: \simplex \rightarrow \simplex }\bbE \sum_{t=1}^T\ell(\sigma(p_t),y_t) + O \bigg( \sqrt{T \log T} + \frac{\sqrt{K}}{\varepsilon^{K-1}} \log T + \varepsilon^2 T \bigg)
+	~.
+\]
+
+This follows from \Cref{eqn:expert-1}, the guarantee of \ac{BM} reduction (\Cref{lem:bm}), and that $M = O(\sqrt{K} \varepsilon^{-K+1})$ (\Cref{lem:discretization}).
+It is weaker than the original statement as the choice of $\sigma$ does not depend on the realization of randomness of the algorithm.
+By contrast, the original statement allows choosing $\sigma$ based on the realization of randomness.
+We defer this concentration argument to \Cref{app:concentration}.
+
+
+

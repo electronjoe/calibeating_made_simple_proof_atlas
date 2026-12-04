@@ -1,0 +1,15 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum

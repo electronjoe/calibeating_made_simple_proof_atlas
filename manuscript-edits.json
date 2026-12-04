@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "edits": {
+    "edit-thm1-anytime": {
+      "claim": "thm:upper bound",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 3, Theorem 3.1 (calibeating.tex:27-28)",
+      "original": "For any proper loss $\\ell$ and any online algorithm $\\mathsf{A}$ with regret $\\alpha(T)$,\nwhere $\\alpha$ is a concave function, \\Cref{alg:calibeating-from-regret} is $|Q|\\alpha(T/|Q|)$-calibeating.",
+      "replacement": "For any proper loss $\\ell$ and any anytime (horizon-oblivious) online algorithm $\\mathsf{A}$ with regret $\\alpha(n)$ over every horizon $n \\ge 1$,\nwhere $\\alpha$ is a concave function, \\Cref{alg:calibeating-from-regret} is $|Q|\\alpha(T/|Q|)$-calibeating.",
+      "reason": "Algorithm 1 spawns independent copies A_q on bins of unknown length n_T(q), so A must achieve regret alpha(n) without knowing n_T(q) in advance.",
+      "status": "Proposed"
+    },
+    "edit-coro34-mixable": {
+      "claim": "coro:upper-bound-mixable",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 3, Corollary 3.4 (calibeating.tex:89)",
+      "original": "For an $\\eta$-mixable loss  $\\ell$ (e.g., Brier and log losses), instantiating the online learner in \\Cref{thm:upper bound} with \\ac{EWOO}~\\citep{hazan2007logarithmic}  yields an algorithm with expected calibeating rate of  $O(|Q| \\log T)$.",
+      "replacement": "For an $\\eta$-exp-concave proper loss $\\ell$ (e.g., Brier and log losses), instantiating the online learner in \\Cref{thm:upper bound} with \\ac{EWOO}~\\citep{hazan2007logarithmic} yields an algorithm with expected calibeating rate of $O(|Q| \\log T)$ (for general $\\eta$-mixable proper losses, instantiate \\Cref{thm:upper bound} with Vovk's Aggregating Algorithm instead of \\ac{EWOO}).",
+      "reason": "Formal Lean counterexample (Proofs.RefuteMixable.refuteMixable) shows that a bounded, convex, strictly proper, 2-mixable binary loss need not be eta'-exp-concave for any eta' > 0, violating EWOO's posterior-mean requirement.",
+      "status": "Proposed"
+    },
+    "edit-thm41-typo": {
+      "claim": "thm:upper-bound-multi-calibeating",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 4, Theorem 4.1 (multi-calibeating.tex:57-58)",
+      "original": "For any loss function $\\ell$, any calibeating algorithm with rate $\\alpha(T)$, and any experts algorithm with regret $\\gamma(T)$, Algorithm \\ref{alg:bestN-general} is \n$(\\alpha(T)+\\gamma(T))$-calibeating.",
+      "replacement": "For any loss function $\\ell$, any calibeating algorithm with rate $\\alpha(T)$, and any experts algorithm with regret $\\gamma(T)$, Algorithm \\ref{alg:bestN-general} is \n$(\\alpha(T)+\\gamma(T))$-multi-calibeating.",
+      "reason": "Typo: Algorithm 2 achieves multi-calibeating rate alpha(T) + gamma(T), not single-forecaster calibeating.",
+      "status": "Proposed"
+    },
+    "edit-coro43-mixable": {
+      "claim": "coro:upper-bound-multi-mixable",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 4, Corollary 4.3 (multi-calibeating.tex:91-92)",
+      "original": "For any $\\eta$-mixable loss  $\\ell$ (e.g., Brier and Log losses), there exists an algorithm with expected multi-calibeating rate of\n$O(\\log N + |Q|\\log T)$.",
+      "replacement": "For any $\\eta$-exp-concave proper loss $\\ell$ (e.g., Brier and log losses), instantiating \\Cref{thm:upper-bound-multi-calibeating} with \\ac{EWOO} and Hedge yields an expected multi-calibeating rate of $O(\\log N + |Q|\\log T)$ (for general $\\eta$-mixable proper losses, replace \\ac{EWOO} and linear-mixture Hedge with Vovk's Aggregating Algorithm).",
+      "reason": "Inherits the Corollary 3.4 mixability-vs-exp-concavity gap (Proofs.RefuteMixable.refuteMultiMixable); both EWOO and linear-mixture Hedge require exp-concavity.",
+      "status": "Proposed"
+    },
+    "edit-coro45-q-ge-2": {
+      "claim": "coro:lower-bound-multi-bounded",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 4, Corollary 4.5 (multi-calibeating.tex:139-141)",
+      "original": "There exist bounded proper losses under which the multi-calibeating rates \nare at least\n$\\Omega(\\sqrt{T\\log N}+\\sqrt{|Q|KT})$.",
+      "replacement": "For $2 \\le |Q| \\le T$ and $\\log N = O(T)$, there exist bounded proper losses under which the multi-calibeating rates \nare at least\n$\\Omega(\\sqrt{T\\log N}+\\sqrt{|Q|KT})$.",
+      "reason": "Formal Lean refutation (Proofs.RefuteSingleBinMultiLower.refuteMultiBounded): when |Q| = 1, all N constant forecasters share the exact same refinement benchmark, allowing N-independent excess loss and refuting Omega(sqrt(T log N)) as N -> infinity.",
+      "status": "Proposed"
+    },
+    "edit-coro46-q-ge-2": {
+      "claim": "coro:lower-bound-multi-brier-log",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 4, Corollary 4.6 (multi-calibeating.tex:146-148)",
+      "original": "For Brier and log losses, the multi-calibeating rate of any algorithm is \nat least \n$\\Omega(\\log N+|Q|\\log (T/|Q|))$.",
+      "replacement": "For Brier and log losses, when $2 \\le |Q| \\le T/2$ and $\\log N = O(T)$, the multi-calibeating rate of any algorithm is \nat least \n$\\Omega(\\log N+|Q|\\log (T/|Q|))$.",
+      "reason": "Formal Lean refutation (Proofs.RefuteSingleBinMultiLower.refuteMultiBrierLog): when |Q| = 1, all N forecasters collapse to the constant-forecast benchmark, refuting Omega(log N) as N -> infinity.",
+      "status": "Proposed"
+    },
+    "edit-thm51-plus-o1": {
+      "claim": "thm:calibeating-calibration",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Section 5, Theorem 5.1 (calibeating_calibration.tex:12)",
+      "original": "For Brier loss,  any $\\varepsilon \\in (0, 1)$, and any reference algorithm $\\mathsf{A}^*$, \\Cref{alg:calibeating-calibration} simultaneously guarantees an expected regret of at most $O(\\varepsilon^2 T)$ compared to $\\mathsf{A}^*$, and a calibration rate of at most $O_{K, \\log T}(\\sqrt{T} + \\frac{1}{\\varepsilon^{K-1}} \\log \\frac{1}{\\varepsilon} + \\varepsilon^2 T)$ with high probability.",
+      "replacement": "For Brier loss, any $\\varepsilon \\in (0, 1)$, and any reference algorithm $\\mathsf{A}^*$, \\Cref{alg:calibeating-calibration} (with Subroutine~\\ref{alg:lopsided} using $\\eta \\in (0, 1/4]$) simultaneously guarantees an expected regret of at most $O(\\varepsilon^2 T + 1)$ compared to $\\mathsf{A}^*$, and a calibration rate of at most $O_{K, \\log T}(\\sqrt{T} + \\frac{1}{\\varepsilon^{K-1}} \\log \\frac{1}{\\varepsilon} + \\varepsilon^2 T)$ with high probability.",
+      "reason": "Eq. (6) retains + O(1) from Lemma 5.7, whereas the theorem statement dropped + O(1) (formally refuted as eps -> 0 in Proofs.RefuteLopsidedAndThm5.thmCalibeatingNoConstRefutation). Also requires fixing Subroutine 3.2's learning-rate bound.",
+      "status": "Proposed"
+    },
+    "edit-lem56-typo": {
+      "claim": "lem:bm",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.2, Proof of Lemma 5.6 (appendix_calibeating_calibration.tex:64)",
+      "original": "& =  M C_1 \\log T + C_2 \\varepsilon^2\\sum^T_{t=1}\\sum^M_{j=1}\\pi_{t}(j)\\\\",
+      "replacement": "& \\leq M C_1 \\log T + C_2 \\varepsilon^2\\sum^T_{t=1}\\sum^M_{j=1}\\pi_{t}(j)\\\\",
+      "reason": "Typo: summing the per-coordinate upper bounds from line 54 yields an inequality (<=), not an equality (=).",
+      "status": "Proposed"
+    },
+    "edit-sub32-eta": {
+      "claim": "lem:lopsided",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.3, Subroutine 3.2 (appendix_calibeating_calibration.tex:77)",
+      "original": "\\KwIn{learning rate $\\eta \\in (0,\\frac{1}{2}]$, initial weights $\\{s_1, 1-s_1\\}$}",
+      "replacement": "\\KwIn{learning rate $\\eta \\in (0,\\frac{1}{4}]$ (so $|\\eta \\delta_t| \\le \\frac{1}{2}$ for Brier loss in $[0,2]$), initial weights $\\{s_1, 1-s_1\\}$}",
+      "reason": "Formal Lean refutation (Proofs.RefuteLopsidedAndThm5.algLopsidedCrash): for [0,2]-valued Brier loss, delta_t = g_t^(2) - g_t^(1) can equal -2, so eta = 1/2 sets s_{t+1} = 0 and freezes w_tau = 0 forever, incurring linear regret >= 2T - 4.",
+      "status": "Proposed"
+    },
+    "edit-tildekt-max": {
+      "claim": "lmm:close-form-calibration",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.4, definition of pseudo-calibration error (appendix_calibeating_calibration.tex:94)",
+      "original": "denote the pseudo-calibration error under an algorithm $\\mathsf{A}$ to be $\\widetilde{K}_T\\coloneqq \\min_{\\sigma:\\simplex\\rightarrow \\simplex}\\E_{p_t \\sim \\mathsf{A}}\\left[\\sum^T_{t=1}\\ell(p_t, y_t ) - \\sum^T_{t=1}\\ell(\\sigma(p_t),y_t)\\right ]$.",
+      "replacement": "denote the pseudo-calibration error under an algorithm $\\mathsf{A}$ to be $\\widetilde{K}_T\\coloneqq \\max_{\\sigma:\\simplex\\rightarrow \\simplex}\\E_{p_t \\sim \\mathsf{A}}\\left[\\sum^T_{t=1}\\ell(p_t, y_t ) - \\sum^T_{t=1}\\ell(\\sigma(p_t),y_t)\\right ]$.",
+      "reason": "Formal Lean refutation (Proofs.RefuteExAnteToExPost.refuteFactCloseFormTildeKT): with min_sigma, taking sigma = id makes K_tilde_T <= 0, contradicting Fact C.2's strictly positive closed form.",
+      "status": "Proposed"
+    },
+    "edit-lmm-c1-nonadaptive": {
+      "claim": "lmm:multi-class-exante-to-expost",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.4, Lemma C.1 (appendix_calibeating_calibration.tex:100)",
+      "original": "For the Brier loss, for discretization with size $M$ and an algorithm $\\mathsf{A}$ that always predicts the discretization grid points, with probability at least $1-\\delta$ over the randomness in $\\mathsf{A}$'s predictions $p_1, \\dots, p_T$, we have",
+      "replacement": "For the Brier loss, for discretization with size $M$ and a non-adaptive randomized strategy sampling $p_t \\sim P_t$ independently from fixed deterministic distributions $P_1, \\dots, P_T$ over the $M$ grid points (in Theorem~\\ref{thm:calibeating-calibration}, condition first on $\\mathsf{A}^*$'s randomness so $b_{1:T}$ and hence $\\pi_{1:T}$ are fixed), with probability at least $1-\\delta$ over $p_1, \\dots, p_T$, we have",
+      "reason": "Formal probability-1 Lean refutation (Proofs.RefuteExAnteToExPost.refuteMultiClass): even with max_sigma, a single initial coin flip at K=2, M=2, T=10000, delta=1/2 has K_tilde_T = 0.0002 while K_T >= 4998 > 1345 > RHS with probability 1. Restricting to non-adaptive P_{1:T} aligns marginal and conditional probabilities and makes sum_t P_t(i) deterministic.",
+      "status": "Proposed"
+    },
+    "edit-lmm-c3-typos": {
+      "claim": "lmm:single-class-calibration-conversion",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.6, Proof of Lemma C.3 (appendix_calibeating_calibration.tex:185,222)",
+      "original": "Combining both bounds, we have shown that for a fixed $\\mu_i\\in[0,1]$, $|\\rho^i(k)-\\tilde{\\rho}^i(k)|\\leq 2\\mu_i + \\frac{\\log \\frac{4}{\\delta}}{\\mu_i \\sum^T_{t=1}P_t(i)}$ holds with probability at least $1-\\delta$.",
+      "replacement": "Combining both bounds (where $P_{1:T}$ is fixed and non-adaptive so $\\sum_{t=1}^T P_t(i)$ is deterministic and $\\mu_i$ may be chosen deterministically as a function of $\\sum_{t=1}^T P_t(i)$), we have shown that for a fixed $\\mu_i\\in(0,1]$, $|\\rho^i(k)-\\tilde{\\rho}^i(k)|\\leq 2\\mu_i + \\frac{2\\log \\frac{4}{\\delta}}{\\mu_i \\sum^T_{t=1}P_t(i)}$ holds with probability at least $1-\\delta$.",
+      "reason": "Formal probability-1 Lean refutation (Proofs.RefuteExAnteToExPost.refuteSingleClass): adaptive P_t makes sum_t P_t(i) random so plugging data-dependent mu_i into Freedman's inequality (Lemma C.4) is invalid without peeling; also restores the missing factor of 2 before log(4/delta).",
+      "status": "Proposed"
+    },
+    "edit-lmm-c4-endpoints": {
+      "claim": "lmm:freedman",
+      "edition": "arXiv:2603.22167v1",
+      "location": "Appendix C.6, Lemma C.4 (appendix_calibeating_calibration.tex:178)",
+      "original": "Then, for any fixed $\\mu \\in\\left[0, \\frac{1}{B}\\right], \\delta \\in[0,1]$, with probability at least $1-\\delta$, we have",
+      "replacement": "Then, for any fixed deterministic $\\mu \\in\\left(0, \\frac{1}{B}\\right], \\delta \\in(0,1]$, with probability at least $1-\\delta$, we have",
+      "reason": "Excludes mu = 0 and delta = 0 where log(2/delta)/mu is undefined, and emphasizes that mu must be fixed deterministically.",
+      "status": "Proposed"
+    }
+  }
+}

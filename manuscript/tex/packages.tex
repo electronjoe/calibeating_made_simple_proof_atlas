@@ -1,0 +1,135 @@
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage[left=1in, right=1in, bottom=1.25in, top=1.5in]{geometry}
+
+\usepackage{breakcites}
+
+\usepackage{fullpage}
+\usepackage{times}
+\usepackage{soul}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{amsmath,latexsym,bm,mathtools,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{relsize} % for large sum symbol: https://tex.stackexchange.com/questions/22773/making-a-big-summation-sign
+\usepackage{caption,subcaption}
+\usepackage{wrapfig}
+
+
+
+%%%% our definitions %%%%
+\usepackage[vlined,ruled,linesnumbered]{algorithm2e} % For algorithms
+\SetCommentSty{small}
+
+\newcounter{subrtn}
+
+\makeatletter
+% flag: are we inside a subroutine?
+\newif\ifalg@subroutine
+\alg@subroutinefalse
+
+% reset subroutine counter at the start of each *main* algorithm
+\AtBeginEnvironment{algorithm}{%
+  \ifalg@subroutine\else
+    \setcounter{subrtn}{0}%
+  \fi
+}
+
+\newenvironment{subroutine}[1][]{%
+  \alg@subroutinetrue
+  \stepcounter{subrtn}%
+  \edef\algparent{\thealgocf}% freeze parent algorithm number (e.g., "2")
+  \begin{algorithm}[#1]%
+    \addtocounter{algocf}{-1}% cancel algorithm2e's caption increment
+    \renewcommand{\thealgocf}{\algparent.\arabic{subrtn}}% 2.1, 2.2, ...
+     \renewcommand{\algorithmcfname}{Subroutine}%
+}{%
+  \end{algorithm}%
+  \alg@subroutinefalse
+}
+\makeatother
+
+\usepackage{amsthm} % for *proof*
+\usepackage{thmtools} % for restate the theorems
+\usepackage{thm-restate}
+
+\usepackage{xcolor}         % colors
+\definecolor{pku-red}{RGB}{139,0,18}
+\usepackage[ colorlinks,citecolor=blue,linkcolor=pku-red,urlcolor=pku-red,bookmarks=true]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\urlstyle{same}
+\usepackage{enumitem}
+
+\usepackage{libertine}
+
+
+\usepackage{tikz}  %needed for \textcolor as well as tikz
+
+
+\usepackage{bbm}
+
+\usepackage[hyperref = true, natbib = true, style = alphabetic, isbn=false, doi=false, maxbibnames=999]{biblatex}
+% \usepackage{natbib}%
+%\usepackage[numbers]{natbib}
+% \setcitestyle{sort, authoryear,round,citesep={;},aysep={,},yysep={;}}
+
+\AtEveryBibitem{% Clean up the bibtex rather than editing it
+\clearlist{address}
+\clearfield{volume}
+ \clearlist{location}
+ \clearfield{month}
+ \clearfield{series}
+ \clearfield{eprint}
+ \clearfield{number}
+ 
+ \ifentrytype{book}{}{% Remove publisher and editor except for books
+  % \clearlist{publisher}
+  \clearname{editor}
+ }
+}
+
+\usepackage{tcolorbox}
+
+\usepackage{authblk}
+
+\usepackage{subcaption}
+
+\usepackage{acronym}
+
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{property}[theorem]{Property}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{direction}[theorem]{Research Direction}
+
+\newtheorem{fact}[theorem]{Fact}
+\crefname{fact}{fact}{facts}
+
+
+\providecommand{\email}[1]{\href{mailto:#1}{\nolinkurl{#1}\xspace}}
+
+

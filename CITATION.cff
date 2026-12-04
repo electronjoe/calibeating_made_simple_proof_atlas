@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization and Proof Atlas audit, please cite both this repository and the original arXiv preprint."
+title: "Proof Atlas: Calibeating Made Simple (arXiv:2603.22167v1)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/electronjoe/calibeating_made_simple_proof_atlas"
+url: "https://electronjoe.github.io/calibeating_made_simple_proof_atlas/"
+authors:
+  - name: "Proof Atlas Formalization (AI-assisted via Antigravity / Google Gemini 4 Neon)"
+preferred-citation:
+  type: article
+  title: "Calibeating Made Simple"
+  authors:
+    - family-names: "Chen"
+      given-names: "Yurong"
+    - family-names: "Huang"
+      given-names: "Zhiyi"
+    - family-names: "Jordan"
+      given-names: "Michael I."
+    - family-names: "Luo"
+      given-names: "Haipeng"
+  year: 2026
+  month: 3
+  identifiers:
+    - type: other
+      value: "arXiv:2603.22167v1"
+      description: "arXiv preprint identifier"
+  url: "https://arxiv.org/abs/2603.22167"

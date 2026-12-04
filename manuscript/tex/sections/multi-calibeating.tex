@@ -1,0 +1,150 @@
+\section{Multi-Calibeating $=$ Calibeating $+$ Expert Problem}
+
+\label{sec: multi-calibeating}
+
+Next, we consider the multi-calibeating problem. 
+\citet{foster2023calibeating} obtain multi-calibeating rates of $O((N+|Q|)\log T)$ and  $O(\sqrt{NT}+|Q|\log T)$, via Blackwell approachability and online linear regression.
+\citet{lee2022online} achieve a rate logarithmic in $N$, but polynomial in $T$ (more precisely, $\smash{\tilde{O}(\sqrt{|Q|}(\log N)^{\frac{1}{4}}T^{\frac{3}{4}} )} $ for the optimal choice of parameters).
+
+This section presents a simple reduction from multi-calibeating to the expert problem.
+Via that reduction, we achieve the optimal multi-calibeating rates. 
+ 
+\paragraph{Expert Problem.} The interaction protocol in this problem is the same as in multi-calibeating: at each round $t$, the learner observes $N$ expert predictions $\smash{\{p_t^{(n)}\}_{n}\subseteq\Delta_K}$, and makes its own prediction $p_t \in \simplex$.
+An experts algorithm $\mathsf{E}$ 
+achieves regret $\gamma(T)$ if for every sequence
+$\smash{\{(p_t^{(1:N)},y_t)\}_{t=1}^T}$,
+\begin{align}
+	\label{eq:experts-regret-pred}
+\mathbb E \left[\sum_{t=1}^T \ell(p_t,y_t)\right]
+\le
+\min_{n\in[N]}\sum_{t=1}^T \ell(p_t^{(n)},y_t) + \gamma(T),
+\end{align}
+where the expectation is over the randomness of $\mathsf{E}$. 
+
+\medskip
+
+Comparing this definition of regret with the definition of multi-calibeating rate, the only difference is that the latter remaps the experts/forecasters' predictions optimally, while the former does not. 
+The remapping of each individual forecaster is precisely the problem of calibeating.
+Hence, we run a separate calibeating algorithm for each forecaster, and use an experts algorithm to aggregate their decision.
+See \Cref{alg:bestN-general} for a formal description.
+
+ 
+\begin{algorithm}
+\DontPrintSemicolon
+\caption{Multicalibeating by Expert Aggregation}
+\label{alg:bestN-general}
+\textbf{Sub-routines:}\\[.5ex]
+%
+\begin{itemize}[after=\vspace{-0.5\baselineskip},parsep=0pt]
+\setlength\itemsep{0pt}
+\item For each forecaster $n \in [N]$, a separate calibeating algorithm $\mathsf{A}^{(n)}$ (\Cref{alg:calibeating-from-regret}).
+\item Experts algorithm $\mathsf{E}$~\citep[e.g., Hedge,][]{freund1997decision}.
+\end{itemize}
+\For{$t = 1$ \KwTo $T$}{
+  \tcp{prediction}
+    Observe external forecasts $q_t^{(1)},\dots,q_t^{(N)}\in\Delta_K$.\\
+    For each $n \in [N]$, query $\mathsf{A}^{(n)}$ with forecast $q_t^{(n)}$ to get its prediction $p_t^{(n)}\in\Delta_K$.\\
+    Query $\mathsf{E}$ with $\{p_t^{(n)}\}_{n=1}^N$ as the experts' forecasts, and follow its prediction $p_t$. \\[0.5ex]
+    \tcp{update}
+    Observe outcome $y_t$ and update $\mathsf{A}^{(n)}$ for each $n \in [N]$ with this outcome.\\
+    Update $\mathsf{E}$ with  $\ell(p_t^{(n)},y_t)$ as the loss of expert $n \in [N]$.
+}
+\end{algorithm}
+
+
+\begin{theorem}
+\label{thm:upper-bound-multi-calibeating}
+For any loss function $\ell$, any calibeating algorithm with rate $\alpha(T)$, and any experts algorithm with regret $\gamma(T)$, Algorithm \ref{alg:bestN-general} is 
+$(\alpha(T)+\gamma(T))$-calibeating.
+\end{theorem}
+
+\begin{proof}
+By the regret bound of algorithm $\mathsf{E}$, for any $n \in [N]$, we have
+%
+\begin{align*}
+\E\, [L_T(p_{1:T},y_{1:T})]  
+\leq  
+L_T(p^{(n)}_{1:T},y_{1:T}) + \gamma(T)
+~. 
+\end{align*}
+By the calibeating rate of algorithm $\mathsf{A}$, we have
+%
+\begin{align*}
+L_T(p^{(n)}_{1:T},y_{1:T}) \leq R_T(q^{(n)}_{1:T},y_{1:T}) +\alpha(T).
+\end{align*}
+Combining these inequalities yields a multi-calibeating rate of $\alpha(T)+ \gamma(T)$. 
+\end{proof}
+
+Let $\smash{Q^{(n)} \coloneqq \{q^{(n)}_t: t \in [T]\}}$ denote the set of distinct external forecasts made by forecaster $n \in [N]$. 
+We assume $\smash{|Q^{(n)}| = |Q|}$ for all $n$ for simplicity.\footnote{Our results also hold when $|Q^{(n)}|$s differ across forecasters, and the resulting bounds adapt to specific forecasters. } 
+By the regret bounds of Hedge (e.g.,~\citealp[Theorems~2.1 and~2.2]{bubeck2011introduction}), and the calibeating rates in \Cref{coro:upper-bound-bounded-loss,coro:upper-bound-mixable}, we get the following corollaries. In contrast to the loss-oblivious property of \Cref{coro:upper-bound-bounded-loss}, the algorithm in \Cref{coro:upper-bound-multi-bounded-loss} requires a fixed $\ell$, as the experts algorithm relies on the loss values to update. 
+\begin{corollary}
+\label{coro:upper-bound-multi-bounded-loss}
+For any bounded proper loss $\ell$, there exists an
+algorithm with an expected multi-calibeating rate of 
+$O(\sqrt{T\log N}+\sqrt{|Q| K T})$. 
+\end{corollary}
+
+
+\begin{corollary}
+\label{coro:upper-bound-multi-mixable}
+For any $\eta$-mixable loss  $\ell$ (e.g., Brier and Log losses), there exists an algorithm with expected multi-calibeating rate of
+$O(\log N + |Q|\log T)$.
+\end{corollary}
+ 
+We show a minimax-equivalence of the two problems. 
+Since now external forecasts are involved, we consider calibeating rates and expert regrets as functions of both the time round and the number of possible distinct external forecast values. Similarly to $Q^{(n)}$, given an instance of the expert problem, let $\smash{P^{(n)}\coloneqq \{p^{(n)}_t: t \in [T]\}}$ denote the set of possible expert predictions made by expert forecaster $\smash{n\in [N]}$. We have the following theorem. 
+
+\begin{restatable}{theorem}{thmlowerboundmulticalibeating}
+\label{thm:lower bound-multi-calibeating}
+For any proper loss $\ell$,
+% 
+suppose there exist functions $\phi, \lambda: \bbZ^2 \rightarrow \bbR$ such that for any $T$ and $m$,
+% 
+\begin{align*}
+\inf_{\mathsf{A}} \sup_{\substack{\left(q_{1:T}, y_{1:T}\right):\\\forall n,|Q^{(n)}|\leq m}} 
+\E_{p_{1:T}\sim \mathsf{A}}\left[L_T(p_{1:T},y_{1:T}) - R_T(q_{1:T},y_{1:T})\right] 
+\geq  \phi(T,m),
+\end{align*}
+%
+where $\mathsf{A}$ ranges over all randomized calibeating algorithms, and,
+% 
+\begin{align*}
+\inf_{\mathsf{E}} \sup_{\substack{(p^{(1:N)}_{1:T}, y_{1:T}):\\\forall n, |P^{(n)}|\leq m}} 
+\E_{p_{1:T}\sim \mathsf{E}}\left[\sum^T_{t=1}\ell(p_t,y_t) - \min_{n\in[N]}\sum^T_{t=1} \ell(p^{(n)}_t, y_t)\right] 
+\geq  \lambda(T,m),
+\end{align*}
+%
+where $\mathsf{E}$ ranges over all randomized expert algorithms. 
+Then,
+\begin{align*}
+\inf_{\mathsf{M}} \sup_{\substack{(q_{1:T}^{(1:N)},y_{1:T}):\\\forall n, |Q^{(n)}|\leq m}}
+\E_{p_{1:T}\sim \mathsf{M}}\left[
+L_T(p_{1:T},y_{1:T}) - \min_{n\in[N]}R_T(q^{(n)}_{1:T},y_{1:T})
+\right] 
+\geq \max\left\{\phi(T,m), \lambda(T,m)\right\},
+\end{align*}
+%
+where $\mathsf{M}$ ranges over all multi-calibeating algorithms. 
+%
+\end{restatable}
+
+By 
+known lower bounds for expert problems
+ when the expert predictions can be arbitrary values~\citep{cesabianchi2006prediction}, and that the lower-bound examples can be obtained when the size of distinct expert prediction values is constant, we show the following lower bounds for multi-calibeating, 
+matching the upper bounds.
+
+\begin{corollary}
+\label{coro:lower-bound-multi-bounded}
+There exist bounded proper losses under which the multi-calibeating rates 
+are at least
+$\Omega(\sqrt{T\log N}+\sqrt{|Q|KT})$. 
+\end{corollary}
+
+\begin{corollary}
+\label{coro:lower-bound-multi-brier-log}
+For Brier and log losses, the multi-calibeating rate of any algorithm is 
+at least 
+$\Omega(\log N+|Q|\log (T/|Q|))$.
+\end{corollary}
+

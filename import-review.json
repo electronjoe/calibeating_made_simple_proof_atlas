@@ -1,0 +1,74 @@
+{
+  "candidate_dependencies": [],
+  "candidate_extra_claims": [
+    {
+      "id": "alg:line55",
+      "kind": "proposition",
+      "title": "Algorithm (L55)",
+      "file": "manuscript/tex/packages.tex",
+      "start_line": 55,
+      "end_line": 60,
+      "adjacent_proof": false
+    },
+    {
+      "id": "alg:calibeating-from-regret",
+      "kind": "proposition",
+      "title": "Calibeating by Bin-Wise No-Regret",
+      "file": "manuscript/tex/sections/calibeating.tex",
+      "start_line": 51,
+      "end_line": 67,
+      "adjacent_proof": false
+    },
+    {
+      "id": "alg:bestN-general",
+      "kind": "proposition",
+      "title": "Multicalibeating by Expert Aggregation",
+      "file": "manuscript/tex/sections/multi-calibeating.tex",
+      "start_line": 32,
+      "end_line": 52,
+      "adjacent_proof": false
+    },
+    {
+      "id": "alg:calibeating-calibration",
+      "kind": "proposition",
+      "title": "Multi-Calibeating + Calibration",
+      "file": "manuscript/tex/sections/calibeating_calibration.tex",
+      "start_line": 93,
+      "end_line": 117,
+      "adjacent_proof": false
+    }
+  ],
+  "unmatched_pages": [
+    "thm:upper bound",
+    "coro:upper-bound-bounded-loss",
+    "coro:upper-bound-mixable",
+    "coro:lower-bound-bounded-loss",
+    "coro:lower-bound-brier-log",
+    "thm:upper-bound-multi-calibeating",
+    "coro:upper-bound-multi-bounded-loss",
+    "coro:upper-bound-multi-mixable",
+    "coro:lower-bound-multi-bounded",
+    "coro:lower-bound-multi-brier-log",
+    "thm:calibeating-calibration",
+    "coro:binary-calibeating-calibration",
+    "coro:multi-class-calibeating-calibration",
+    "lem:discretization",
+    "lem:lopsided"
+  ],
+  "source_order_to_review": [
+    "arxiv/arxiv_main.tex",
+    "packages.tex",
+    "macros.tex",
+    "acronyms.tex",
+    "sections/introduction.tex",
+    "sections/preliminaries.tex",
+    "sections/calibeating.tex",
+    "sections/multi-calibeating.tex",
+    "sections/calibeating_calibration.tex",
+    "sections/conclusion.tex",
+    "sections/appendix_calibeating.tex",
+    "sections/appendix_multi_calibeating.tex",
+    "sections/appendix_calibeating_calibration.tex"
+  ],
+  "unvisited_tex": []
+}

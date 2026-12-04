@@ -1,0 +1,147 @@
+{
+  "statement_only": true,
+  "contract": "Contracts/StatementContract.lean",
+  "expected": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/StatementContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "Prelude.lean": "732b6c0343d1d39006c23e689711d27146a273e1477262565fb5a6ab4ce16e71",
+    "Statements.lean": "22524c46962c20e82b9031f3975ec0bbd618736486c21b6ccf1017334c0a7104",
+    "Statements/Calibeating.lean": "c809619b12457c9856c886fc89c896e3ce94f0498f28f21563adb4c5c8e7c2b9",
+    "Statements/Calibration.lean": "525c4b43dfeb5b41cc25a65bf3e634011f0b0780325ebf7b9b6bd0d6e4650b49",
+    "Statements/Core.lean": "5d306fa216f2b5acb3aaa0a7cad99998be3ab944e1818d4c653918992e390415",
+    "Statements/MultiCalibeating.lean": "1796c5a722fb32945943ee63579ef3bc903ab772220fcf0cc70c685d5a318ec3",
+    "lake-manifest.json": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272",
+    "lakefile.toml": "88946652cbf53b89b8212f0906d2b954b4b88ccc753d8d8deb4ce6893b93bbaf",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 488,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.CoroMultiClassCalibeatingCalibrationTradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 K T x, 3 \u2264 K \u2227 2 \u2264 T \u2227 (\u2191K - 3) / (\u2191K - 1) < x \u2227 x \u2264 (\u2191K - 1) / (\u2191K + 1)\"}",
+  "statement": {
+    "expected": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff",
+    "sha256": "9bcab73440bb0ac7154b01e6e2cdcb2692118dbae525e336e1f8cf35184d231a",
+    "constants": [
+      {
+        "name": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff",
+        "file": "Statements/Calibration.lean",
+        "lines": [
+          237,
+          250
+        ],
+        "sha256": "810623b10a36193b227f476fede5c1cd35193b61687f7f6bd5116d01902f67c3",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (K T : Nat),\n  LE.le 3 K \u2192\n    LE.le 2 T \u2192\n      \u2200 (x : Real),\n        LT.lt (HDiv.hDiv (HSub.hSub (\u2191K) 3) (HSub.hSub (\u2191K) 1)) x \u2192\n          LE.le x (HDiv.hDiv (HSub.hSub (\u2191K) 1) (HAdd.hAdd (\u2191K) 1)) \u2192\n            have \u03b5 := HPow.hPow (\u2191T) (HDiv.hDiv (HSub.hSub x 1) 2);\n            have calibExp := HDiv.hDiv (HMul.hMul (HSub.hSub (\u2191K) 1) (HSub.hSub 1 x)) 2;\n            And (LT.lt 0 \u03b5)\n              (And (LT.lt \u03b5 1)\n                (And (Eq (HMul.hMul (HPow.hPow \u03b5 2) \u2191T) (HPow.hPow (\u2191T) x))\n                  (And (Eq (HPow.hPow \u03b5 (Neg.neg (HSub.hSub (\u2191K) 1))) (HPow.hPow (\u2191T) calibExp))\n                    (And (LE.le (1 / 2) calibExp) (And (LT.lt calibExp 1) (LE.le x calibExp))))))"
+      },
+      {
+        "name": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff._proof_1",
+        "file": "Statements/Calibration.lean",
+        "lines": null,
+        "sha256": "b6e681ba76a28d6c4fb4dfbd8b24466e8fa54cf840292093071a62a9e0ffa1a7",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 2 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.LemLopsided._proof_1",
+        "file": "Statements/Calibration.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff",
+      "file": "Statements/Calibration.lean",
+      "lines": [
+        237,
+        250
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ],
+  "expected_witness_proposition": "\u2203 K T x, 3 \u2264 K \u2227 2 \u2264 T \u2227 (\u2191K - 3) / (\u2191K - 1) < x \u2227 x \u2264 (\u2191K - 1) / (\u2191K + 1)",
+  "reachable_local_defs": 3
+}

@@ -1,0 +1,1067 @@
+{
+  "thm:upper bound": {
+    "paper_reading": "C1: Any proper scoring loss ℓ on Δ_K × [K]. C2: Any online learner A with regret bound α(T) where α is concave. C3: Algorithm 1 runs an independent copy A_q on each distinct external forecast value q ∈ Q = {q_t : t ∈ [T]}. C4: Conclusion: L_T(p_{1:T}, y_{1:T}) - R_T(q_{1:T}, y_{1:T}) ≤ |Q| α(T / |Q|).",
+    "lean_reading": "Statements.ThmUpperBound: For any K, T > 0, proper loss loss, concave α on [0, ∞), and anytime (horizon-oblivious) deterministic online learner A achieving regret ≤ α(n) on every horizon n : ℕ, Algorithm 1 (`algCalibeatingFromRegret A q y`) achieves cumulative loss minus refinement score ≤ |Q| · α(T / |Q|).",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:25-50 (Theorem 3.1, Algorithm 1, p. 5-6)",
+    "lean_refs": "lean/Statements/Calibeating.lean:17-29; lean/Proofs/ThmUpperBound.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Theorem 3.1 invokes A on each bin subsequence of unknown length n_T(q), which requires A to be anytime (horizon-oblivious) rather than horizon-dependent; the Lean formalization adds this explicit anytime hypothesis.",
+    "actor": "Author",
+    "next": "Confirm whether Theorem 3.1 should explicitly state that A is anytime (horizon-oblivious).",
+    "analysis": {
+      "summary": "The Lean proof closes Theorem 3.1 unconditionally via exact bin partitioning and Jensen's inequality, while making explicit the missing anytime (horizon-oblivious) hypothesis on the online learner A.",
+      "cases": [
+        {
+          "case": "C1: Proper loss and horizon T > 0",
+          "paper": "Any proper scoring loss ℓ over T ≥ 1 rounds.",
+          "lean": "Any K, T > 0 and IsProperLoss loss.",
+          "why": "Exact match; T > 0 ensures |Q| ≥ 1 so T / |Q| is well-defined.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Concave anytime regret bound α",
+          "paper": "Online algorithm A with concave regret α(T).",
+          "lean": "ConcaveOn ℝ (Set.Ici 0) α and anytime HasOnlineRegret loss A (fun n => α n) for all n : ℕ.",
+          "why": "Because n_T(q) is unknown when A_q is initialized, A must achieve regret α(n) simultaneously for all horizons n.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3-C4: Algorithm 1 bin-wise reduction and |Q|α(T/|Q|) bound",
+          "paper": "Algorithm 1 achieves L_T - R_T ≤ |Q|α(T/|Q|).",
+          "lean": "cumLoss loss (algCalibeatingFromRegret A q y) y - refinementScore loss q y ≤ |Q| * α(T / |Q|).",
+          "why": "Exact clause-by-clause match proved via Finset.sum_fiberwise_of_maps_to and ConcaveOn.le_map_sum.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Unconditionally proves the deterministic calibeating bound for all anytime online learners A; the manuscript should explicitly add the anytime hypothesis on A.",
+      "default_assessments": {
+        "db2b2291a89f0ee54e83bb811775fbcad150845f1caf8b4903aa9777a8185914": {
+          "status": "justified",
+          "explanation": "Division by |Q| is guarded by _hT : 0 < T, guaranteeing distinctForecasts q is nonempty (|Q| ≥ 1)."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Approve after confirming the added anytime hypothesis on A (see Manuscript Edits).",
+      "suggested_feedback": "Confirm that Theorem 3.1 assumes A is an anytime (horizon-oblivious) online learner with regret bound α(n) for every horizon n."
+    },
+    "bindings": {
+      "paper": "a6e1cd09c9305135dad82b0560c1db1b496a4ab3d74bc8f5889e2132dc980540",
+      "statement": "3b502a31a3be068d1ea5015ea7996f8216cfd877365fd3231caa1b4492d61ba0",
+      "expected": "Statements.ThmUpperBound",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:upper-bound-bounded-loss": {
+    "paper_reading": "C1: Bounded proper loss ℓ. C2: Instantiate Theorem 3.1 with FTPL of Luo et al. (2024). C3: Expected calibeating rate O(√(|Q|KT)).",
+    "lean_reading": "Statements.CoroUpperBoundBoundedLoss: Given any bounded proper loss, constant C ≥ 0, and anytime online learner A achieving regret ≤ C√(Kn) (parameterizing the external FTPL theorem of Luo et al. 2024), Algorithm 1 achieves calibeating error ≤ C√(|Q|KT).",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:74-77 (Corollary 3.2, p. 6)",
+    "lean_refs": "lean/Statements/Calibeating.lean:31-42; lean/Proofs/CoroUpperBoundBoundedLoss.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "The external FTPL no-regret algorithm of Luo et al. (2024) is parameterized as an explicit anytime regret oracle hypothesis rather than re-proved from scratch in quick mode.",
+    "actor": "Author",
+    "next": "Confirm the oracle parameterization of Luo et al. (2024).",
+    "analysis": {
+      "summary": "Unconditionally proved from Theorem 3.1 in Assembly.lean by establishing concavity of x ↦ C√(Kx) and simplifying |Q|C√(KT/|Q|) = C√(|Q|KT), taking the external FTPL guarantee of Luo et al. (2024) as a hypothesis.",
+      "cases": [
+        {
+          "case": "C1-C2: External FTPL oracle",
+          "paper": "Instantiates Theorem 3.1 with FTPL of Luo et al. (2024).",
+          "lean": "Parameterizes an anytime online learner A satisfying HasOnlineRegret loss A (fun n => C * √(K * n)).",
+          "why": "Isolates the manuscript's reduction step from the cited external result of Luo et al. (2024).",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3: O(√(|Q|KT)) calibeating rate",
+          "paper": "Expected calibeating rate O(√(|Q|KT)).",
+          "lean": "Exact inequality ≤ C * √(|Q| * K * T).",
+          "why": "Exact algebraic match.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Verifies the complete reduction from Theorem 3.1 to Corollary 3.2 modulo the cited FTPL regret bound.",
+      "default_assessments": {
+        "c2526a893cc4a57ca98beef8ae88c3ac684db4cee9ed5c2cac8f7390289f6683": {
+          "status": "justified",
+          "explanation": "Real.sqrt arguments K*n and |Q|*K*T are products of nonnegative Nat casts."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Accept the oracle parameterization in quick mode.",
+      "suggested_feedback": "Confirm that parameterizing the external Luo et al. (2024) FTPL regret bound as an anytime oracle captures the intended scope of Corollary 3.2."
+    },
+    "bindings": {
+      "paper": "038137c9e89f548bb87e384499b109753c52a44ec7281522b30f2147ba6cb41a",
+      "statement": "0b1595a94848bf2aea09e4f8ca172eb9e69ac28249f04622c581658945d056ef",
+      "expected": "Statements.CoroUpperBoundBoundedLoss",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:upper-bound-mixable": {
+    "paper_reading": "C1: η-mixable convex proper loss ℓ (Definition 3.3, labeled def:exp-concavity). C2: Instantiate Theorem 3.1 with EWOO (Hazan et al., 2007). C3: Expected calibeating rate O(|Q| log T).",
+    "lean_reading": "Statements.CoroUpperBoundMixable formalizes the exact EWOO prerequisite claimed by Corollary 3.4: every bounded convex proper η-mixable loss is η'-exp-concave for some η' > 0. Proofs.RefuteMixable.refuteMixable proves ¬ Statements.CoroUpperBoundMixable.",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:81-90 (Definition 3.3 & Corollary 3.4, p. 6-7)",
+    "lean_refs": "lean/Statements/Calibeating.lean:44-53; lean/Proofs/RefuteMixable.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR (REFUTED IN LEAN): EWOO outputs the posterior mean 𝔼_π[p] and requires η-exp-concavity, which is strictly stronger than η-mixability (Definition 3.3). The explicit binary loss ℓ(p,1)=2/3-p+p³/3, ℓ(p,0)=p²/2+p³/3 is strictly proper, convex, bounded in [0, 5/6], and 2-mixable, yet NOT η'-exp-concave for ANY η' > 0.",
+    "actor": "Author",
+    "next": "Either replace η-mixability with η-exp-concavity in Definition 3.3 and Corollaries 3.4 & 4.3, or replace EWOO with Vovk's Aggregating Algorithm.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED IN LEAN 4: Proofs.RefuteMixable.refuteMixable proves with zero sorry that Definition 3.3 (η-mixability) does not imply η'-exp-concavity even for bounded, convex, strictly proper binary losses, invalidating the EWOO instantiation in Corollary 3.4.",
+      "cases": [
+        {
+          "case": "C1-C2: Mixability vs. Exp-Concavity for EWOO",
+          "paper": "Claims EWOO (Hazan et al. 2007) applies to any η-mixable convex proper loss.",
+          "lean": "Formal counterexample: ℓ(p,1)=2/3-p+p³/3, ℓ(p,0)=p²/2+p³/3 is strictly proper, convex, bounded in [0,5/6], 2-mixable, and NOT η'-exp-concave for ANY η' > 0.",
+          "why": "EWOO predicts the posterior mean 𝔼_π[p], which requires concavity of p ↦ exp(-η ℓ(p,y)). At p=0, y=1, ℓ''(0,1)=0 and ℓ'(0,1)=-1, making exp(-η' ℓ(p,1)) strictly convex near 0 for every η' > 0.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Claim is blocked/refuted as stated for EWOO + η-mixability; O(|Q| log T) holds for η-exp-concave losses (including Brier and log loss) or via Vovk's Aggregating Algorithm.",
+      "default_assessments": {},
+      "advice": "Do not approve as stated. Revise Definition 3.3 / Corollary 3.4 to state η-exp-concavity or replace EWOO with Vovk's Aggregating Algorithm (see Manuscript Edits).",
+      "suggested_feedback": "Update Definition 3.3 and Corollary 3.4 to distinguish η-exp-concavity (required by EWOO) from η-mixability (which requires Vovk's Aggregating Algorithm)."
+    },
+    "bindings": {
+      "paper": "24c5b303535322dd564f065b9eaca0d554658e98e1121a0b81184b8142bbcdc2",
+      "statement": "026a33274f68b3b07444a02fcfbbefedea137ff890a0d7224bd4eafd3d3a2e21",
+      "expected": "Statements.CoroUpperBoundMixable",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "thm:lower bound": {
+    "paper_reading": "C1: Proper loss ℓ, optimal regret β(T) = inf_A sup_{y} 𝔼[Reg_T]. C2: Finite set Q of distinct external forecasts. C3: Every randomized calibeating algorithm is at best |Q|β(⌊T/|Q|⌋)-calibeating.",
+    "lean_reading": "Statements.ThmLowerBound: Given m > 0, m ≤ T, injective Q : Fin m → Simplex K, proper loss, monotone β : ℕ → ℝ witnessed by finite-support Yao distributions S_n achieving expected regret ≥ β(n) against every deterministic online learner, every randomized calibeating algorithm A has an instance (q, y) with q_t ∈ range Q and expected calibeating excess ≥ m · β(⌊T/m⌋).",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:95-107 & appendix_calibeating.tex:10-57 (Theorem 3.5, p. 7 & 12)",
+    "lean_refs": "lean/Statements/Calibeating.lean:55-78; lean/Proofs/ThmLowerBound.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Formalization explicitly requires m ≤ T, monotonicity of β (used in the manuscript's last sentence choosing balanced T_q ∈ {⌊T/|Q|⌋, ⌈T/|Q|⌉}), and finite-support Yao distributions S_n.",
+    "actor": "Author",
+    "next": "Confirm the explicit m ≤ T, monotonicity of β, and Yao-distribution hypotheses.",
+    "analysis": {
+      "summary": "Unconditionally proved in Lean 4 via contiguous blockwise partitioning, independent product distributions, prefix-conditioned restriction to deterministic online learners, and finite Fubini averaging.",
+      "cases": [
+        {
+          "case": "C1: Yao minimax distributions & monotonicity of β",
+          "paper": "Invokes Yao's minimax principle and replaces ∑ β(T_q) with |Q| β(⌊T/|Q|⌋).",
+          "lean": "Explicitly takes monotone β and finite-support Yao distributions S_n for each block length.",
+          "why": "Replacing T_q ∈ {⌊T/m⌋, ⌈T/m⌉} with ⌊T/m⌋ requires β to be nondecreasing.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C2-C3: |Q| β(⌊T/|Q|⌋) lower bound",
+          "paper": "Every algorithm is at best |Q|β(⌊T/|Q|⌋)-calibeating.",
+          "lean": "∃ (q, y) with q_t ∈ Q and expected excess ≥ m * β(T / m).",
+          "why": "Exact match for m ≤ T.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Proves the full blockwise lower-bound reduction unconditionally in Lean 4.",
+      "default_assessments": {
+        "293ec6d442317c1722bd7b71987fbaef1a52502fc12bdff81f817e783d4e87dc": {
+          "status": "justified",
+          "explanation": "Nat floor division T / m is guarded by _hm : 0 < m and _hmT : m ≤ T and matches ⌊T/|Q|⌋ in Theorem 3.5."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Approve after confirming the explicit monotonicity and m ≤ T guards.",
+      "suggested_feedback": "Note explicitly in Theorem 3.5 that |Q| ≤ T and that β is nondecreasing."
+    },
+    "bindings": {
+      "paper": "cbcf24db1eb207fdf490f515ff10472adc6935a4a4556dc949680847ad4ee2f9",
+      "statement": "1b9abe5064c4d7c469f10d1222a1e81f20c510150b0525af1e3114966135d64a",
+      "expected": "Statements.ThmLowerBound",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:lower-bound-bounded-loss": {
+    "paper_reading": "C1: There exist bounded proper losses with calibeating rate at least Ω(√(|Q|KT)).",
+    "lean_reading": "Statements.CoroLowerBoundBoundedLoss: Given Theorem 3.5 and a Yao minimax regret lower bound β(n) = c√(Kn) (Luo et al., 2024), for 1 ≤ m ≤ T every randomized calibeating algorithm incurs worst-case excess ≥ (c/√2)√(mKT).",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:112-117 (Corollary 3.6, p. 7)",
+    "lean_refs": "lean/Statements/Calibeating.lean:80-96; lean/Proofs/CoroLowerBoundBoundedLoss.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "External Ω(√(Kn)) minimax regret lower bound of Luo et al. (2024) is parameterized as a Yao oracle, and the implicit regime guard m ≤ T is made explicit.",
+    "actor": "Author",
+    "next": "Confirm the m ≤ T guard and external regret-lower-bound oracle parameterization.",
+    "analysis": {
+      "summary": "Unconditionally proved from Theorem 3.5 in Assembly.lean using ⌊T/m⌋ ≥ T/(2m) for 1 ≤ m ≤ T.",
+      "cases": [
+        {
+          "case": "C1: Ω(√(|Q|KT)) lower bound",
+          "paper": "Combines Theorem 3.5 with Ω(√(KT)) regret lower bound of Luo et al. (2024).",
+          "lean": "Proves ≥ (c/√2)√(mKT) for 1 ≤ m ≤ T given the c√(Kn) Yao regret lower bound.",
+          "why": "Exact reduction modulo the cited external lower bound and explicit m ≤ T guard.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "Complete formal verification of the reduction from Theorem 3.5 to Corollary 3.6.",
+      "default_assessments": {
+        "a8092075dc2fa0ea97ae778ae2edc017e8210dc135a3be935f7f0a0b70a5218c": {
+          "status": "justified",
+          "explanation": "Division by √2 > 0 and Real.sqrt of nonnegative Nat products K*n and m*K*T never hit defaults."
+        },
+        "cd7c195e8878ae456bace188ae95977501f41eb6966b24148329654125ca4538": {
+          "status": "justified",
+          "explanation": "Division by √2 > 0 and Real.sqrt of nonnegative Nat products K*n and m*K*T never hit defaults."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Approve after confirming the |Q| ≤ T regime guard.",
+      "suggested_feedback": "Specify the regime |Q| ≤ T in Corollary 3.6."
+    },
+    "bindings": {
+      "paper": "1d8c48af746186cc63462e153dc07a4a99eb768744c7afb087673e1ef175127d",
+      "statement": "94994d764bd8a3354f127af4f39170c9722389a82867222e23982fec2301f8ae",
+      "expected": "Statements.CoroLowerBoundBoundedLoss",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:lower-bound-brier-log": {
+    "paper_reading": "C1: For Brier and log losses, the calibeating rate is at least Ω(|Q| log(T / |Q|)).",
+    "lean_reading": "Statements.CoroLowerBoundBrierLog: Given Theorem 3.5 and a Yao minimax regret lower bound β(n) = c log(n + 1) (Cesa-Bianchi & Lugosi, 2006), for 1 ≤ m and 4m ≤ T every randomized calibeating algorithm incurs worst-case excess ≥ (c/2) m log(T/m).",
+    "paper_refs": "manuscript/tex/sections/calibeating.tex:119-122 (Corollary 3.7, p. 7)",
+    "lean_refs": "lean/Statements/Calibeating.lean:98-114; lean/Proofs/CoroLowerBoundBrierLog.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "External Ω(log n) regret lower bound of Cesa-Bianchi & Lugosi (2006) is parameterized as a Yao oracle, and the implicit regime guard T ≥ 4|Q| is explicit.",
+    "actor": "Author",
+    "next": "Confirm the explicit T ≥ 4|Q| regime guard and external regret-lower-bound parameterization.",
+    "analysis": {
+      "summary": "Unconditionally proved from Theorem 3.5 in Assembly.lean via Routine.log_div_ge_half.",
+      "cases": [
+        {
+          "case": "C1: Ω(|Q| log(T/|Q|)) lower bound",
+          "paper": "Combines Theorem 3.5 with Ω(log T) Brier/log regret lower bound.",
+          "lean": "Proves ≥ (c/2) m log(T/m) for 4m ≤ T given a c log(n+1) Yao lower bound.",
+          "why": "Exact reduction modulo the cited external lower bound and explicit 4|Q| ≤ T guard.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "Complete formal verification of the reduction from Theorem 3.5 to Corollary 3.7.",
+      "default_assessments": {
+        "ccc490de0a382ade79ced34713ff3f2cfcbc7b6de6aa8e209b98f216bc6d61e4": {
+          "status": "justified",
+          "explanation": "Under _hm : 0 < m and _hmT : 4 * m ≤ T, T / m ≥ 4 > 0 and n + 1 ≥ 1 > 0, so both HDiv and Real.log are strictly in-domain."
+        },
+        "f489b178b682dd749e23f111c8ae750deb1e894974744710d1320b54e7eec567": {
+          "status": "justified",
+          "explanation": "Under _hm : 0 < m and _hmT : 4 * m ≤ T, T / m ≥ 4 > 0 and n + 1 ≥ 1 > 0, so both HDiv and Real.log are strictly in-domain."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Approve after confirming the T ≥ 4|Q| regime guard.",
+      "suggested_feedback": "Specify the regime |Q| ≤ T/2 (or 4|Q| ≤ T) in Corollary 3.7."
+    },
+    "bindings": {
+      "paper": "cb4bd6c23da048718656ac491a4ab8c56c9993b008cd27e8c7508420337bf77f",
+      "statement": "b778a2acb9a9de253acc4cd669873942dc57de38d04a9f27bfaaa788d57a0125",
+      "expected": "Statements.CoroLowerBoundBrierLog",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "thm:upper-bound-multi-calibeating": {
+    "paper_reading": "C1: Any loss function ℓ. C2: Any calibeating algorithm with rate α(T) run per forecaster n ∈ [N]. C3: Any experts algorithm E with expected regret γ(T). C4: Algorithm 2 achieves expected multi-calibeating rate α(T) + γ(T).",
+    "lean_reading": "Statements.ThmUpperBoundMultiCalibeating: For any loss function, N deterministic calibeating subroutines achieving rate αT, and any randomized experts algorithm E achieving expected regret γT, composeMultiCalibeating sub E achieves expected multi-calibeating excess ≤ αT + γT for every n : Fin N.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:55-76 (Theorem 4.1, Algorithm 2, p. 7-8)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:18-46; lean/Proofs/ThmUpperBoundMultiCalibeating.lean",
+    "result": "match",
+    "analysis": {
+      "summary": "Unconditionally proved in Lean 4; exact clause-by-clause match with Theorem 4.1's proof.",
+      "cases": [
+        {
+          "case": "C1-C4: Multi-calibeating composition bound α(T) + γ(T)",
+          "paper": "Algorithm 2 combines N calibeating subroutines of rate α(T) with an experts algorithm E of expected regret γ(T) to achieve expected multi-calibeating rate α(T) + γ(T).",
+          "lean": "expectedMultiCalibeatingExcess loss (composeMultiCalibeating sub E) q y n ≤ αT + γT for all n : Fin N.",
+          "why": "Exact match proved by chaining E's expected regret bound with sub n's calibeating bound.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Full unconditional verification of Theorem 4.1.",
+      "default_assessments": {
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Ready for author approval; consider fixing the minor typo 'calibeating' -> 'multi-calibeating' on line 58 of multi-calibeating.tex."
+    },
+    "bindings": {
+      "paper": "09a1d4bbc8e3d8cef30a8f1f19ad78492fd0a5eed0d3a4697701ab9ccb720ab8",
+      "statement": "2647e863049623ab54a60914878efc47b7176e634a497d9fa74f68534181d2f4",
+      "expected": "Statements.ThmUpperBoundMultiCalibeating",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:upper-bound-multi-bounded-loss": {
+    "paper_reading": "C1: Bounded proper loss ℓ. C2: Combine Theorem 4.1, Corollary 3.2, and Hedge. C3: Expected multi-calibeating rate O(√(T log N) + √(|Q|KT)).",
+    "lean_reading": "Statements.CoroUpperBoundMultiBoundedLoss: Composes Theorem 4.1 and Corollary 3.2 with an anytime bounded-loss learner A (regret C₁√(Kn)) and an experts aggregator E (regret C₂√(T log N)) to obtain expected multi-calibeating excess ≤ C₁√(mKT) + C₂√(T log N) whenever |Q^(n)| ≤ m.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:81-86 (Corollary 4.2, p. 8)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:48-72; lean/Proofs/CoroUpperBoundMultiBoundedLoss.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "External FTPL (Luo et al., 2024) and Hedge (Bubeck, 2011) bounds are parameterized as explicit oracles in quick mode.",
+    "actor": "Author",
+    "next": "Confirm oracle parameterization of external FTPL and Hedge bounds.",
+    "analysis": {
+      "summary": "Unconditionally proved in Assembly.lean from Theorem 4.1 and Corollary 3.2, parameterizing the external FTPL and Hedge regret bounds.",
+      "cases": [
+        {
+          "case": "C1-C2: External FTPL and Hedge oracles",
+          "paper": "Cites Luo et al. (2024) and Hedge (Bubeck 2011).",
+          "lean": "Takes anytime learner A with regret C₁√(Kn) and experts algorithm E with regret C₂√(T log N).",
+          "why": "Cleanly isolates the manuscript's reduction.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3: O(√(T log N) + √(|Q|KT)) rate",
+          "paper": "Expected multi-calibeating rate O(√(T log N) + √(|Q|KT)).",
+          "lean": "Exact bound C₁√(mKT) + C₂√(T log N) for |Q^(n)| ≤ m.",
+          "why": "Exact match.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Full reduction verified in Lean 4 modulo cited external subroutines.",
+      "default_assessments": {
+        "a64173219eebdc519d0bfd6a547a99017c20d36fe0290b4a10f7794b8ed6fe20": {
+          "status": "justified",
+          "explanation": "For N ≥ 1, log N ≥ 0 and all Real.sqrt arguments are nonnegative; for N = 0 the universal quantifier over n : Fin N is vacuous."
+        },
+        "bf8325f4422e57cac7e1c3614a83e0a4bc53c39477e4f98529b4a4794461b709": {
+          "status": "justified",
+          "explanation": "For N ≥ 1, log N ≥ 0 and all Real.sqrt arguments are nonnegative; for N = 0 the universal quantifier over n : Fin N is vacuous."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Accept oracle parameterization for quick mode.",
+      "suggested_feedback": "Confirm oracle parameterization of external FTPL and Hedge guarantees."
+    },
+    "bindings": {
+      "paper": "8f439197805ceb9b54bb495d35de3ea45acc1d65ab9269b55304118b50c27463",
+      "statement": "c7ece8f9428af12d2b8b2e41f8ca09d4904a333fbd9b3d74177e91bf890a6349",
+      "expected": "Statements.CoroUpperBoundMultiBoundedLoss",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:upper-bound-multi-mixable": {
+    "paper_reading": "C1: Any η-mixable loss ℓ. C2: Combine Corollary 3.4 (EWOO) with Hedge for mixable losses. C3: Expected multi-calibeating rate O(log N + |Q| log T).",
+    "lean_reading": "Statements.CoroUpperBoundMultiMixable (= CoroUpperBoundMixable) and its formal refutation Proofs.RefuteMixable.refuteMultiMixable.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:89-93 (Corollary 4.3, p. 8)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:74-80; lean/Proofs/RefuteMixable.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR (REFUTED IN LEAN): Inherits the Corollary 3.4 mixability-vs-exp-concavity error (and linear-mixture Hedge likewise requires exp-concavity rather than mixability).",
+    "actor": "Author",
+    "next": "Replace η-mixability with η-exp-concavity, or replace EWOO + linear-mixture Hedge with Vovk's Aggregating Algorithm.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED IN LEAN 4: Inherits the exact mixability-vs-exp-concavity gap of Corollary 3.4; valid for η-exp-concave losses (e.g., Brier and log loss) or using Vovk's Aggregating Algorithm.",
+      "cases": [
+        {
+          "case": "C1-C3: Mixable multi-calibeating via Corollary 3.4 + Hedge",
+          "paper": "Claims O(log N + |Q| log T) for any η-mixable loss via Corollary 3.4 (EWOO) and Hedge.",
+          "lean": "Proofs.RefuteMixable.refuteMultiMixable disproves the required η'-exp-concavity implication.",
+          "why": "Both EWOO and linear-mixture Hedge require η-exp-concavity, not merely η-mixability.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Claim is blocked/refuted for general η-mixable losses under EWOO + Hedge; holds for η-exp-concave losses (Brier, log) or via Vovk's Aggregating Algorithm.",
+      "default_assessments": {},
+      "advice": "Revise Corollary 4.3 alongside Corollary 3.4 (see Manuscript Edits).",
+      "suggested_feedback": "Replace 'η-mixable' with 'η-exp-concave' in Corollary 4.3, or replace EWOO and Hedge with Vovk's Aggregating Algorithm."
+    },
+    "bindings": {
+      "paper": "05f7845e1bed432aefce2669bdd950e395b0a4cd3c64c9ead14b7c987bb66cdf",
+      "statement": "8fea2194199a066cffa601e3db3d2e68b916d4b365cf21548b7904e346435d45",
+      "expected": "Statements.CoroUpperBoundMultiMixable",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "thm:lower bound-multi-calibeating": {
+    "paper_reading": "C1: Proper loss ℓ, lower bounds φ(T, m) for single-forecaster calibeating (|Q| ≤ m) and λ(T, m) for N-experts (|P^(n)| ≤ m). C2: Multi-calibeating minimax lower bound over |Q^(n)| ≤ m is at least max{φ(T, m), λ(T, m)}.",
+    "lean_reading": "Statements.ThmLowerBoundMultiCalibeating: Given N > 0, proper loss, and worst-case lower bounds φ (for single-forecaster calibeating with |Q| ≤ m) and lam (for N-experts with |P^(n)| ≤ m), every randomized multi-calibeating algorithm M has an instance (q, y, n) with |Q^(j)| ≤ m achieving expected excess ≥ max φ lam.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:98-130 & appendix_multi_calibeating.tex:10-44 (Theorem 4.4, p. 8 & 13)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:82-104; lean/Proofs/ThmLowerBoundMultiCalibeating.lean",
+    "result": "match",
+    "analysis": {
+      "summary": "Unconditionally proved in Lean 4; exact clause-by-clause match with Theorem 4.4.",
+      "cases": [
+        {
+          "case": "C1-C2: Reduction to max{φ(T,m), λ(T,m)}",
+          "paper": "Minimax multi-calibeating excess loss is at least max{φ(T,m), λ(T,m)}.",
+          "lean": "∃ (q, y, n) with ∀ j, |Q^(j)| ≤ m and max φ lam ≤ expectedMultiCalibeatingExcess loss M q y n.",
+          "why": "Exact match; both branches are proved unconditionally in Lean.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Full unconditional verification of Theorem 4.4.",
+      "default_assessments": {
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Ready for author approval."
+    },
+    "bindings": {
+      "paper": "aa4d9ffc3b17f41c873ba2fd25c889f44386bdd779fa38b7438327d26f3cbdfa",
+      "statement": "1020ab51a2a6467f9f23c8c9d8cbfb610768490acdb3fe3aac85d1842f326749",
+      "expected": "Statements.ThmLowerBoundMultiCalibeating",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:lower-bound-multi-bounded": {
+    "paper_reading": "C1: There exist bounded proper losses under which multi-calibeating rates are at least Ω(√(T log N) + √(|Q|KT)) (no restriction on |Q| ≥ 2 or log N = O(T)).",
+    "lean_reading": "Statements.CoroLowerBoundMultiBounded formalizes the unguarded universal claim over all T ≥ 1, N ≥ 2, m ≥ 1. Proofs.RefuteSingleBinMultiLower.refuteMultiBounded proves ¬ Statements.CoroLowerBoundMultiBounded.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:137-142 (Corollary 4.5, p. 9)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:106-123; lean/Proofs/RefuteSingleBinMultiLower.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR AT |Q| = 1 (REFUTED IN LEAN): When |Q| = 1, every external forecaster outputs a constant forecast, so all N forecasters share identical refinement score bestConstLoss, refuting Ω(√(T log N)) as N → ∞. Also requires log N = O(T) and |Q| ≤ T.",
+    "actor": "Author",
+    "next": "Add explicit regime hypotheses |Q| ≥ 2, |Q| ≤ T, and log N = O(T) to Corollary 4.5.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED IN LEAN 4 AT |Q| = 1: Proofs.RefuteSingleBinMultiLower.refuteMultiBounded proves ¬ Statements.CoroLowerBoundMultiBounded.",
+      "cases": [
+        {
+          "case": "C1: Single-bin collapse at |Q| = 1 and large N",
+          "paper": "States Ω(√(T log N) + √(|Q|KT)) with no |Q| ≥ 2 or log N = O(T) restriction.",
+          "lean": "At m = 1, T = 1, a constant predictor has excess loss ≤ B independent of N, contradicting c√(log N) for large N.",
+          "why": "Constant external forecasters cannot distinguish experts after optimal bin-wise remapping.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Claim is blocked/refuted without |Q| ≥ 2 and log N = O(T); repairable by adding those guards.",
+      "default_assessments": {
+        "4319feae2ff38d43c8144410625e99129ac6a158d0cf246176317e7b1642c12f": {
+          "status": "justified",
+          "explanation": "Under 2 ≤ N and 1 ≤ T, m, log N > 0 and all Real.sqrt arguments are strictly positive."
+        },
+        "df6ed00f94590628d8b96782d294f059ea69c068db69e4ad80eecf1093661cad": {
+          "status": "justified",
+          "explanation": "Under 2 ≤ N and 1 ≤ T, m, log N > 0 and all Real.sqrt arguments are strictly positive."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Do not approve as stated. Add |Q| ≥ 2, |Q| ≤ T, and log N = O(T) to Corollary 4.5 (see Manuscript Edits).",
+      "suggested_feedback": "Add the necessary regime conditions |Q| ≥ 2, |Q| ≤ T, and log N = O(T) to Corollary 4.5."
+    },
+    "bindings": {
+      "paper": "1fbcaef00fcbef951ddca523ec11782d13d356d1b73c9666a3efdc63cff96f72",
+      "statement": "ea560ec2ab8045bb31c0a94cfb42331ddbb33b30233982b781da186752f6d577",
+      "expected": "Statements.CoroLowerBoundMultiBounded",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:lower-bound-multi-brier-log": {
+    "paper_reading": "C1: For Brier and log losses, the multi-calibeating rate of any algorithm is at least Ω(log N + |Q| log(T/|Q|)) (no restriction on |Q| ≥ 2 or log N = O(T)).",
+    "lean_reading": "Statements.CoroLowerBoundMultiBrierLog formalizes the unguarded universal claim for Brier loss over all m ≥ 1, N ≥ 2, T ≥ 2m. Proofs.RefuteSingleBinMultiLower.refuteMultiBrierLog proves ¬ Statements.CoroLowerBoundMultiBrierLog.",
+    "paper_refs": "manuscript/tex/sections/multi-calibeating.tex:144-149 (Corollary 4.6, p. 9)",
+    "lean_refs": "lean/Statements/MultiCalibeating.lean:125-140; lean/Proofs/RefuteSingleBinMultiLower.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR AT |Q| = 1 (REFUTED IN LEAN): When |Q| = 1, all N constant forecasters collapse to bestConstLoss, refuting Ω(log N) as N → ∞. Also requires log N = O(T) and |Q| ≤ T/2.",
+    "actor": "Author",
+    "next": "Add explicit regime hypotheses |Q| ≥ 2, |Q| ≤ T/2, and log N = O(T) to Corollary 4.6.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED IN LEAN 4 AT |Q| = 1: Proofs.RefuteSingleBinMultiLower.refuteMultiBrierLog proves ¬ Statements.CoroLowerBoundMultiBrierLog.",
+      "cases": [
+        {
+          "case": "C1: Single-bin collapse at |Q| = 1 and large N",
+          "paper": "States Ω(log N + |Q| log(T/|Q|)) with no |Q| ≥ 2 or log N = O(T) guard.",
+          "lean": "At m = 1, T = 2, K = 2, a constant predictor has Brier excess loss ≤ 4 independent of N, contradicting c log N for large N.",
+          "why": "At |Q|=1, all N forecasters collapse to the same constant-forecast benchmark.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Claim is blocked/refuted without |Q| ≥ 2 and log N = O(T); repairable by adding those guards.",
+      "default_assessments": {
+        "d293cdc0b68977567ff1dc3e8d8c5423caa139b6975575be87c78907d397804a": {
+          "status": "justified",
+          "explanation": "Under 1 ≤ m, 2 * m ≤ T, and 2 ≤ N, T / m ≥ 2 > 0 and N ≥ 2 > 0, so HDiv and Real.log are strictly in-domain."
+        },
+        "bac18c73168f5d23d061616f0c26cc00db9fe875abc016883736d3313f2b4e4f": {
+          "status": "justified",
+          "explanation": "Under 1 ≤ m, 2 * m ≤ T, and 2 ≤ N, T / m ≥ 2 > 0 and N ≥ 2 > 0, so HDiv and Real.log are strictly in-domain."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        }
+      },
+      "advice": "Do not approve as stated. Add |Q| ≥ 2, |Q| ≤ T/2, and log N = O(T) to Corollary 4.6 (see Manuscript Edits).",
+      "suggested_feedback": "Add the necessary regime conditions |Q| ≥ 2, |Q| ≤ T/2, and log N = O(T) to Corollary 4.6."
+    },
+    "bindings": {
+      "paper": "f789a16b84a3c2b70e28d8bf8e13d7ce94d875b7245a08cd4b66d479fa50bb4e",
+      "statement": "81d3b119af20259f8ac990503cf8002db596ddb1740433206073fb61efc560ab",
+      "expected": "Statements.CoroLowerBoundMultiBrierLog",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "thm:calibeating-calibration": {
+    "paper_reading": "C1: Brier loss, any ε ∈ (0, 1), any reference algorithm A*. C2: Algorithm 3 achieves expected regret ≤ O(ε² T) vs A* (dropping + O(1) from Eq. (6)). C3: Algorithm 3 uses Subroutine 3.2 (alg:lopsided) with η ∈ (0, 1/2]. C4: Calibration rate ≤ O_{K, log T}(√T + ε^{-(K-1)} log(1/ε) + ε² T) w.h.p. via Lemma C.1.",
+    "lean_reading": "Statements.ThmCalibeatingCalibrationNoConst captures the literal O(ε² T) regret claim without + O(1) (refuted by Proofs.RefuteLopsidedAndThm5.thmCalibeatingNoConstRefutation), and Proofs.RefuteLopsidedAndThm5.algLopsidedCrash proves Subroutine 3.2 crashes with linear regret ≥ 2T - 4 at η = 1/2 on [0, 2] Brier losses.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:10-14, 93-171 & appendix_calibeating_calibration.tex:74-112 (Theorem 5.1, Algorithm 3, Subroutine 3.2)",
+    "lean_refs": "lean/Statements/Calibration.lean:72-95, 169-179; lean/Proofs/RefuteLopsidedAndThm5.lean",
+    "result": "difference",
+    "issue": "THREE CONCRETE DEFECTS (TWO FORMALLY REFUTED IN LEAN + BROKEN UPSTREAM LEMMA): (1) Drops + O(1) from Eq. (6), claiming O(ε² T) for all ε ∈ (0, 1) (formally refuted). (2) Subroutine 3.2 permits η = 1/2 on [0, 2] Brier losses, freezing w_t = 0 forever with linear regret ≥ 2T - 4 (formally proved). (3) High-probability calibration step invokes Lemma C.1, refuted with probability 1.",
+    "actor": "Author",
+    "next": "Restore + O(1) in Theorem 5.1's regret bound, restrict η ∈ (0, 1/4] in Subroutine 3.2, and condition on A*'s randomness before applying a repaired non-adaptive concentration lemma.",
+    "analysis": {
+      "summary": "BLOCKED / REFUTED AS LITERALLY STATED: Two formal Lean 4 refutations establish the missing + O(1) term and the Subroutine 3.2 weight-freeze crash on [0, 2] Brier losses, and Appendix C's concentration proof depends on the probability-1 refuted Lemma C.1.",
+      "cases": [
+        {
+          "case": "C2: Dropped + O(1) regret term",
+          "paper": "Claims expected regret at most O(ε² T) for all ε ∈ (0, 1).",
+          "lean": "Proofs.RefuteLopsidedAndThm5.thmCalibeatingNoConstRefutation proves no universal C satisfies Δ ≤ C ε² T for all ε ∈ (0, 1).",
+          "why": "Eq. (6) gives O(ε² T + 1); as ε → 0, C ε² T → 0.",
+          "kind": "weaker conclusion"
+        },
+        {
+          "case": "C3: Subroutine 3.2 weight-freeze crash at η = 1/2",
+          "paper": "Subroutine 3.2 accepts η ∈ (0, 1/2] with s_{t+1} = s_t (1 + η (g_t^(2) - g_t^(1))).",
+          "lean": "Proofs.RefuteLopsidedAndThm5.algLopsidedCrash proves s_t = 0, w_t = 0 for t ≥ 1 and regret ≥ 2T - 4.",
+          "why": "Brier loss takes values in [0, 2], so δ_t = -2 gives 1 + (1/2)(-2) = 0.",
+          "kind": "weaker conclusion"
+        },
+        {
+          "case": "C4: High-probability calibration via Lemma C.1",
+          "paper": "Invokes Lemma C.1 to upgrade pseudo-calibration to high-probability calibration.",
+          "lean": "Lemma C.1 is disproved with probability 1 in Proofs.RefuteExAnteToExPost.refuteMultiClass.",
+          "why": "Repairable by conditioning on A*'s randomness first and using a valid peeling Freedman bound for non-adaptive distributions.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Theorem 5.1 is blocked until the three concrete defects are repaired (see Manuscript Edits).",
+      "default_assessments": {},
+      "advice": "Apply the three repairs listed in Manuscript Edits.",
+      "suggested_feedback": "Restore + O(1) in Theorem 5.1, restrict η ∈ (0, 1/4] in Subroutine 3.2 for [0,2] Brier loss, and repair Appendix C's concentration argument."
+    },
+    "bindings": {
+      "paper": "8fde70fde8ecbadb427c876673c6b2bfc2d4e8baf8b8c9d21979959b7a004b3e",
+      "statement": "0bad5a6be88203d62e72fe80694be6ead9579859add2f38ece00a2c8dcc8f6b1",
+      "expected": "Statements.ThmCalibeatingCalibrationNoConst",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:binary-calibeating-calibration": {
+    "paper_reading": "C1: Brier loss, K = 2. C2: Set ε = √(log T / T) in Theorem 5.1 with Brier multi-calibeating reference A*. C3: Expected multi-calibeating rate O(log N + |Q| log T) and calibration rate O_{K, log T}(√T) w.h.p.",
+    "lean_reading": "Statements.CoroBinaryCalibeatingCalibration verifies the exact parameter-tuning identities for T ≥ 3: ε = √(log T / T) ∈ (0, 1), ε² T = log T, and ε^{-1} ≤ √T (audited subproof Proofs.CoroBinaryCalibeatingCalibration.main). Full end-to-end algorithmic claim awaits repair of Theorem 5.1.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:21-28 (Corollary 5.2, p. 9)",
+    "lean_refs": "lean/Statements/Calibration.lean:190-198; lean/Proofs/CoroBinaryCalibeatingCalibration.lean",
+    "result": "difference",
+    "issue": "Lean checks the exact parameter-tuning algebra as a verified subproof, while the end-to-end algorithmic claim remains open because upstream Theorem 5.1 is blocked.",
+    "actor": "Author",
+    "next": "Close end-to-end once Theorem 5.1 is repaired.",
+    "analysis": {
+      "summary": "Parameter-tuning algebra verified in Lean 4 (Subproofs checked); full claim awaits upstream repair of Theorem 5.1.",
+      "cases": [
+        {
+          "case": "C2: Parameter tuning ε = √(log T / T)",
+          "paper": "Chooses ε = √(log T / T) for K = 2.",
+          "lean": "Proofs.CoroBinaryCalibeatingCalibration.main proves ε ∈ (0,1), ε² T = log T, and ε^{-1} ≤ √T for all T ≥ 3.",
+          "why": "Exact match for the parameter-tuning step.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: End-to-end simultaneous algorithm guarantee",
+          "paper": "Inherits simultaneous multi-calibeating and high-prob calibration from Theorem 5.1.",
+          "lean": "Left open pending repair of Theorem 5.1.",
+          "why": "Cannot award unconditional closure while Theorem 5.1's proof is broken.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Subproof checked for the parameter-tuning algebra; parent claim remains open pending Theorem 5.1 repair.",
+      "default_assessments": {
+        "211750d3a0494b00671cbac3b332963b01e09cf23906ed62b841f22c5d02719d": {
+          "status": "justified",
+          "explanation": "Under _hT : 3 ≤ T, T > 0, log T ≥ 1 > 0, and log T / T > 0, so HDiv, Real.log, and Real.sqrt are strictly positive."
+        },
+        "92199e2eb74cd5fbba7559c0a590b884c49f4bdbf0dec34bffb35db179ec8113": {
+          "status": "justified",
+          "explanation": "Under _hT : 3 ≤ T, T > 0, log T ≥ 1 > 0, and log T / T > 0, so HDiv, Real.log, and Real.sqrt are strictly positive."
+        },
+        "4135925a719233ac2b719d0b259067f4212fa574e1a7a7ee249f938031410815": {
+          "status": "justified",
+          "explanation": "Under _hT : 3 ≤ T, T > 0, log T ≥ 1 > 0, and log T / T > 0, so HDiv, Real.log, and Real.sqrt are strictly positive."
+        }
+      },
+      "advice": "Repair Theorem 5.1 so Corollary 5.2 closes cleanly end-to-end.",
+      "suggested_feedback": "Repair Theorem 5.1 so Corollary 5.2 follows end-to-end."
+    },
+    "bindings": {
+      "paper": "ba19258040a38868e463959650ef3508e4f0e8650dc5ccea260cd3874da6e11f",
+      "statement": "729b8fbf4487347cbbcff729d522955d94caa4bb8ad6ed2eb1ef4378675278c8",
+      "expected": "Statements.CoroBinaryCalibeatingCalibration",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:multi-class-calibeating-calibration": {
+    "paper_reading": "C1: Brier loss, K ≥ 3. C2: Set ε = (log T / T)^{1/(K+1)} in Theorem 5.1. C3: Multi-calibeating rate O_{K, log T}(log N + |Q| + T^{(K-1)/(K+1)}) and calibration rate O_{K, log T}(T^{(K-1)/(K+1)}) w.h.p.",
+    "lean_reading": "Statements.CoroMultiClassCalibeatingCalibration verifies the exact parameter-tuning bounds for K ≥ 3, T ≥ 3 (audited subproof Proofs.CoroMultiClassCalibeatingCalibration.main). End-to-end algorithmic claim awaits Theorem 5.1 repair.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:30-35 (Corollary 5.3, p. 10)",
+    "lean_refs": "lean/Statements/Calibration.lean:200-210; lean/Proofs/CoroMultiClassCalibeatingCalibration.lean",
+    "result": "difference",
+    "issue": "Lean verifies the parameter-tuning algebra as a checked subproof; full algorithmic guarantee remains open pending repair of upstream Theorem 5.1.",
+    "actor": "Author",
+    "next": "Close end-to-end once Theorem 5.1 is repaired.",
+    "analysis": {
+      "summary": "Parameter-tuning algebra verified in Lean 4 (Subproofs checked); full claim awaits upstream repair of Theorem 5.1.",
+      "cases": [
+        {
+          "case": "C2: Parameter tuning ε = (log T / T)^{1/(K+1)}",
+          "paper": "Balances ε² T and ε^{-(K-1)} at T^{(K-1)/(K+1)}.",
+          "lean": "Proofs.CoroMultiClassCalibeatingCalibration.main proves ε ∈ (0,1), ε² T ≤ T^{(K-1)/(K+1)} log T, and ε^{-(K-1)} ≤ T^{(K-1)/(K+1)}.",
+          "why": "Exact match for rate-balancing algebra.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: End-to-end simultaneous algorithm guarantee",
+          "paper": "Follows from Theorem 5.1.",
+          "lean": "Open pending Theorem 5.1 repair.",
+          "why": "Upstream Theorem 5.1 is blocked.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Subproof checked for rate balancing; parent claim remains open pending Theorem 5.1 repair.",
+      "default_assessments": {
+        "8ff80ab9b85304d623a2613c48c8e60ad2495d120dd5e536e252f6bf9de5809d": {
+          "status": "justified",
+          "explanation": "Under 3 ≤ K and 3 ≤ T, K + 1 > 0, T > 0, and log T ≥ 1 > 0, so all divisions and logs are strictly in-domain."
+        },
+        "65db868e7f8b7371923f130218979014765843f2696f37fe67c796014b8ae62f": {
+          "status": "justified",
+          "explanation": "Under 3 ≤ K and 3 ≤ T, K + 1 > 0, T > 0, and log T ≥ 1 > 0, so all divisions and logs are strictly in-domain."
+        }
+      },
+      "advice": "Repair Theorem 5.1 to close Corollary 5.3 end-to-end.",
+      "suggested_feedback": "Repair Theorem 5.1 so Corollary 5.3 follows end-to-end."
+    },
+    "bindings": {
+      "paper": "0598327918f335575389d3f850af5d2856718373fca749e71c08f6198fe20567",
+      "statement": "e31fa9ba22651c4b1148cfe36ec48eb907921bae13224b03a17ed4fa6613fce2",
+      "expected": "Statements.CoroMultiClassCalibeatingCalibration",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "coro:multi-class-calibeating-calibration-tradeoff": {
+    "paper_reading": "C1: Brier loss, K ≥ 3, x ∈ ((K-3)/(K-1), (K-1)/(K+1)]. C2: Set ε = T^{(x-1)/2} in Theorem 5.1. C3: Multi-calibeating rate O_{K, log T}(log N + |Q| + T^x) and calibration rate O_{K, log T}(T^{(K-1)(1-x)/2}) w.h.p.",
+    "lean_reading": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff verifies for K ≥ 3, T ≥ 2, and x in the stated interval that ε = T^{(x-1)/2} ∈ (0,1), ε² T = T^x, ε^{-(K-1)} = T^{(K-1)(1-x)/2}, 1/2 ≤ calibExp < 1, and x ≤ calibExp (audited subproof). End-to-end claim awaits Theorem 5.1 repair.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:39-42 & appendix_calibeating_calibration.tex:5-11 (Corollary 5.4, p. 10 & 14)",
+    "lean_refs": "lean/Statements/Calibration.lean:212-226; lean/Proofs/CoroMultiClassCalibeatingCalibrationTradeoff.lean",
+    "result": "difference",
+    "issue": "Lean verifies the exact tradeoff exponent algebra as a checked subproof; full algorithmic guarantee awaits repair of upstream Theorem 5.1.",
+    "actor": "Author",
+    "next": "Close end-to-end once Theorem 5.1 is repaired.",
+    "analysis": {
+      "summary": "Exact tradeoff exponent algebra verified in Lean 4 (Subproofs checked); full claim awaits upstream repair of Theorem 5.1.",
+      "cases": [
+        {
+          "case": "C1-C2: Tradeoff exponent identities and dominance",
+          "paper": "Sets ε = T^{(x-1)/2} for x ∈ ((K-3)/(K-1), (K-1)/(K+1)].",
+          "lean": "Proves ε ∈ (0,1), ε² T = T^x, ε^{-(K-1)} = T^{calibExp}, 1/2 ≤ calibExp < 1, and x ≤ calibExp.",
+          "why": "Exact match for all exponent identities and inequalities.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: End-to-end simultaneous algorithm guarantee",
+          "paper": "Follows from Theorem 5.1.",
+          "lean": "Open pending Theorem 5.1 repair.",
+          "why": "Upstream Theorem 5.1 is blocked.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Subproof checked for the tradeoff curve; parent claim awaits Theorem 5.1 repair.",
+      "default_assessments": {
+        "b2ce5d830c243f482dd10074995513d986d977b502feb64c04430cf909348b90": {
+          "status": "justified",
+          "explanation": "Under 3 ≤ K, K - 1 ≥ 2 > 0 and K + 1 ≥ 4 > 0, so all denominators are strictly positive."
+        }
+      },
+      "advice": "Repair Theorem 5.1 to close Corollary 5.4 end-to-end.",
+      "suggested_feedback": "Repair Theorem 5.1 so Corollary 5.4 follows end-to-end."
+    },
+    "bindings": {
+      "paper": "f78816214caed80ce06c832498aa8da05d8f7fc0ff8a3ca2168c8733fd5fb25e",
+      "statement": "9bcab73440bb0ac7154b01e6e2cdcb2692118dbae525e336e1f8cf35184d231a",
+      "expected": "Statements.CoroMultiClassCalibeatingCalibrationTradeoff",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lem:discretization": {
+    "paper_reading": "C1: External citation (Fishelson et al., 2025): for ε ∈ (0, 1), ∃ grid K^ε ⊂ Δ_K of size M = O(√K ε^{-(K-1)}) and rounding H : Δ_K → Δ(K^ε) with expected Brier loss overhead O(ε²).",
+    "lean_reading": "Statements.LemDiscretization: Gate-1 locked statement matching Lemma 5.5 with explicit universal constants C₁, C₂ > 0. Deferred as an external literature result in quick mode.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:51-55 (Lemma 5.5, p. 10)",
+    "lean_refs": "lean/Statements/Calibration.lean:22-31",
+    "result": "match",
+    "analysis": {
+      "summary": "Gate-1 statement accurately formalizes external Lemma 5.5 (Fishelson et al., 2025); proof deferred in quick mode.",
+      "cases": [
+        {
+          "case": "C1: Simplex discretization & rounding overhead",
+          "paper": "Grid size M = O(√K ε^{-(K-1)}) and rounding overhead O(ε²).",
+          "lean": "∃ C₁ C₂ > 0, ∀ K ≥ 2, ε ∈ (0,1), ∃ M > 0, z, H with M ≤ C₁ √K ε^{-(K-1)} and expected Brier loss ≤ brierLoss q y + C₂ ε².",
+          "why": "Exact formalization of the cited lemma.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Statement locked at Gate 1; proof deferred as an external literature lemma in quick mode.",
+      "default_assessments": {
+        "77433d08943096187514370b307089caf54a89c67888d1cf2cbd042fe92d3967": {
+          "status": "justified",
+          "explanation": "Under 2 ≤ K, (K : ℝ) ≥ 2 > 0 so Real.sqrt K is strictly positive."
+        }
+      },
+      "advice": "External citation; no manuscript edit needed."
+    },
+    "bindings": {
+      "paper": "469dd544287bbf760a37884aed14b0c19da3e43ec254be110c9ece97ee9ec460",
+      "statement": "bc2aa20181f25c751257b8a3c5813b7fa9fdcbfc8d954e76472d77bcfeb75199",
+      "expected": "Statements.LemDiscretization",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lem:bm": {
+    "paper_reading": "C1: Brier loss, grid K^ε of size M, rounding H with O(ε²) overhead (Lemma 5.5). C2: Algorithm A_BM (Subroutine 3.1) outputs M × M column-stochastic matrices A_t causally before seeing (y_t, π_t). C3: For any transformation σ : Δ_K → Δ_K, ∑_t 𝔼_{p ~ A_t π_t}[ℓ(p, y_t)] ≤ ∑_t 𝔼_{p' ~ π_t}[ℓ(σ(p'), y_t)] + O(M log T + ε² T).",
+    "lean_reading": "Statements.LemBM: For any K ≥ 2, T ≥ 1, ε ∈ (0, 1), C₂ ≥ 0, grid (M, z, H) with rounding overhead C₂ ε², there exists a causal algorithm outputting column-stochastic matrices A_t achieving swap regret ≤ M · 4(1 + log T) + C₂ ε² T. Proved unconditionally in Proofs.LemBM.main via an explicit self-contained weighted Brier FTL proof.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:63-72 & appendix_calibeating_calibration.tex:18-69 (Lemma 5.6, Subroutine 3.1, p. 10 & 14-15)",
+    "lean_refs": "lean/Statements/Calibration.lean:33-52; lean/Proofs/LemBM.lean",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Formalization parameterizes the rounding oracle (M, z, H, hRound) directly and proves the explicit constant 4(1 + log T) for weighted Brier FTL (strengthening O(log T)). Note minor typo on line 64 of appendix_calibeating_calibration.tex ('=' instead of '≤').",
+    "actor": "Author",
+    "next": "Confirm the explicit constant 4(1 + log T) and rounding-oracle parameterization.",
+    "analysis": {
+      "summary": "Unconditionally proved in Lean 4 (including a complete, self-contained proof of the weighted Brier FTL regret bound ≤ 4(1 + log T) per grid action via Be-The-Leader and harmonic telescoping).",
+      "cases": [
+        {
+          "case": "C1: Rounding oracle interface",
+          "paper": "Uses grid K^ε and rounding H from Lemma 5.5.",
+          "lean": "Parameterizes any grid (M, z, H) satisfying the C₂ ε² rounding inequality.",
+          "why": "Keeps Lemma 5.6 self-contained and directly usable with Lemma 5.5.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C2-C3: Causal A_BM algorithm and O(M log T + ε² T) swap regret",
+          "paper": "Causal column-stochastic A_t with swap regret O(M log T + ε² T).",
+          "lean": "Explicit causal weighted-FTL + rounding algorithm with exact bound M * 4(1 + log T) + C₂ ε² T.",
+          "why": "Exact match with an explicit constant 4(1 + log T) proved unconditionally in Lean.",
+          "kind": "stronger"
+        }
+      ],
+      "scope": "Full unconditional verification of Lemma 5.6 and Subroutine 3.1.",
+      "default_assessments": {
+        "6d82a3d2c6d4e8403a0d23b6a7af4cdc212aa8d013fb08529e42caaf8c5f1946": {
+          "status": "justified",
+          "explanation": "Under _hT : 1 ≤ T, (T : ℝ) ≥ 1 > 0 so Real.log T ≥ 0 is in-domain."
+        }
+      },
+      "advice": "Ready for approval; fix minor typo '=' -> '≤' on line 64 of appendix_calibeating_calibration.tex.",
+      "suggested_feedback": "Confirm the explicit weighted-FTL constant 4(1 + log T) in Lemma 5.6."
+    },
+    "bindings": {
+      "paper": "f3fb86a2b3b3d8f586edf6672ffa28a5cccf5668fd8cd2f034399f0ad08bc462",
+      "statement": "61ec3812d2ecf5158dee812a1f25c43217879f72ab6f918495068914c5e0bdb6",
+      "expected": "Statements.LemBM",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lem:lopsided": {
+    "paper_reading": "C1: External citation (Sani et al., 2014): two-expert algorithm achieving O(√(T log T)) regret vs expert 1 and O(1) regret vs expert 2. C2: Appendix C.3 (Subroutine 3.2, alg:lopsided) writes this with η ∈ (0, 1/2] and s_{t+1} = s_t (1 + η (g_t^(2) - g_t^(1))).",
+    "lean_reading": "Statements.LemLopsided formalizes the external existence statement (Sani et al., 2014) for losses in [0, 2] (Gate-1 locked). Proofs.RefuteLopsidedAndThm5.algLopsidedCrash formally proves that Subroutine 3.2 crashes at η = 1/2 with linear regret ≥ 2T - 4 on [0, 2] Brier losses.",
+    "paper_refs": "manuscript/tex/sections/calibeating_calibration.tex:85-88 & appendix_calibeating_calibration.tex:74-86 (Lemma 5.7, Subroutine 3.2, p. 10 & 16)",
+    "lean_refs": "lean/Statements/Calibration.lean:54-95; lean/Proofs/RefuteLopsidedAndThm5.lean",
+    "result": "difference",
+    "issue": "Subroutine 3.2 (appendix_calibeating_calibration.tex:77-84) permits η ∈ (0, 1/2] on [0, 2]-valued Brier losses, which freezes w_t = 0 forever after a single δ_0 = -2 step and incurs linear regret ≥ 2T - 4 (formally proved in Lean).",
+    "actor": "Author",
+    "next": "Restrict η ∈ (0, 1/4] (or rescale Brier loss by 1/2 into [0, 1]) in Subroutine 3.2.",
+    "analysis": {
+      "summary": "External Lemma 5.7 is Gate-1 locked; Subroutine 3.2's concrete parameter range η ∈ (0, 1/2] is formally refuted in Lean 4 for [0, 2]-valued Brier losses.",
+      "cases": [
+        {
+          "case": "C1: External existence theorem (Sani et al., 2014)",
+          "paper": "There exists a lopsided two-expert algorithm with O(√(T log T)) and O(1) regret.",
+          "lean": "Gate-1 locked in Statements.LemLopsided.",
+          "why": "External literature result, deferred in quick mode.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Subroutine 3.2 concrete range η ∈ (0, 1/2]",
+          "paper": "Subroutine 3.2 specifies η ∈ (0, 1/2] with s_{t+1} = s_t(1 + η δ_t) for Brier losses in [0, 2].",
+          "lean": "Proofs.RefuteLopsidedAndThm5.algLopsidedCrash proves s_t = 0, w_t = 0 for t ≥ 1 and regret ≥ 2T - 4 at η = 1/2.",
+          "why": "Brier loss lies in [0, 2], so δ_t ∈ [-2, 2] and η = 1/2 gives 1 + η δ_t = 0.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Lemma 5.7's existence claim holds after rescaling, but Subroutine 3.2 as written crashes at η = 1/2.",
+      "default_assessments": {
+        "0a8ffe42f63cd35ffb0cb4c0c6c168b4a063bf7319d06033b44543ee0690410a": {
+          "status": "justified",
+          "explanation": "Under _hT : 1 ≤ T, T + 1 ≥ 2 > 0 so log(T + 1) > 0 and T * log(T + 1) > 0."
+        },
+        "21adaf80b54776431a962030f115f330ddf4ec3788ebc6fdede8c2aeac5a7d57": {
+          "status": "justified",
+          "explanation": "Under _hT : 1 ≤ T, T + 1 ≥ 2 > 0 so log(T + 1) > 0 and T * log(T + 1) > 0."
+        }
+      },
+      "advice": "Fix Subroutine 3.2 to require η ∈ (0, 1/4] or rescale Brier losses by 1/2 (see Manuscript Edits).",
+      "suggested_feedback": "Change η ∈ (0, 1/2] to η ∈ (0, 1/4] (or divide losses by 2) in Subroutine 3.2."
+    },
+    "bindings": {
+      "paper": "319d6bec313774656c4521cd34c05d2c770aee5556fe9d942bba41db08fa7af2",
+      "statement": "d2687ae1844afccc6867060d4f2d8a0d5eb7f0834f75c5e86145ec2ba40219b3",
+      "expected": "Statements.LemLopsided",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lmm:multi-class-exante-to-expost": {
+    "paper_reading": "C1: Brier loss, grid of size M, any randomized algorithm A predicting on the grid. C2: With probability ≥ 1 - δ, K_T(p_{1:T}, y_{1:T}) ≤ 6 K̃_T + 96 K M log(4KM / δ).",
+    "lean_reading": "Statements.LmmMultiClassExAnteToExPost formalizes Lemma C.1 even AFTER repairing min_σ to the intended max_σ (so K̃_T ≥ 0). Proofs.RefuteExAnteToExPost.refuteMultiClass proves ¬ Statements.LmmMultiClassExAnteToExPost with probability 1.",
+    "paper_refs": "manuscript/tex/sections/appendix_calibeating_calibration.tex:94-105, 158-162 (Lemma C.1, p. 16-17)",
+    "lean_refs": "lean/Statements/Calibration.lean:154-167; lean/Proofs/RefuteExAnteToExPost.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR (PROBABILITY-1 REFUTATION IN LEAN): (1) Line 94 defines K̃_T with min_σ instead of max_σ. (2) Even with max_σ, a single initial fair coin flip at K=2, M=2, T=10000, δ=1/2 has K̃_T = 2/10000 while K_T ≥ 4998 > 1345 > RHS with probability 1.",
+    "actor": "Author",
+    "next": "Fix min_σ → max_σ at line 94 and restrict Lemma C.1 to non-adaptive prediction distributions P_{1:T}, conditioning on A*'s randomness first in Theorem 5.1.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED WITH PROBABILITY 1 IN LEAN 4: Even after fixing min_σ → max_σ, Lemma C.1 fails with probability 1 for adaptive randomized algorithms (K=2, M=2, T=10000, δ=1/2: K_T ≥ 4998 vs RHS < 1345).",
+      "cases": [
+        {
+          "case": "C1-C2: Probability-1 counterexample for adaptive randomized algorithms",
+          "paper": "Asserts K_T ≤ 6 K̃_T + 96 KM log(4KM/δ) w.p. ≥ 1-δ for any grid-valued algorithm A.",
+          "lean": "Proofs.RefuteExAnteToExPost.refuteMultiClass proves the event has probability 0 < 1/2 = 1 - δ on the single-coin-flip counterexample.",
+          "why": "Marginal probabilities P_t(z_i) = 1/2 hide perfect temporal correlation induced by the initial coin flip B.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Lemma C.1 is false for general randomized algorithms; repairable by restricting to fixed non-adaptive P_{1:T}.",
+      "default_assessments": {
+        "d182fff482ea5027af3353da1627bd94308397105226576cbdc4a773128bf864": {
+          "status": "justified",
+          "explanation": "Under 0 < δ < 1, 1 ≤ M, and 2 ≤ K, both 4KM/δ and 4M/δ exceed 4 > 0."
+        },
+        "f52296d3f8a504ae2265832a37013bb6c061c3f118a2cc6c7317680a473c24b4": {
+          "status": "justified",
+          "explanation": "Under 0 < δ < 1, 1 ≤ M, and 2 ≤ K, both 4KM/δ and 4M/δ exceed 4 > 0."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        },
+        "3eb1462f64786153a11772e9bc0a203f6e5c16a07d6189720b45553a8f389b48": {
+          "status": "justified",
+          "explanation": "If ∑_t P_t(z_i) = 0 then P_t(z_i) = 0 for every t, so every term in tildeCalErrorCoord multiplies by 0."
+        }
+      },
+      "advice": "Do not approve as stated. Fix min_σ → max_σ, restrict Lemma C.1/C.3 to non-adaptive distributions P_{1:T}, and condition on A* in Theorem 5.1 (see Manuscript Edits).",
+      "suggested_feedback": "Replace min_σ with max_σ in the definition of K̃_T and restrict Lemma C.1 to non-adaptive distributions P_{1:T}."
+    },
+    "bindings": {
+      "paper": "01291bf08b9850d654e185a6f605715908669f7a4757f6b0608bd0e34fc58935",
+      "statement": "17af827fc434139226377d19fa6ed6a2c12ea25e260d3cc0261381d37c1e0cc4",
+      "expected": "Statements.LmmMultiClassExAnteToExPost",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lmm:close-form-calibration": {
+    "paper_reading": "C1: For Brier loss, K_T = ∑_p ∑_{t=1}^T 1{p_t = p} ‖p - ρ^p_T‖₂². C2: For Brier loss, K̃_T = ∑_{t=1}^T ∑_p P_t(p) ‖p - ρ̃^p_T‖₂² (where K̃_T was defined on line 94 with min_σ).",
+    "lean_reading": "Statements.FactCloseFormKT formalizes Part 1 (PROVED unconditionally in Proofs.FactCloseFormKT.main). Statements.FactCloseFormCalibration includes Part 2 under the manuscript's literal min_σ definition (REFUTED in Proofs.RefuteExAnteToExPost.refuteFactCloseFormTildeKT).",
+    "paper_refs": "manuscript/tex/sections/appendix_calibeating_calibration.tex:94, 122-138 (Fact C.2, p. 16)",
+    "lean_refs": "lean/Statements/Calibration.lean:97-137; lean/Proofs/FactCloseFormKT.lean; lean/Proofs/RefuteExAnteToExPost.lean",
+    "result": "difference",
+    "issue": "PARTIALLY PROVED & PARTIALLY REFUTED IN LEAN: Part 1 (K_T closed form) is TRUE and proved unconditionally in Lean. Part 2 is FALSE under the manuscript's literal min_σ definition at line 94 (K̃_T^{lit} ≤ 0 < 1/2 = RHS), and even with max_σ it holds only for unconditional marginal P_t(p) = Pr(p_t = p), NOT for history-conditioned P_t(p) = Pr(p_t = p | F_{t-1}) used in Lemma C.3.",
+    "actor": "Author",
+    "next": "Replace min_σ with max_σ at appendix_calibeating_calibration.tex:94 and explicitly specify that P_t(p) is the unconditional marginal (aligning with conditional probabilities only for non-adaptive P_t).",
+    "analysis": {
+      "summary": "Part 1 (K_T identity) is proved unconditionally in Lean 4; Part 2 (K̃_T identity) is formally refuted under the literal min_σ definition and requires clarifying marginal vs. conditional P_t(p).",
+      "cases": [
+        {
+          "case": "C1: Closed form for K_T",
+          "paper": "K_T = ∑_p ∑_t 1{p_t = p} ‖p - ρ^p_T‖₂².",
+          "lean": "Proved unconditionally in Proofs.FactCloseFormKT.main.",
+          "why": "Exact square-expansion identity around bin empirical mean ρ^p_T.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Closed form for K̃_T",
+          "paper": "K̃_T = ∑_t ∑_p P_t(p) ‖p - ρ̃^p_T‖₂² with K̃_T defined via min_σ on line 94.",
+          "lean": "Proofs.RefuteExAnteToExPost.refuteFactCloseFormTildeKT proves K̃_T^{lit} ≤ 0 < 1/2 = RHS.",
+          "why": "Taking σ = id gives K̃_T^{lit} ≤ 0, contradicting the strictly positive RHS.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Part 1 is verified; Part 2 is refuted as literally written and needs min_σ → max_σ plus marginal/non-adaptive clarification.",
+      "default_assessments": {
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        },
+        "4818eb5553c635be50f8d349e1d83671d4b9181a1717963dc65c3ca10f09f77b": {
+          "status": "justified",
+          "explanation": "The range over σ is nonempty (σ = id) and bounded below by -2T because Brier loss lies in [0, 2]."
+        },
+        "3eb1462f64786153a11772e9bc0a203f6e5c16a07d6189720b45553a8f389b48": {
+          "status": "justified",
+          "explanation": "If ∑_t P_t(z_i) = 0 then P_t(z_i) = 0 for every t, so every term in tildeCalErrorCoord multiplies by 0."
+        }
+      },
+      "advice": "Fix min_σ → max_σ on line 94 and clarify marginal vs. conditional P_t(p) in Fact C.2 (see Manuscript Edits).",
+      "suggested_feedback": "Replace min_σ with max_σ in the definition of K̃_T and clarify that P_t(p) = Pr(p_t = p) (non-adaptive P_{1:T})."
+    },
+    "bindings": {
+      "paper": "68ca0d6919a7d8932c64e97790ffdcde40aace9fda2eb85213594198d9d04a35",
+      "statement": "567bc31f803ebb4f29948e3eaa5a7919e9a77b9941019d6a7f707b442bc029bf",
+      "expected": "Statements.FactCloseFormCalibration",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lmm:single-class-calibration-conversion": {
+    "paper_reading": "C1: Brier loss, grid of size M, coordinate k ∈ [K]. C2: With probability ≥ 1 - δ, K_T(k) ≤ 6 K̃_T(k) + 96 M log(4M / δ). C3: Proof applies Freedman's inequality (Lemma C.4) and sets data-dependent μ_i = min(1, √(log(4M/δ) / ∑_t P_t(i))).",
+    "lean_reading": "Statements.LmmSingleClassCalibrationConversion formalizes Lemma C.3 (under intended nonnegative K̃_T(k)). Proofs.RefuteExAnteToExPost.refuteSingleClass proves ¬ Statements.LmmSingleClassCalibrationConversion with probability 1.",
+    "paper_refs": "manuscript/tex/sections/appendix_calibeating_calibration.tex:154-308 (Lemma C.3, p. 17-19)",
+    "lean_refs": "lean/Statements/Calibration.lean:139-152; lean/Proofs/RefuteExAnteToExPost.lean",
+    "result": "difference",
+    "issue": "MATHEMATICAL ERROR (PROBABILITY-1 REFUTATION IN LEAN + INVALID FREEDMAN STEP): (1) Single-coin-flip counterexample at K=2, M=2, T=10000, δ=1/2 yields K̃_T(0) = 0.0001 while K_T(0) ≥ 2499 > 539 > RHS with probability 1. (2) Lines 230-236 plug random history-dependent μ_i into Freedman's inequality (Lemma C.4), which requires fixed deterministic μ_i ∈ [0, 1].",
+    "actor": "Author",
+    "next": "Restrict Lemma C.3 to deterministic non-adaptive distributions P_{1:T} (which simultaneously makes ∑_t P_t(i) deterministic so μ_i is fixed AND aligns marginal and conditional P_t(i)), and fix typos on lines 185 and 222.",
+    "analysis": {
+      "summary": "FORMALLY REFUTED WITH PROBABILITY 1 IN LEAN 4: Proofs.RefuteExAnteToExPost.refuteSingleClass proves the claimed event has probability 0 < 1/2 = 1 - δ at K=2, M=2, T=10000, δ=1/2; the proof additionally invalidates Freedman's inequality by choosing a random μ_i.",
+      "cases": [
+        {
+          "case": "C1-C2: Probability-1 counterexample",
+          "paper": "Claims K_T(k) ≤ 6 K̃_T(k) + 96 M log(4M/δ) w.p. ≥ 1 - δ.",
+          "lean": "Proofs.RefuteExAnteToExPost.refuteSingleClass proves K_T(0) ≥ 2499 while RHS < 539 for BOTH coin outcomes.",
+          "why": "Adaptive correlation collapses marginal K̃_T(0) while ex-post K_T(0) stays Ω(T).",
+          "kind": "weaker conclusion"
+        },
+        {
+          "case": "C3: Data-dependent μ_i in Freedman's inequality",
+          "paper": "Minimizes Eq. (9) over μ_i ∈ [0, 1] using random ∑_t P_t(i) without peeling.",
+          "lean": "Highlighted in Statements.LmmFreedman where μ must be fixed deterministic before sampling.",
+          "why": "Lemma C.4 holds only for fixed μ ∈ [0, 1/B]; restricting to deterministic non-adaptive P_{1:T} repairs both bugs simultaneously.",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "Lemma C.3 is false for adaptive algorithms; restricting to fixed non-adaptive distributions P_{1:T} repairs both bugs.",
+      "default_assessments": {
+        "dd61253fd64c3c9f56ad1d3c6b3a3b1912d9ed0174626496da241e0e6b2f9a92": {
+          "status": "justified",
+          "explanation": "Under 0 < δ < 1, 1 ≤ M, and 2 ≤ K, both 4KM/δ and 4M/δ exceed 4 > 0."
+        },
+        "c25d6d43111ea3eecbad97eb58c866eccc77e5bce6fb75dd5a2544a3f6f48a9b": {
+          "status": "justified",
+          "explanation": "Under 0 < δ < 1, 1 ≤ M, and 2 ≤ K, both 4KM/δ and 4M/δ exceed 4 > 0."
+        },
+        "fe29d82cf1d9047f885c554b5bf1c876196452d8e5796bf47c20340b1885f893": {
+          "status": "justified",
+          "explanation": "subsetEmpDistProb divides by S.card; subsetEmpDist/subsetBestConstLoss guard it with S.Nonempty (S.card ≥ 1 > 0) and empty bins return 0."
+        },
+        "3eb1462f64786153a11772e9bc0a203f6e5c16a07d6189720b45553a8f389b48": {
+          "status": "justified",
+          "explanation": "If ∑_t P_t(z_i) = 0 then P_t(z_i) = 0 for every t, so every term in tildeCalErrorCoord multiplies by 0."
+        }
+      },
+      "advice": "Do not approve as stated. Restrict Lemma C.3 to fixed non-adaptive distributions P_{1:T} (see Manuscript Edits).",
+      "suggested_feedback": "Restrict Lemma C.3 to fixed non-adaptive prediction distributions P_{1:T}."
+    },
+    "bindings": {
+      "paper": "3830fddf80035effd17f33f2fdbfca9673344da618053011df342769b6cc67b2",
+      "statement": "2fca9fb764de877529a6ca4d5c406ae7b33ef16f9e9fdb629fb7915a34c27878",
+      "expected": "Statements.LmmSingleClassCalibrationConversion",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  },
+  "lmm:freedman": {
+    "paper_reading": "C1: External citation (Beygelzimer et al., 2011): martingale difference sequence |X_i| ≤ B, predictable quadratic variation V = ∑ E[X_i² | F_{i-1}], fixed deterministic μ ∈ [0, 1/B], δ ∈ [0, 1]. C2: With probability ≥ 1 - δ, |∑ X_i| ≤ μ V + log(2/δ)/μ.",
+    "lean_reading": "Statements.LmmFreedman: Gate-1 locked statement of Freedman's inequality for finite-support bounded martingale differences with fixed μ ∈ (0, 1/B], δ ∈ (0, 1]. Deferred as an external literature lemma in quick mode.",
+    "paper_refs": "manuscript/tex/sections/appendix_calibeating_calibration.tex:176-183 (Lemma C.4, p. 17)",
+    "lean_refs": "lean/Statements/Calibration.lean:228-242",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Formalization strengthens μ ∈ [0, 1/B] and δ ∈ [0, 1] to strict μ > 0, δ > 0 (since log(2/δ)/μ is undefined at μ=0 or δ=0).",
+    "actor": "Author",
+    "next": "Confirm strict positivity guards μ > 0, δ > 0 in Lemma C.4.",
+    "analysis": {
+      "summary": "Gate-1 statement accurately formalizes external Lemma C.4 (Beygelzimer et al., 2011) with strict positivity μ > 0, δ > 0 avoiding division by zero; proof deferred in quick mode.",
+      "cases": [
+        {
+          "case": "C1-C2: Freedman's inequality endpoints",
+          "paper": "States μ ∈ [0, 1/B], δ ∈ [0, 1] with log(2/δ)/μ.",
+          "lean": "Requires 0 < μ ≤ 1/B and 0 < δ ≤ 1.",
+          "why": "Avoids 1/0 at μ = 0 and log(2/0) at δ = 0.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "External citation Gate-1 locked; note that μ must be fixed deterministic.",
+      "default_assessments": {
+        "65df9b237e4fcbe0ef00411e100f6d25030edca7edfcb547c402984adbe9894e": {
+          "status": "justified",
+          "explanation": "Under _hB : 0 < B, _hμ0 : 0 < μ, and _hδ0 : 0 < δ ≤ 1, all denominators are positive and 2/δ ≥ 2."
+        },
+        "ce42d290f726ee67c953fe4e513fd1aaa45daa9fc3f36ebcc840ee80379c410a": {
+          "status": "justified",
+          "explanation": "Under _hB : 0 < B, _hμ0 : 0 < μ, and _hδ0 : 0 < δ ≤ 1, all denominators are positive and 2/δ ≥ 2."
+        }
+      },
+      "advice": "Fix the minor endpoint intervals (0, 1/B] and (0, 1] in Lemma C.4.",
+      "suggested_feedback": "Change μ ∈ [0, 1/B], δ ∈ [0, 1] to μ ∈ (0, 1/B], δ ∈ (0, 1] in Lemma C.4."
+    },
+    "bindings": {
+      "paper": "8dc92d8b3427d7618dd7344460338d179f787df62b6728de9b631d0f9bc8c7d9",
+      "statement": "4670e3807481dcd5dbc0464616c5efad963b232b22a955f07eb4c605705f05a3",
+      "expected": "Statements.LmmFreedman",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "4e6504c5eb69fbf90dc4a5bb2b07a788c06a84106db7cec89ec9c65d3e251272"
+    }
+  }
+}
