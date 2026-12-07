@@ -1,3 +1,6 @@
+> **Renamed to Proof Rosetta:** This project has moved to [**`electronjoe/calibeating-made-simple-proof-rosetta`**](https://github.com/electronjoe/calibeating-made-simple-proof-rosetta) and its live interactive site is now hosted at [**`https://electronjoe.github.io/calibeating-made-simple-proof-rosetta/`**](https://electronjoe.github.io/calibeating-made-simple-proof-rosetta/).  
+> This repository is retained as a public archive copy so previously shared links continue to work; the old GitHub Pages URL automatically redirects to the new Proof Rosetta site.
+
 # Proof Atlas: *Calibeating Made Simple* (`arXiv:2603.22167v1`)
 
 [![Verify Lean claims](https://github.com/electronjoe/calibeating_made_simple_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/calibeating_made_simple_proof_atlas/actions/workflows/verify-lean.yml)
